@@ -1,0 +1,1050 @@
+{
+  "num_documents": 29,
+  "documents": [
+    {
+      "filename": "a_brief_history_of_the_internet.docx",
+      "file_type": "docx",
+      "is_scanned": false,
+      "source_word_count": 325,
+      "strategies": {
+        "fixed_size": {
+          "processing_time_ms": 0.297,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 177.5,
+          "std_chunk_size_words": 22.5,
+          "context_preservation": 0.5,
+          "retrieval_quality": 0.0329,
+          "memory_kb": 21.88
+        },
+        "recursive": {
+          "processing_time_ms": 1.327,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 177.5,
+          "std_chunk_size_words": 25.5,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0407,
+          "memory_kb": 16.34
+        },
+        "semantic": {
+          "processing_time_ms": 24.164,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 162.5,
+          "std_chunk_size_words": 131.5,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.5143,
+          "memory_kb": 45.19
+        }
+      }
+    },
+    {
+      "filename": "an_introduction_to_quantum_computing_scanned.pdf",
+      "file_type": "pdf",
+      "is_scanned": true,
+      "source_word_count": 306,
+      "strategies": {
+        "fixed_size": {
+          "processing_time_ms": 0.344,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 168,
+          "std_chunk_size_words": 32.0,
+          "context_preservation": 0.5,
+          "retrieval_quality": 0.0842,
+          "memory_kb": 22.2
+        },
+        "recursive": {
+          "processing_time_ms": 1.517,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 167,
+          "std_chunk_size_words": 49.0,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0795,
+          "memory_kb": 17.86
+        },
+        "semantic": {
+          "processing_time_ms": 19.014,
+          "chunk_count": 3,
+          "avg_chunk_size_words": 102,
+          "std_chunk_size_words": 53.16,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.1378,
+          "memory_kb": 51.09
+        }
+      }
+    },
+    {
+      "filename": "arabic_climate_change.docx",
+      "file_type": "docx",
+      "is_scanned": false,
+      "source_word_count": 79,
+      "strategies": {
+        "fixed_size": {
+          "processing_time_ms": 0.082,
+          "chunk_count": 1,
+          "avg_chunk_size_words": 79,
+          "std_chunk_size_words": 0.0,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0277,
+          "memory_kb": 8.06
+        },
+        "recursive": {
+          "processing_time_ms": 0.313,
+          "chunk_count": 1,
+          "avg_chunk_size_words": 79,
+          "std_chunk_size_words": 0.0,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0277,
+          "memory_kb": 8.84
+        },
+        "semantic": {
+          "processing_time_ms": 10.95,
+          "chunk_count": 1,
+          "avg_chunk_size_words": 79,
+          "std_chunk_size_words": 0.0,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0277,
+          "memory_kb": 22.93
+        }
+      }
+    },
+    {
+      "filename": "arabic_climate_change.html",
+      "file_type": "html",
+      "is_scanned": false,
+      "source_word_count": 79,
+      "strategies": {
+        "fixed_size": {
+          "processing_time_ms": 0.098,
+          "chunk_count": 1,
+          "avg_chunk_size_words": 79,
+          "std_chunk_size_words": 0.0,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0277,
+          "memory_kb": 8.02
+        },
+        "recursive": {
+          "processing_time_ms": 0.344,
+          "chunk_count": 1,
+          "avg_chunk_size_words": 79,
+          "std_chunk_size_words": 0.0,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0277,
+          "memory_kb": 9.06
+        },
+        "semantic": {
+          "processing_time_ms": 10.896,
+          "chunk_count": 1,
+          "avg_chunk_size_words": 79,
+          "std_chunk_size_words": 0.0,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0277,
+          "memory_kb": 23.01
+        }
+      }
+    },
+    {
+      "filename": "arabic_climate_change_scanned.pdf",
+      "file_type": "pdf",
+      "is_scanned": true,
+      "source_word_count": 18,
+      "strategies": {
+        "fixed_size": {
+          "processing_time_ms": 0.054,
+          "chunk_count": 1,
+          "avg_chunk_size_words": 18,
+          "std_chunk_size_words": 0.0,
+          "context_preservation": 0.0,
+          "retrieval_quality": 0.0,
+          "memory_kb": 2.21
+        },
+        "recursive": {
+          "processing_time_ms": 0.354,
+          "chunk_count": 1,
+          "avg_chunk_size_words": 18,
+          "std_chunk_size_words": 0.0,
+          "context_preservation": 0.0,
+          "retrieval_quality": 0.0,
+          "memory_kb": 4.54
+        },
+        "semantic": {
+          "processing_time_ms": 4.902,
+          "chunk_count": 1,
+          "avg_chunk_size_words": 18,
+          "std_chunk_size_words": 0.0,
+          "context_preservation": 0.0,
+          "retrieval_quality": 0.0,
+          "memory_kb": 12.81
+        }
+      }
+    },
+    {
+      "filename": "basics_of_cybersecurity.docx",
+      "file_type": "docx",
+      "is_scanned": false,
+      "source_word_count": 255,
+      "strategies": {
+        "fixed_size": {
+          "processing_time_ms": 0.213,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 142.5,
+          "std_chunk_size_words": 57.5,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0302,
+          "memory_kb": 17.9
+        },
+        "recursive": {
+          "processing_time_ms": 0.91,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 142,
+          "std_chunk_size_words": 58.0,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0392,
+          "memory_kb": 15.88
+        },
+        "semantic": {
+          "processing_time_ms": 22.857,
+          "chunk_count": 1,
+          "avg_chunk_size_words": 255,
+          "std_chunk_size_words": 0.0,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0318,
+          "memory_kb": 42.22
+        }
+      }
+    },
+    {
+      "filename": "exploring_the_human_microbiome.html",
+      "file_type": "html",
+      "is_scanned": false,
+      "source_word_count": 282,
+      "strategies": {
+        "fixed_size": {
+          "processing_time_ms": 0.234,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 156,
+          "std_chunk_size_words": 44.0,
+          "context_preservation": 0.5,
+          "retrieval_quality": 0.0486,
+          "memory_kb": 19.41
+        },
+        "recursive": {
+          "processing_time_ms": 0.882,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 156,
+          "std_chunk_size_words": 69.0,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0519,
+          "memory_kb": 16.99
+        },
+        "semantic": {
+          "processing_time_ms": 20.859,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 141,
+          "std_chunk_size_words": 28.0,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.054,
+          "memory_kb": 36.2
+        }
+      }
+    },
+    {
+      "filename": "foundations_of_public_speaking.html",
+      "file_type": "html",
+      "is_scanned": false,
+      "source_word_count": 280,
+      "strategies": {
+        "fixed_size": {
+          "processing_time_ms": 0.257,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 155,
+          "std_chunk_size_words": 45.0,
+          "context_preservation": 0.5,
+          "retrieval_quality": 0.0544,
+          "memory_kb": 19.0
+        },
+        "recursive": {
+          "processing_time_ms": 0.864,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 155,
+          "std_chunk_size_words": 68.0,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0603,
+          "memory_kb": 16.71
+        },
+        "semantic": {
+          "processing_time_ms": 23.688,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 140,
+          "std_chunk_size_words": 58.0,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0367,
+          "memory_kb": 35.69
+        }
+      }
+    },
+    {
+      "filename": "fundamentals_of_color_theory.pdf",
+      "file_type": "pdf",
+      "is_scanned": false,
+      "source_word_count": 280,
+      "strategies": {
+        "fixed_size": {
+          "processing_time_ms": 0.373,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 155,
+          "std_chunk_size_words": 45.0,
+          "context_preservation": 0.5,
+          "retrieval_quality": 0.0653,
+          "memory_kb": 19.27
+        },
+        "recursive": {
+          "processing_time_ms": 1.389,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 155,
+          "std_chunk_size_words": 68.0,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0715,
+          "memory_kb": 16.34
+        },
+        "semantic": {
+          "processing_time_ms": 20.036,
+          "chunk_count": 3,
+          "avg_chunk_size_words": 93.33,
+          "std_chunk_size_words": 46.15,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.392,
+          "memory_kb": 35.58
+        }
+      }
+    },
+    {
+      "filename": "fundamentals_of_nutrition_science_scanned.pdf",
+      "file_type": "pdf",
+      "is_scanned": true,
+      "source_word_count": 278,
+      "strategies": {
+        "fixed_size": {
+          "processing_time_ms": 0.434,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 154,
+          "std_chunk_size_words": 46.0,
+          "context_preservation": 0.5,
+          "retrieval_quality": 0.0519,
+          "memory_kb": 19.25
+        },
+        "recursive": {
+          "processing_time_ms": 1.441,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 154,
+          "std_chunk_size_words": 67.0,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0527,
+          "memory_kb": 16.41
+        },
+        "semantic": {
+          "processing_time_ms": 24.377,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 139,
+          "std_chunk_size_words": 59.0,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0448,
+          "memory_kb": 40.21
+        }
+      }
+    },
+    {
+      "filename": "how_vaccines_work_scanned.pdf",
+      "file_type": "pdf",
+      "is_scanned": true,
+      "source_word_count": 289,
+      "strategies": {
+        "fixed_size": {
+          "processing_time_ms": 0.362,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 159.5,
+          "std_chunk_size_words": 40.5,
+          "context_preservation": 0.5,
+          "retrieval_quality": 0.0429,
+          "memory_kb": 19.47
+        },
+        "recursive": {
+          "processing_time_ms": 1.417,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 157.5,
+          "std_chunk_size_words": 47.5,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0456,
+          "memory_kb": 15.13
+        },
+        "semantic": {
+          "processing_time_ms": 20.708,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 144.5,
+          "std_chunk_size_words": 43.5,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0393,
+          "memory_kb": 38.68
+        }
+      }
+    },
+    {
+      "filename": "introduction_to_neural_networks.docx",
+      "file_type": "docx",
+      "is_scanned": false,
+      "source_word_count": 288,
+      "strategies": {
+        "fixed_size": {
+          "processing_time_ms": 0.214,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 159,
+          "std_chunk_size_words": 41.0,
+          "context_preservation": 0.5,
+          "retrieval_quality": 0.049,
+          "memory_kb": 19.84
+        },
+        "recursive": {
+          "processing_time_ms": 0.957,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 157.5,
+          "std_chunk_size_words": 43.5,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0582,
+          "memory_kb": 15.91
+        },
+        "semantic": {
+          "processing_time_ms": 22.423,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 144,
+          "std_chunk_size_words": 83.0,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.05,
+          "memory_kb": 43.47
+        }
+      }
+    },
+    {
+      "filename": "overview_of_renewable_energy_storage.html",
+      "file_type": "html",
+      "is_scanned": false,
+      "source_word_count": 301,
+      "strategies": {
+        "fixed_size": {
+          "processing_time_ms": 0.288,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 165.5,
+          "std_chunk_size_words": 34.5,
+          "context_preservation": 0.5,
+          "retrieval_quality": 0.0763,
+          "memory_kb": 20.38
+        },
+        "recursive": {
+          "processing_time_ms": 0.941,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 164.5,
+          "std_chunk_size_words": 46.5,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0777,
+          "memory_kb": 16.47
+        },
+        "semantic": {
+          "processing_time_ms": 21.224,
+          "chunk_count": 3,
+          "avg_chunk_size_words": 100.33,
+          "std_chunk_size_words": 33.99,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.1099,
+          "memory_kb": 39.0
+        }
+      }
+    },
+    {
+      "filename": "principles_of_behavioral_economics.pdf",
+      "file_type": "pdf",
+      "is_scanned": false,
+      "source_word_count": 293,
+      "strategies": {
+        "fixed_size": {
+          "processing_time_ms": 0.32,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 161.5,
+          "std_chunk_size_words": 38.5,
+          "context_preservation": 0.5,
+          "retrieval_quality": 0.0497,
+          "memory_kb": 20.1
+        },
+        "recursive": {
+          "processing_time_ms": 1.44,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 160,
+          "std_chunk_size_words": 46.0,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0544,
+          "memory_kb": 15.69
+        },
+        "semantic": {
+          "processing_time_ms": 20.132,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 146.5,
+          "std_chunk_size_words": 51.5,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0425,
+          "memory_kb": 39.68
+        }
+      }
+    },
+    {
+      "filename": "principles_of_effective_time_management_scanned.pdf",
+      "file_type": "pdf",
+      "is_scanned": true,
+      "source_word_count": 277,
+      "strategies": {
+        "fixed_size": {
+          "processing_time_ms": 0.372,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 153.5,
+          "std_chunk_size_words": 46.5,
+          "context_preservation": 0.5,
+          "retrieval_quality": 0.0718,
+          "memory_kb": 20.74
+        },
+        "recursive": {
+          "processing_time_ms": 1.42,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 154,
+          "std_chunk_size_words": 64.0,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0855,
+          "memory_kb": 18.1
+        },
+        "semantic": {
+          "processing_time_ms": 19.224,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 138.5,
+          "std_chunk_size_words": 54.5,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0965,
+          "memory_kb": 50.33
+        }
+      }
+    },
+    {
+      "filename": "principles_of_sustainable_agriculture.html",
+      "file_type": "html",
+      "is_scanned": false,
+      "source_word_count": 301,
+      "strategies": {
+        "fixed_size": {
+          "processing_time_ms": 0.267,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 165.5,
+          "std_chunk_size_words": 34.5,
+          "context_preservation": 0.5,
+          "retrieval_quality": 0.0492,
+          "memory_kb": 20.55
+        },
+        "recursive": {
+          "processing_time_ms": 1.003,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 164,
+          "std_chunk_size_words": 50.0,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0459,
+          "memory_kb": 17.13
+        },
+        "semantic": {
+          "processing_time_ms": 22.674,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 150.5,
+          "std_chunk_size_words": 121.5,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.5158,
+          "memory_kb": 46.3
+        }
+      }
+    },
+    {
+      "filename": "the_basics_of_astrophysics.pdf",
+      "file_type": "pdf",
+      "is_scanned": false,
+      "source_word_count": 300,
+      "strategies": {
+        "fixed_size": {
+          "processing_time_ms": 0.327,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 165,
+          "std_chunk_size_words": 35.0,
+          "context_preservation": 0.5,
+          "retrieval_quality": 0.0492,
+          "memory_kb": 20.09
+        },
+        "recursive": {
+          "processing_time_ms": 1.414,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 163.5,
+          "std_chunk_size_words": 49.5,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0446,
+          "memory_kb": 15.56
+        },
+        "semantic": {
+          "processing_time_ms": 20.185,
+          "chunk_count": 3,
+          "avg_chunk_size_words": 100,
+          "std_chunk_size_words": 53.46,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.3726,
+          "memory_kb": 36.4
+        }
+      }
+    },
+    {
+      "filename": "the_basics_of_blockchain_technology_scanned.pdf",
+      "file_type": "pdf",
+      "is_scanned": true,
+      "source_word_count": 286,
+      "strategies": {
+        "fixed_size": {
+          "processing_time_ms": 0.34,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 158,
+          "std_chunk_size_words": 42.0,
+          "context_preservation": 0.5,
+          "retrieval_quality": 0.0518,
+          "memory_kb": 19.41
+        },
+        "recursive": {
+          "processing_time_ms": 1.456,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 158.5,
+          "std_chunk_size_words": 68.5,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0574,
+          "memory_kb": 16.46
+        },
+        "semantic": {
+          "processing_time_ms": 19.865,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 143,
+          "std_chunk_size_words": 53.0,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0594,
+          "memory_kb": 39.31
+        }
+      }
+    },
+    {
+      "filename": "the_chemistry_of_everyday_cooking.pdf",
+      "file_type": "pdf",
+      "is_scanned": false,
+      "source_word_count": 291,
+      "strategies": {
+        "fixed_size": {
+          "processing_time_ms": 0.322,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 160.5,
+          "std_chunk_size_words": 39.5,
+          "context_preservation": 0.5,
+          "retrieval_quality": 0.0406,
+          "memory_kb": 19.83
+        },
+        "recursive": {
+          "processing_time_ms": 1.401,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 159.5,
+          "std_chunk_size_words": 41.5,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0498,
+          "memory_kb": 14.91
+        },
+        "semantic": {
+          "processing_time_ms": 20.012,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 145.5,
+          "std_chunk_size_words": 83.5,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0446,
+          "memory_kb": 41.66
+        }
+      }
+    },
+    {
+      "filename": "the_economics_of_housing_markets.html",
+      "file_type": "html",
+      "is_scanned": false,
+      "source_word_count": 292,
+      "strategies": {
+        "fixed_size": {
+          "processing_time_ms": 0.322,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 161,
+          "std_chunk_size_words": 39.0,
+          "context_preservation": 0.5,
+          "retrieval_quality": 0.0565,
+          "memory_kb": 19.88
+        },
+        "recursive": {
+          "processing_time_ms": 0.897,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 160,
+          "std_chunk_size_words": 42.0,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0657,
+          "memory_kb": 15.21
+        },
+        "semantic": {
+          "processing_time_ms": 21.316,
+          "chunk_count": 3,
+          "avg_chunk_size_words": 97.33,
+          "std_chunk_size_words": 35.2,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0855,
+          "memory_kb": 37.05
+        }
+      }
+    },
+    {
+      "filename": "the_evolution_of_urban_transportation.pdf",
+      "file_type": "pdf",
+      "is_scanned": false,
+      "source_word_count": 284,
+      "strategies": {
+        "fixed_size": {
+          "processing_time_ms": 0.362,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 157,
+          "std_chunk_size_words": 43.0,
+          "context_preservation": 0.5,
+          "retrieval_quality": 0.0512,
+          "memory_kb": 19.66
+        },
+        "recursive": {
+          "processing_time_ms": 1.512,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 157.5,
+          "std_chunk_size_words": 67.5,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0534,
+          "memory_kb": 16.7
+        },
+        "semantic": {
+          "processing_time_ms": 20.557,
+          "chunk_count": 1,
+          "avg_chunk_size_words": 284,
+          "std_chunk_size_words": 0.0,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0414,
+          "memory_kb": 44.73
+        }
+      }
+    },
+    {
+      "filename": "the_fundamentals_of_machine_learning.pdf",
+      "file_type": "pdf",
+      "is_scanned": false,
+      "source_word_count": 344,
+      "strategies": {
+        "fixed_size": {
+          "processing_time_ms": 0.344,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 187,
+          "std_chunk_size_words": 13.0,
+          "context_preservation": 0.5,
+          "retrieval_quality": 0.0552,
+          "memory_kb": 23.14
+        },
+        "recursive": {
+          "processing_time_ms": 1.65,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 186.5,
+          "std_chunk_size_words": 39.5,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0617,
+          "memory_kb": 17.06
+        },
+        "semantic": {
+          "processing_time_ms": 26.524,
+          "chunk_count": 3,
+          "avg_chunk_size_words": 114.67,
+          "std_chunk_size_words": 80.01,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.3889,
+          "memory_kb": 44.85
+        }
+      }
+    },
+    {
+      "filename": "the_rise_of_remote_work_scanned.pdf",
+      "file_type": "pdf",
+      "is_scanned": true,
+      "source_word_count": 275,
+      "strategies": {
+        "fixed_size": {
+          "processing_time_ms": 0.348,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 152.5,
+          "std_chunk_size_words": 47.5,
+          "context_preservation": 0.5,
+          "retrieval_quality": 0.0425,
+          "memory_kb": 19.04
+        },
+        "recursive": {
+          "processing_time_ms": 1.448,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 153,
+          "std_chunk_size_words": 63.0,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0535,
+          "memory_kb": 16.0
+        },
+        "semantic": {
+          "processing_time_ms": 19.78,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 137.5,
+          "std_chunk_size_words": 55.5,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0448,
+          "memory_kb": 38.84
+        }
+      }
+    },
+    {
+      "filename": "the_role_of_bees_in_ecosystems.docx",
+      "file_type": "docx",
+      "is_scanned": false,
+      "source_word_count": 305,
+      "strategies": {
+        "fixed_size": {
+          "processing_time_ms": 0.221,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 167.5,
+          "std_chunk_size_words": 32.5,
+          "context_preservation": 0.5,
+          "retrieval_quality": 0.0572,
+          "memory_kb": 20.51
+        },
+        "recursive": {
+          "processing_time_ms": 0.961,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 167,
+          "std_chunk_size_words": 45.0,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.059,
+          "memory_kb": 16.51
+        },
+        "semantic": {
+          "processing_time_ms": 22.435,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 152.5,
+          "std_chunk_size_words": 54.5,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0613,
+          "memory_kb": 42.55
+        }
+      }
+    },
+    {
+      "filename": "the_science_of_sleep.docx",
+      "file_type": "docx",
+      "is_scanned": false,
+      "source_word_count": 295,
+      "strategies": {
+        "fixed_size": {
+          "processing_time_ms": 0.207,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 162.5,
+          "std_chunk_size_words": 37.5,
+          "context_preservation": 0.5,
+          "retrieval_quality": 0.048,
+          "memory_kb": 19.92
+        },
+        "recursive": {
+          "processing_time_ms": 1.086,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 161,
+          "std_chunk_size_words": 47.0,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0483,
+          "memory_kb": 16.5
+        },
+        "semantic": {
+          "processing_time_ms": 23.975,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 147.5,
+          "std_chunk_size_words": 22.5,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0654,
+          "memory_kb": 41.22
+        }
+      }
+    },
+    {
+      "filename": "the_water_cycle_explained.html",
+      "file_type": "html",
+      "is_scanned": false,
+      "source_word_count": 287,
+      "strategies": {
+        "fixed_size": {
+          "processing_time_ms": 0.283,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 158.5,
+          "std_chunk_size_words": 41.5,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0553,
+          "memory_kb": 19.6
+        },
+        "recursive": {
+          "processing_time_ms": 0.989,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 157,
+          "std_chunk_size_words": 43.0,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0649,
+          "memory_kb": 15.32
+        },
+        "semantic": {
+          "processing_time_ms": 21.067,
+          "chunk_count": 3,
+          "avg_chunk_size_words": 95.67,
+          "std_chunk_size_words": 48.92,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.3905,
+          "memory_kb": 35.78
+        }
+      }
+    },
+    {
+      "filename": "understanding_data_privacy.docx",
+      "file_type": "docx",
+      "is_scanned": false,
+      "source_word_count": 288,
+      "strategies": {
+        "fixed_size": {
+          "processing_time_ms": 0.225,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 159,
+          "std_chunk_size_words": 41.0,
+          "context_preservation": 0.5,
+          "retrieval_quality": 0.0628,
+          "memory_kb": 19.66
+        },
+        "recursive": {
+          "processing_time_ms": 0.863,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 157,
+          "std_chunk_size_words": 47.0,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0777,
+          "memory_kb": 15.44
+        },
+        "semantic": {
+          "processing_time_ms": 22.292,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 144,
+          "std_chunk_size_words": 7.0,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.084,
+          "memory_kb": 37.28
+        }
+      }
+    },
+    {
+      "filename": "understanding_financial_markets.pdf",
+      "file_type": "pdf",
+      "is_scanned": false,
+      "source_word_count": 289,
+      "strategies": {
+        "fixed_size": {
+          "processing_time_ms": 0.323,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 159.5,
+          "std_chunk_size_words": 40.5,
+          "context_preservation": 0.5,
+          "retrieval_quality": 0.0444,
+          "memory_kb": 19.79
+        },
+        "recursive": {
+          "processing_time_ms": 1.621,
+          "chunk_count": 2,
+          "avg_chunk_size_words": 157.5,
+          "std_chunk_size_words": 47.5,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0525,
+          "memory_kb": 15.54
+        },
+        "semantic": {
+          "processing_time_ms": 21.401,
+          "chunk_count": 1,
+          "avg_chunk_size_words": 289,
+          "std_chunk_size_words": 0.0,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0384,
+          "memory_kb": 45.62
+        }
+      }
+    },
+    {
+      "filename": "urdu_climate_change.docx",
+      "file_type": "docx",
+      "is_scanned": false,
+      "source_word_count": 105,
+      "strategies": {
+        "fixed_size": {
+          "processing_time_ms": 0.089,
+          "chunk_count": 1,
+          "avg_chunk_size_words": 105,
+          "std_chunk_size_words": 0.0,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0543,
+          "memory_kb": 10.0
+        },
+        "recursive": {
+          "processing_time_ms": 0.384,
+          "chunk_count": 1,
+          "avg_chunk_size_words": 105,
+          "std_chunk_size_words": 0.0,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0543,
+          "memory_kb": 10.42
+        },
+        "semantic": {
+          "processing_time_ms": 10.838,
+          "chunk_count": 1,
+          "avg_chunk_size_words": 105,
+          "std_chunk_size_words": 0.0,
+          "context_preservation": 1.0,
+          "retrieval_quality": 0.0543,
+          "memory_kb": 24.33
+        }
+      }
+    }
+  ],
+  "summary_by_strategy": {
+    "fixed_size": {
+      "avg_processing_time_ms": 0.2732,
+      "avg_chunk_count": 1.8621,
+      "avg_chunk_size_words": 148.3276,
+      "std_chunk_size_words": 33.7759,
+      "avg_context_preservation": 0.569,
+      "avg_retrieval_quality": 0.0493,
+      "avg_memory_kb": 18.2348
+    },
+    "recursive": {
+      "avg_processing_time_ms": 1.1104,
+      "avg_chunk_count": 1.8621,
+      "avg_chunk_size_words": 147.6897,
+      "std_chunk_size_words": 44.931,
+      "avg_context_preservation": 0.9655,
+      "avg_retrieval_quality": 0.0538,
+      "avg_memory_kb": 15.139
+    },
+    "semantic": {
+      "avg_processing_time_ms": 19.944,
+      "avg_chunk_count": 2.0,
+      "avg_chunk_size_words": 137.5459,
+      "std_chunk_size_words": 43.3583,
+      "avg_context_preservation": 0.9655,
+      "avg_retrieval_quality": 0.1328,
+      "avg_memory_kb": 38.3452
+    }
+  },
+  "recommendation": "Based on this benchmark, Recursive chunking scored highest overall (composite score 0.498), balancing context preservation, retrieval quality, processing speed, and chunk-size consistency. Recursive chunking is recommended as the default strategy for most RAG and semantic search applications: it respects paragraph and sentence boundaries, which keeps chunks semantically coherent, while remaining fast enough for large-scale ingestion pipelines. Fixed-size chunking is a reasonable fallback when raw processing speed matters more than context preservation (e.g. very large corpora with tight latency budgets), and semantic chunking is worth the extra computation for high-value document sets where retrieval precision is the top priority, such as legal or medical corpora."
+}

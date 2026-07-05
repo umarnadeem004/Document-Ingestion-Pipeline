@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ingest — Document Ingestion Pipeline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+</head>
+<body>
+
+<div class="scan-glow" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">◧</span>
+    <span class="brand-name">Ingest</span>
+    <span class="brand-sub">Document Ingestion Pipeline</span>
+  </div>
+  <nav class="topnav">
+    <a href="#upload" class="nav-link active" data-view="upload">Upload</a>
+    <a href="#results" class="nav-link" data-view="results">Results</a>
+    <a href="#benchmark" class="nav-link" data-view="benchmark">Benchmark</a>
+    <button class="status-pill" id="apiStatus"><span class="dot"></span>checking API…</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ============ UPLOAD VIEW ============ -->
+  <section class="view active" id="view-upload">
+    <div class="hero">
+      <p class="eyebrow">01 — Ingest</p>
+      <h1>Feed it any document.<br>Get retrieval‑ready chunks back.</h1>
+      <p class="hero-copy">Drop in PDFs, Word files, HTML pages, or scanned/image PDFs. The pipeline extracts text (with OCR when needed), cleans it, detects language, pulls metadata, checks for duplicates, and runs three chunking strategies side by side.</p>
+    </div>
+
+    <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload documents">
+      <div class="scanline" aria-hidden="true"></div>
+      <input type="file" id="fileInput" multiple accept=".pdf,.docx,.html,.htm,.png,.jpg,.jpeg,.tiff,.bmp" hidden>
+      <div class="dropzone-inner">
+        <div class="dropzone-icon">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="6" width="32" height="36" rx="2" stroke="currentColor" stroke-width="2"/>
+            <path d="M16 18h16M16 25h16M16 32h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M24 6v10l6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 -4)"/>
+          </svg>
+        </div>
+        <p class="dropzone-title">Drag files here, or <span class="dropzone-browse">browse</span></p>
+        <p class="dropzone-sub">PDF · DOCX · HTML · Scanned PDF (OCR) · PNG / JPG — multiple files at once, up to 50MB each</p>
+      </div>
+    </div>
+
+    <div class="strategy-picker">
+      <p class="strategy-label">Chunking strategies to run</p>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" value="fixed_size" checked><span>Fixed‑Size</span></label>
+        <label class="chip"><input type="checkbox" value="recursive" checked><span>Recursive</span></label>
+        <label class="chip"><input type="checkbox" value="semantic" checked><span>Semantic</span></label>
+      </div>
+      <button class="btn-primary" id="uploadBtn" disabled>Upload &amp; Process <span id="fileCountBadge"></span></button>
+    </div>
+
+    <div class="queue" id="queue"></div>
+  </section>
+
+  <!-- ============ RESULTS VIEW ============ -->
+  <section class="view" id="view-results">
+    <div class="results-shell">
+      <aside class="doc-list" id="docList">
+        <div class="doc-list-head">
+          <p class="panel-title">Documents</p>
+          <span class="doc-count" id="docCount">0</span>
+        </div>
+        <p class="registry-hint" id="registryHint">Duplicate check uses a saved registry of past uploads.</p>
+        <button type="button" class="btn-clear-registry" id="clearRegistryBtn">Clear duplicate registry</button>
+        <div class="doc-list-items" id="docListItems">
+          <p class="empty-hint">Nothing processed yet. Upload documents to see results here.</p>
+        </div>
+      </aside>
+
+      <div class="doc-workspace" id="docDetail">
+        <p class="empty-hint centered">Select a document from the sidebar to preview it and inspect metadata, cleaned text, and chunks.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BENCHMARK VIEW ============ -->
+  <section class="view" id="view-benchmark">
+    <div class="hero small">
+      <p class="eyebrow">03 — Compare</p>
+      <h1>Chunking strategy benchmark</h1>
+      <p class="hero-copy">Aggregate results from a 20+ document benchmark run (PDF, DOCX, HTML, and OCR scans), comparing fixed‑size, recursive, and semantic chunking across speed, chunk shape, and context preservation.</p>
+    </div>
+    <div id="benchmarkContent">
+      <p class="empty-hint">Loading benchmark report…</p>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
