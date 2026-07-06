@@ -6,6 +6,7 @@ with a full web UI for uploading files and inspecting results.
 
 ![formats](https://img.shields.io/badge/formats-PDF%20%7C%20DOCX%20%7C%20HTML%20%7C%20OCR-blue)
 ![branch](https://img.shields.io/badge/branch-Umar--AI-blue)
+![sync](https://img.shields.io/badge/sync-dual--remote-green)
 
 ## What it does
 
