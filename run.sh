@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # Document Ingestion Pipeline — one-command startup script
 #
+# Linux/macOS: ./run.sh
+# Windows: use Python 3.13 from backend/ (see README Development section)
+#
 # Usage:
 #   ./run.sh              Install deps (first run only) and start the API + UI
 #   ./run.sh --no-install  Skip dependency installation and just start the server

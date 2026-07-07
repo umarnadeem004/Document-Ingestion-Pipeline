@@ -5,6 +5,7 @@ documents for use in RAG, semantic search, and question-answering systems —
 with a full web UI for uploading files and inspecting results.
 
 ![formats](https://img.shields.io/badge/formats-PDF%20%7C%20DOCX%20%7C%20HTML%20%7C%20OCR-blue)
+![branch](https://img.shields.io/badge/branch-Umar--AI-blue)
 
 ## What it does
 

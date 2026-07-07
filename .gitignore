@@ -36,3 +36,6 @@ backend/storage/db/document_registry.json
 
 # Logs
 *.log
+
+# Editor backups
+*~

@@ -166,3 +166,7 @@ Scanned PDFs are auto-detected: if a PDF's embedded text layer yields fewer than
 - Python 3.10+
 - System packages: `tesseract-ocr`, `poppler-utils`, plus `tesseract-ocr-ara` and `tesseract-ocr-urd` for Arabic/Urdu OCR (all installed automatically by `run.sh` when possible)
 - See `backend/requirements.txt` for Python packages
+
+## Development
+
+Active branch: `Umar-AI`. Push to both `origin` and `enterprise` after each commit.
