@@ -8,7 +8,7 @@
       "source_word_count": 325,
       "strategies": {
         "fixed_size": {
-          "processing_time_ms": 0.297,
+          "processing_time_ms": 0.669,
           "chunk_count": 2,
           "avg_chunk_size_words": 177.5,
           "std_chunk_size_words": 22.5,
@@ -17,7 +17,7 @@
           "memory_kb": 21.88
         },
         "recursive": {
-          "processing_time_ms": 1.327,
+          "processing_time_ms": 2.11,
           "chunk_count": 2,
           "avg_chunk_size_words": 177.5,
           "std_chunk_size_words": 25.5,
@@ -26,13 +26,13 @@
           "memory_kb": 16.34
         },
         "semantic": {
-          "processing_time_ms": 24.164,
+          "processing_time_ms": 54.892,
           "chunk_count": 2,
           "avg_chunk_size_words": 162.5,
           "std_chunk_size_words": 131.5,
           "context_preservation": 1.0,
           "retrieval_quality": 0.5143,
-          "memory_kb": 45.19
+          "memory_kb": 44.78
         }
       }
     },
@@ -43,31 +43,31 @@
       "source_word_count": 306,
       "strategies": {
         "fixed_size": {
-          "processing_time_ms": 0.344,
+          "processing_time_ms": 2.1,
           "chunk_count": 2,
           "avg_chunk_size_words": 168,
           "std_chunk_size_words": 32.0,
           "context_preservation": 0.5,
-          "retrieval_quality": 0.0842,
-          "memory_kb": 22.2
+          "retrieval_quality": 0.0832,
+          "memory_kb": 22.21
         },
         "recursive": {
-          "processing_time_ms": 1.517,
+          "processing_time_ms": 4.061,
           "chunk_count": 2,
           "avg_chunk_size_words": 167,
           "std_chunk_size_words": 49.0,
           "context_preservation": 1.0,
-          "retrieval_quality": 0.0795,
-          "memory_kb": 17.86
+          "retrieval_quality": 0.0785,
+          "memory_kb": 17.92
         },
         "semantic": {
-          "processing_time_ms": 19.014,
+          "processing_time_ms": 54.163,
           "chunk_count": 3,
           "avg_chunk_size_words": 102,
           "std_chunk_size_words": 53.16,
           "context_preservation": 1.0,
-          "retrieval_quality": 0.1378,
-          "memory_kb": 51.09
+          "retrieval_quality": 0.1067,
+          "memory_kb": 50.64
         }
       }
     },
@@ -78,7 +78,7 @@
       "source_word_count": 79,
       "strategies": {
         "fixed_size": {
-          "processing_time_ms": 0.082,
+          "processing_time_ms": 0.197,
           "chunk_count": 1,
           "avg_chunk_size_words": 79,
           "std_chunk_size_words": 0.0,
@@ -87,7 +87,7 @@
           "memory_kb": 8.06
         },
         "recursive": {
-          "processing_time_ms": 0.313,
+          "processing_time_ms": 0.904,
           "chunk_count": 1,
           "avg_chunk_size_words": 79,
           "std_chunk_size_words": 0.0,
@@ -96,13 +96,13 @@
           "memory_kb": 8.84
         },
         "semantic": {
-          "processing_time_ms": 10.95,
+          "processing_time_ms": 31.727,
           "chunk_count": 1,
           "avg_chunk_size_words": 79,
           "std_chunk_size_words": 0.0,
           "context_preservation": 1.0,
           "retrieval_quality": 0.0277,
-          "memory_kb": 22.93
+          "memory_kb": 22.98
         }
       }
     },
@@ -113,7 +113,7 @@
       "source_word_count": 79,
       "strategies": {
         "fixed_size": {
-          "processing_time_ms": 0.098,
+          "processing_time_ms": 0.169,
           "chunk_count": 1,
           "avg_chunk_size_words": 79,
           "std_chunk_size_words": 0.0,
@@ -122,22 +122,22 @@
           "memory_kb": 8.02
         },
         "recursive": {
-          "processing_time_ms": 0.344,
+          "processing_time_ms": 0.743,
           "chunk_count": 1,
           "avg_chunk_size_words": 79,
           "std_chunk_size_words": 0.0,
           "context_preservation": 1.0,
           "retrieval_quality": 0.0277,
-          "memory_kb": 9.06
+          "memory_kb": 8.84
         },
         "semantic": {
-          "processing_time_ms": 10.896,
+          "processing_time_ms": 36.796,
           "chunk_count": 1,
           "avg_chunk_size_words": 79,
           "std_chunk_size_words": 0.0,
           "context_preservation": 1.0,
           "retrieval_quality": 0.0277,
-          "memory_kb": 23.01
+          "memory_kb": 22.53
         }
       }
     },
@@ -148,7 +148,7 @@
       "source_word_count": 18,
       "strategies": {
         "fixed_size": {
-          "processing_time_ms": 0.054,
+          "processing_time_ms": 0.095,
           "chunk_count": 1,
           "avg_chunk_size_words": 18,
           "std_chunk_size_words": 0.0,
@@ -157,7 +157,7 @@
           "memory_kb": 2.21
         },
         "recursive": {
-          "processing_time_ms": 0.354,
+          "processing_time_ms": 0.403,
           "chunk_count": 1,
           "avg_chunk_size_words": 18,
           "std_chunk_size_words": 0.0,
@@ -166,7 +166,7 @@
           "memory_kb": 4.54
         },
         "semantic": {
-          "processing_time_ms": 4.902,
+          "processing_time_ms": 10.515,
           "chunk_count": 1,
           "avg_chunk_size_words": 18,
           "std_chunk_size_words": 0.0,
@@ -183,7 +183,7 @@
       "source_word_count": 255,
       "strategies": {
         "fixed_size": {
-          "processing_time_ms": 0.213,
+          "processing_time_ms": 0.52,
           "chunk_count": 2,
           "avg_chunk_size_words": 142.5,
           "std_chunk_size_words": 57.5,
@@ -192,7 +192,7 @@
           "memory_kb": 17.9
         },
         "recursive": {
-          "processing_time_ms": 0.91,
+          "processing_time_ms": 1.943,
           "chunk_count": 2,
           "avg_chunk_size_words": 142,
           "std_chunk_size_words": 58.0,
@@ -201,13 +201,13 @@
           "memory_kb": 15.88
         },
         "semantic": {
-          "processing_time_ms": 22.857,
+          "processing_time_ms": 66.971,
           "chunk_count": 1,
           "avg_chunk_size_words": 255,
           "std_chunk_size_words": 0.0,
           "context_preservation": 1.0,
           "retrieval_quality": 0.0318,
-          "memory_kb": 42.22
+          "memory_kb": 44.16
         }
       }
     },
@@ -218,7 +218,7 @@
       "source_word_count": 282,
       "strategies": {
         "fixed_size": {
-          "processing_time_ms": 0.234,
+          "processing_time_ms": 0.625,
           "chunk_count": 2,
           "avg_chunk_size_words": 156,
           "std_chunk_size_words": 44.0,
@@ -227,22 +227,22 @@
           "memory_kb": 19.41
         },
         "recursive": {
-          "processing_time_ms": 0.882,
+          "processing_time_ms": 2.528,
           "chunk_count": 2,
           "avg_chunk_size_words": 156,
           "std_chunk_size_words": 69.0,
           "context_preservation": 1.0,
           "retrieval_quality": 0.0519,
-          "memory_kb": 16.99
+          "memory_kb": 16.8
         },
         "semantic": {
-          "processing_time_ms": 20.859,
+          "processing_time_ms": 56.296,
           "chunk_count": 2,
           "avg_chunk_size_words": 141,
           "std_chunk_size_words": 28.0,
           "context_preservation": 1.0,
           "retrieval_quality": 0.054,
-          "memory_kb": 36.2
+          "memory_kb": 36.24
         }
       }
     },
@@ -253,7 +253,7 @@
       "source_word_count": 280,
       "strategies": {
         "fixed_size": {
-          "processing_time_ms": 0.257,
+          "processing_time_ms": 0.483,
           "chunk_count": 2,
           "avg_chunk_size_words": 155,
           "std_chunk_size_words": 45.0,
@@ -262,7 +262,7 @@
           "memory_kb": 19.0
         },
         "recursive": {
-          "processing_time_ms": 0.864,
+          "processing_time_ms": 2.434,
           "chunk_count": 2,
           "avg_chunk_size_words": 155,
           "std_chunk_size_words": 68.0,
@@ -271,13 +271,13 @@
           "memory_kb": 16.71
         },
         "semantic": {
-          "processing_time_ms": 23.688,
+          "processing_time_ms": 60.82,
           "chunk_count": 2,
           "avg_chunk_size_words": 140,
           "std_chunk_size_words": 58.0,
           "context_preservation": 1.0,
           "retrieval_quality": 0.0367,
-          "memory_kb": 35.69
+          "memory_kb": 35.96
         }
       }
     },
@@ -288,7 +288,7 @@
       "source_word_count": 280,
       "strategies": {
         "fixed_size": {
-          "processing_time_ms": 0.373,
+          "processing_time_ms": 0.534,
           "chunk_count": 2,
           "avg_chunk_size_words": 155,
           "std_chunk_size_words": 45.0,
@@ -297,7 +297,7 @@
           "memory_kb": 19.27
         },
         "recursive": {
-          "processing_time_ms": 1.389,
+          "processing_time_ms": 3.996,
           "chunk_count": 2,
           "avg_chunk_size_words": 155,
           "std_chunk_size_words": 68.0,
@@ -306,13 +306,13 @@
           "memory_kb": 16.34
         },
         "semantic": {
-          "processing_time_ms": 20.036,
+          "processing_time_ms": 58.696,
           "chunk_count": 3,
           "avg_chunk_size_words": 93.33,
           "std_chunk_size_words": 46.15,
           "context_preservation": 1.0,
           "retrieval_quality": 0.392,
-          "memory_kb": 35.58
+          "memory_kb": 35.44
         }
       }
     },
@@ -323,7 +323,7 @@
       "source_word_count": 278,
       "strategies": {
         "fixed_size": {
-          "processing_time_ms": 0.434,
+          "processing_time_ms": 0.57,
           "chunk_count": 2,
           "avg_chunk_size_words": 154,
           "std_chunk_size_words": 46.0,
@@ -332,7 +332,7 @@
           "memory_kb": 19.25
         },
         "recursive": {
-          "processing_time_ms": 1.441,
+          "processing_time_ms": 3.729,
           "chunk_count": 2,
           "avg_chunk_size_words": 154,
           "std_chunk_size_words": 67.0,
@@ -341,13 +341,13 @@
           "memory_kb": 16.41
         },
         "semantic": {
-          "processing_time_ms": 24.377,
+          "processing_time_ms": 52.1,
           "chunk_count": 2,
           "avg_chunk_size_words": 139,
           "std_chunk_size_words": 59.0,
           "context_preservation": 1.0,
           "retrieval_quality": 0.0448,
-          "memory_kb": 40.21
+          "memory_kb": 40.07
         }
       }
     },
@@ -358,7 +358,7 @@
       "source_word_count": 289,
       "strategies": {
         "fixed_size": {
-          "processing_time_ms": 0.362,
+          "processing_time_ms": 0.327,
           "chunk_count": 2,
           "avg_chunk_size_words": 159.5,
           "std_chunk_size_words": 40.5,
@@ -367,7 +367,7 @@
           "memory_kb": 19.47
         },
         "recursive": {
-          "processing_time_ms": 1.417,
+          "processing_time_ms": 2.066,
           "chunk_count": 2,
           "avg_chunk_size_words": 157.5,
           "std_chunk_size_words": 47.5,
@@ -376,13 +376,13 @@
           "memory_kb": 15.13
         },
         "semantic": {
-          "processing_time_ms": 20.708,
+          "processing_time_ms": 30.189,
           "chunk_count": 2,
           "avg_chunk_size_words": 144.5,
           "std_chunk_size_words": 43.5,
           "context_preservation": 1.0,
           "retrieval_quality": 0.0393,
-          "memory_kb": 38.68
+          "memory_kb": 38.81
         }
       }
     },
@@ -393,7 +393,7 @@
       "source_word_count": 288,
       "strategies": {
         "fixed_size": {
-          "processing_time_ms": 0.214,
+          "processing_time_ms": 0.491,
           "chunk_count": 2,
           "avg_chunk_size_words": 159,
           "std_chunk_size_words": 41.0,
@@ -402,7 +402,7 @@
           "memory_kb": 19.84
         },
         "recursive": {
-          "processing_time_ms": 0.957,
+          "processing_time_ms": 2.393,
           "chunk_count": 2,
           "avg_chunk_size_words": 157.5,
           "std_chunk_size_words": 43.5,
@@ -411,13 +411,13 @@
           "memory_kb": 15.91
         },
         "semantic": {
-          "processing_time_ms": 22.423,
+          "processing_time_ms": 58.639,
           "chunk_count": 2,
           "avg_chunk_size_words": 144,
           "std_chunk_size_words": 83.0,
           "context_preservation": 1.0,
           "retrieval_quality": 0.05,
-          "memory_kb": 43.47
+          "memory_kb": 43.29
         }
       }
     },
@@ -428,7 +428,7 @@
       "source_word_count": 301,
       "strategies": {
         "fixed_size": {
-          "processing_time_ms": 0.288,
+          "processing_time_ms": 0.536,
           "chunk_count": 2,
           "avg_chunk_size_words": 165.5,
           "std_chunk_size_words": 34.5,
@@ -437,7 +437,7 @@
           "memory_kb": 20.38
         },
         "recursive": {
-          "processing_time_ms": 0.941,
+          "processing_time_ms": 2.401,
           "chunk_count": 2,
           "avg_chunk_size_words": 164.5,
           "std_chunk_size_words": 46.5,
@@ -446,13 +446,13 @@
           "memory_kb": 16.47
         },
         "semantic": {
-          "processing_time_ms": 21.224,
+          "processing_time_ms": 41.8,
           "chunk_count": 3,
           "avg_chunk_size_words": 100.33,
           "std_chunk_size_words": 33.99,
           "context_preservation": 1.0,
           "retrieval_quality": 0.1099,
-          "memory_kb": 39.0
+          "memory_kb": 38.94
         }
       }
     },
@@ -463,7 +463,7 @@
       "source_word_count": 293,
       "strategies": {
         "fixed_size": {
-          "processing_time_ms": 0.32,
+          "processing_time_ms": 0.525,
           "chunk_count": 2,
           "avg_chunk_size_words": 161.5,
           "std_chunk_size_words": 38.5,
@@ -472,7 +472,7 @@
           "memory_kb": 20.1
         },
         "recursive": {
-          "processing_time_ms": 1.44,
+          "processing_time_ms": 3.455,
           "chunk_count": 2,
           "avg_chunk_size_words": 160,
           "std_chunk_size_words": 46.0,
@@ -481,13 +481,13 @@
           "memory_kb": 15.69
         },
         "semantic": {
-          "processing_time_ms": 20.132,
+          "processing_time_ms": 56.837,
           "chunk_count": 2,
           "avg_chunk_size_words": 146.5,
           "std_chunk_size_words": 51.5,
           "context_preservation": 1.0,
           "retrieval_quality": 0.0425,
-          "memory_kb": 39.68
+          "memory_kb": 39.46
         }
       }
     },
@@ -498,31 +498,31 @@
       "source_word_count": 277,
       "strategies": {
         "fixed_size": {
-          "processing_time_ms": 0.372,
+          "processing_time_ms": 0.572,
           "chunk_count": 2,
           "avg_chunk_size_words": 153.5,
           "std_chunk_size_words": 46.5,
           "context_preservation": 0.5,
-          "retrieval_quality": 0.0718,
-          "memory_kb": 20.74
+          "retrieval_quality": 0.0538,
+          "memory_kb": 19.26
         },
         "recursive": {
-          "processing_time_ms": 1.42,
+          "processing_time_ms": 3.193,
           "chunk_count": 2,
           "avg_chunk_size_words": 154,
           "std_chunk_size_words": 64.0,
           "context_preservation": 1.0,
-          "retrieval_quality": 0.0855,
-          "memory_kb": 18.1
+          "retrieval_quality": 0.0682,
+          "memory_kb": 16.3
         },
         "semantic": {
-          "processing_time_ms": 19.224,
+          "processing_time_ms": 52.151,
           "chunk_count": 2,
           "avg_chunk_size_words": 138.5,
           "std_chunk_size_words": 54.5,
           "context_preservation": 1.0,
-          "retrieval_quality": 0.0965,
-          "memory_kb": 50.33
+          "retrieval_quality": 0.0694,
+          "memory_kb": 39.18
         }
       }
     },
@@ -533,7 +533,7 @@
       "source_word_count": 301,
       "strategies": {
         "fixed_size": {
-          "processing_time_ms": 0.267,
+          "processing_time_ms": 0.575,
           "chunk_count": 2,
           "avg_chunk_size_words": 165.5,
           "std_chunk_size_words": 34.5,
@@ -542,22 +542,22 @@
           "memory_kb": 20.55
         },
         "recursive": {
-          "processing_time_ms": 1.003,
+          "processing_time_ms": 2.385,
           "chunk_count": 2,
           "avg_chunk_size_words": 164,
           "std_chunk_size_words": 50.0,
           "context_preservation": 1.0,
           "retrieval_quality": 0.0459,
-          "memory_kb": 17.13
+          "memory_kb": 16.81
         },
         "semantic": {
-          "processing_time_ms": 22.674,
+          "processing_time_ms": 60.96,
           "chunk_count": 2,
           "avg_chunk_size_words": 150.5,
           "std_chunk_size_words": 121.5,
           "context_preservation": 1.0,
           "retrieval_quality": 0.5158,
-          "memory_kb": 46.3
+          "memory_kb": 42.95
         }
       }
     },
@@ -568,7 +568,7 @@
       "source_word_count": 300,
       "strategies": {
         "fixed_size": {
-          "processing_time_ms": 0.327,
+          "processing_time_ms": 0.633,
           "chunk_count": 2,
           "avg_chunk_size_words": 165,
           "std_chunk_size_words": 35.0,
@@ -577,7 +577,7 @@
           "memory_kb": 20.09
         },
         "recursive": {
-          "processing_time_ms": 1.414,
+          "processing_time_ms": 1.999,
           "chunk_count": 2,
           "avg_chunk_size_words": 163.5,
           "std_chunk_size_words": 49.5,
@@ -586,7 +586,7 @@
           "memory_kb": 15.56
         },
         "semantic": {
-          "processing_time_ms": 20.185,
+          "processing_time_ms": 41.423,
           "chunk_count": 3,
           "avg_chunk_size_words": 100,
           "std_chunk_size_words": 53.46,
@@ -603,7 +603,7 @@
       "source_word_count": 286,
       "strategies": {
         "fixed_size": {
-          "processing_time_ms": 0.34,
+          "processing_time_ms": 0.574,
           "chunk_count": 2,
           "avg_chunk_size_words": 158,
           "std_chunk_size_words": 42.0,
@@ -612,7 +612,7 @@
           "memory_kb": 19.41
         },
         "recursive": {
-          "processing_time_ms": 1.456,
+          "processing_time_ms": 3.923,
           "chunk_count": 2,
           "avg_chunk_size_words": 158.5,
           "std_chunk_size_words": 68.5,
@@ -621,13 +621,13 @@
           "memory_kb": 16.46
         },
         "semantic": {
-          "processing_time_ms": 19.865,
+          "processing_time_ms": 59.523,
           "chunk_count": 2,
           "avg_chunk_size_words": 143,
           "std_chunk_size_words": 53.0,
           "context_preservation": 1.0,
           "retrieval_quality": 0.0594,
-          "memory_kb": 39.31
+          "memory_kb": 39.26
         }
       }
     },
@@ -638,7 +638,7 @@
       "source_word_count": 291,
       "strategies": {
         "fixed_size": {
-          "processing_time_ms": 0.322,
+          "processing_time_ms": 0.329,
           "chunk_count": 2,
           "avg_chunk_size_words": 160.5,
           "std_chunk_size_words": 39.5,
@@ -647,7 +647,7 @@
           "memory_kb": 19.83
         },
         "recursive": {
-          "processing_time_ms": 1.401,
+          "processing_time_ms": 1.934,
           "chunk_count": 2,
           "avg_chunk_size_words": 159.5,
           "std_chunk_size_words": 41.5,
@@ -656,13 +656,13 @@
           "memory_kb": 14.91
         },
         "semantic": {
-          "processing_time_ms": 20.012,
+          "processing_time_ms": 54.299,
           "chunk_count": 2,
           "avg_chunk_size_words": 145.5,
           "std_chunk_size_words": 83.5,
           "context_preservation": 1.0,
           "retrieval_quality": 0.0446,
-          "memory_kb": 41.66
+          "memory_kb": 41.3
         }
       }
     },
@@ -673,7 +673,7 @@
       "source_word_count": 292,
       "strategies": {
         "fixed_size": {
-          "processing_time_ms": 0.322,
+          "processing_time_ms": 0.54,
           "chunk_count": 2,
           "avg_chunk_size_words": 161,
           "std_chunk_size_words": 39.0,
@@ -682,22 +682,22 @@
           "memory_kb": 19.88
         },
         "recursive": {
-          "processing_time_ms": 0.897,
+          "processing_time_ms": 2.603,
           "chunk_count": 2,
           "avg_chunk_size_words": 160,
           "std_chunk_size_words": 42.0,
           "context_preservation": 1.0,
           "retrieval_quality": 0.0657,
-          "memory_kb": 15.21
+          "memory_kb": 15.35
         },
         "semantic": {
-          "processing_time_ms": 21.316,
+          "processing_time_ms": 58.678,
           "chunk_count": 3,
           "avg_chunk_size_words": 97.33,
           "std_chunk_size_words": 35.2,
           "context_preservation": 1.0,
           "retrieval_quality": 0.0855,
-          "memory_kb": 37.05
+          "memory_kb": 36.79
         }
       }
     },
@@ -708,7 +708,7 @@
       "source_word_count": 284,
       "strategies": {
         "fixed_size": {
-          "processing_time_ms": 0.362,
+          "processing_time_ms": 0.53,
           "chunk_count": 2,
           "avg_chunk_size_words": 157,
           "std_chunk_size_words": 43.0,
@@ -717,7 +717,7 @@
           "memory_kb": 19.66
         },
         "recursive": {
-          "processing_time_ms": 1.512,
+          "processing_time_ms": 3.83,
           "chunk_count": 2,
           "avg_chunk_size_words": 157.5,
           "std_chunk_size_words": 67.5,
@@ -726,13 +726,13 @@
           "memory_kb": 16.7
         },
         "semantic": {
-          "processing_time_ms": 20.557,
+          "processing_time_ms": 53.604,
           "chunk_count": 1,
           "avg_chunk_size_words": 284,
           "std_chunk_size_words": 0.0,
           "context_preservation": 1.0,
           "retrieval_quality": 0.0414,
-          "memory_kb": 44.73
+          "memory_kb": 44.59
         }
       }
     },
@@ -743,7 +743,7 @@
       "source_word_count": 344,
       "strategies": {
         "fixed_size": {
-          "processing_time_ms": 0.344,
+          "processing_time_ms": 0.485,
           "chunk_count": 2,
           "avg_chunk_size_words": 187,
           "std_chunk_size_words": 13.0,
@@ -752,7 +752,7 @@
           "memory_kb": 23.14
         },
         "recursive": {
-          "processing_time_ms": 1.65,
+          "processing_time_ms": 2.768,
           "chunk_count": 2,
           "avg_chunk_size_words": 186.5,
           "std_chunk_size_words": 39.5,
@@ -761,13 +761,13 @@
           "memory_kb": 17.06
         },
         "semantic": {
-          "processing_time_ms": 26.524,
+          "processing_time_ms": 47.304,
           "chunk_count": 3,
           "avg_chunk_size_words": 114.67,
           "std_chunk_size_words": 80.01,
           "context_preservation": 1.0,
           "retrieval_quality": 0.3889,
-          "memory_kb": 44.85
+          "memory_kb": 44.77
         }
       }
     },
@@ -778,7 +778,7 @@
       "source_word_count": 275,
       "strategies": {
         "fixed_size": {
-          "processing_time_ms": 0.348,
+          "processing_time_ms": 0.532,
           "chunk_count": 2,
           "avg_chunk_size_words": 152.5,
           "std_chunk_size_words": 47.5,
@@ -787,7 +787,7 @@
           "memory_kb": 19.04
         },
         "recursive": {
-          "processing_time_ms": 1.448,
+          "processing_time_ms": 3.405,
           "chunk_count": 2,
           "avg_chunk_size_words": 153,
           "std_chunk_size_words": 63.0,
@@ -796,13 +796,13 @@
           "memory_kb": 16.0
         },
         "semantic": {
-          "processing_time_ms": 19.78,
+          "processing_time_ms": 53.143,
           "chunk_count": 2,
           "avg_chunk_size_words": 137.5,
           "std_chunk_size_words": 55.5,
           "context_preservation": 1.0,
           "retrieval_quality": 0.0448,
-          "memory_kb": 38.84
+          "memory_kb": 38.75
         }
       }
     },
@@ -813,7 +813,7 @@
       "source_word_count": 305,
       "strategies": {
         "fixed_size": {
-          "processing_time_ms": 0.221,
+          "processing_time_ms": 0.551,
           "chunk_count": 2,
           "avg_chunk_size_words": 167.5,
           "std_chunk_size_words": 32.5,
@@ -822,7 +822,7 @@
           "memory_kb": 20.51
         },
         "recursive": {
-          "processing_time_ms": 0.961,
+          "processing_time_ms": 2.361,
           "chunk_count": 2,
           "avg_chunk_size_words": 167,
           "std_chunk_size_words": 45.0,
@@ -831,13 +831,13 @@
           "memory_kb": 16.51
         },
         "semantic": {
-          "processing_time_ms": 22.435,
+          "processing_time_ms": 61.913,
           "chunk_count": 2,
           "avg_chunk_size_words": 152.5,
           "std_chunk_size_words": 54.5,
           "context_preservation": 1.0,
           "retrieval_quality": 0.0613,
-          "memory_kb": 42.55
+          "memory_kb": 42.56
         }
       }
     },
@@ -848,7 +848,7 @@
       "source_word_count": 295,
       "strategies": {
         "fixed_size": {
-          "processing_time_ms": 0.207,
+          "processing_time_ms": 0.523,
           "chunk_count": 2,
           "avg_chunk_size_words": 162.5,
           "std_chunk_size_words": 37.5,
@@ -857,7 +857,7 @@
           "memory_kb": 19.92
         },
         "recursive": {
-          "processing_time_ms": 1.086,
+          "processing_time_ms": 2.671,
           "chunk_count": 2,
           "avg_chunk_size_words": 161,
           "std_chunk_size_words": 47.0,
@@ -866,13 +866,13 @@
           "memory_kb": 16.5
         },
         "semantic": {
-          "processing_time_ms": 23.975,
+          "processing_time_ms": 68.165,
           "chunk_count": 2,
           "avg_chunk_size_words": 147.5,
           "std_chunk_size_words": 22.5,
           "context_preservation": 1.0,
           "retrieval_quality": 0.0654,
-          "memory_kb": 41.22
+          "memory_kb": 41.32
         }
       }
     },
@@ -883,7 +883,7 @@
       "source_word_count": 287,
       "strategies": {
         "fixed_size": {
-          "processing_time_ms": 0.283,
+          "processing_time_ms": 0.519,
           "chunk_count": 2,
           "avg_chunk_size_words": 158.5,
           "std_chunk_size_words": 41.5,
@@ -892,22 +892,22 @@
           "memory_kb": 19.6
         },
         "recursive": {
-          "processing_time_ms": 0.989,
+          "processing_time_ms": 3.725,
           "chunk_count": 2,
           "avg_chunk_size_words": 157,
           "std_chunk_size_words": 43.0,
           "context_preservation": 1.0,
           "retrieval_quality": 0.0649,
-          "memory_kb": 15.32
+          "memory_kb": 15.46
         },
         "semantic": {
-          "processing_time_ms": 21.067,
+          "processing_time_ms": 57.835,
           "chunk_count": 3,
           "avg_chunk_size_words": 95.67,
           "std_chunk_size_words": 48.92,
           "context_preservation": 1.0,
           "retrieval_quality": 0.3905,
-          "memory_kb": 35.78
+          "memory_kb": 36.24
         }
       }
     },
@@ -918,7 +918,7 @@
       "source_word_count": 288,
       "strategies": {
         "fixed_size": {
-          "processing_time_ms": 0.225,
+          "processing_time_ms": 0.564,
           "chunk_count": 2,
           "avg_chunk_size_words": 159,
           "std_chunk_size_words": 41.0,
@@ -927,22 +927,22 @@
           "memory_kb": 19.66
         },
         "recursive": {
-          "processing_time_ms": 0.863,
+          "processing_time_ms": 2.765,
           "chunk_count": 2,
           "avg_chunk_size_words": 157,
           "std_chunk_size_words": 47.0,
           "context_preservation": 1.0,
           "retrieval_quality": 0.0777,
-          "memory_kb": 15.44
+          "memory_kb": 15.67
         },
         "semantic": {
-          "processing_time_ms": 22.292,
+          "processing_time_ms": 65.209,
           "chunk_count": 2,
           "avg_chunk_size_words": 144,
           "std_chunk_size_words": 7.0,
           "context_preservation": 1.0,
           "retrieval_quality": 0.084,
-          "memory_kb": 37.28
+          "memory_kb": 37.27
         }
       }
     },
@@ -953,7 +953,7 @@
       "source_word_count": 289,
       "strategies": {
         "fixed_size": {
-          "processing_time_ms": 0.323,
+          "processing_time_ms": 0.284,
           "chunk_count": 2,
           "avg_chunk_size_words": 159.5,
           "std_chunk_size_words": 40.5,
@@ -962,7 +962,7 @@
           "memory_kb": 19.79
         },
         "recursive": {
-          "processing_time_ms": 1.621,
+          "processing_time_ms": 1.911,
           "chunk_count": 2,
           "avg_chunk_size_words": 157.5,
           "std_chunk_size_words": 47.5,
@@ -971,13 +971,13 @@
           "memory_kb": 15.54
         },
         "semantic": {
-          "processing_time_ms": 21.401,
+          "processing_time_ms": 33.48,
           "chunk_count": 1,
           "avg_chunk_size_words": 289,
           "std_chunk_size_words": 0.0,
           "context_preservation": 1.0,
           "retrieval_quality": 0.0384,
-          "memory_kb": 45.62
+          "memory_kb": 45.57
         }
       }
     },
@@ -988,7 +988,7 @@
       "source_word_count": 105,
       "strategies": {
         "fixed_size": {
-          "processing_time_ms": 0.089,
+          "processing_time_ms": 0.177,
           "chunk_count": 1,
           "avg_chunk_size_words": 105,
           "std_chunk_size_words": 0.0,
@@ -997,7 +997,7 @@
           "memory_kb": 10.0
         },
         "recursive": {
-          "processing_time_ms": 0.384,
+          "processing_time_ms": 0.748,
           "chunk_count": 1,
           "avg_chunk_size_words": 105,
           "std_chunk_size_words": 0.0,
@@ -1006,45 +1006,45 @@
           "memory_kb": 10.42
         },
         "semantic": {
-          "processing_time_ms": 10.838,
+          "processing_time_ms": 31.429,
           "chunk_count": 1,
           "avg_chunk_size_words": 105,
           "std_chunk_size_words": 0.0,
           "context_preservation": 1.0,
           "retrieval_quality": 0.0543,
-          "memory_kb": 24.33
+          "memory_kb": 24.29
         }
       }
     }
   ],
   "summary_by_strategy": {
     "fixed_size": {
-      "avg_processing_time_ms": 0.2732,
+      "avg_processing_time_ms": 0.5251,
       "avg_chunk_count": 1.8621,
       "avg_chunk_size_words": 148.3276,
       "std_chunk_size_words": 33.7759,
       "avg_context_preservation": 0.569,
-      "avg_retrieval_quality": 0.0493,
-      "avg_memory_kb": 18.2348
+      "avg_retrieval_quality": 0.0487,
+      "avg_memory_kb": 18.1841
     },
     "recursive": {
-      "avg_processing_time_ms": 1.1104,
+      "avg_processing_time_ms": 2.5306,
       "avg_chunk_count": 1.8621,
       "avg_chunk_size_words": 147.6897,
       "std_chunk_size_words": 44.931,
       "avg_context_preservation": 0.9655,
-      "avg_retrieval_quality": 0.0538,
-      "avg_memory_kb": 15.139
+      "avg_retrieval_quality": 0.0532,
+      "avg_memory_kb": 15.0714
     },
     "semantic": {
-      "avg_processing_time_ms": 19.944,
+      "avg_processing_time_ms": 50.6744,
       "avg_chunk_count": 2.0,
       "avg_chunk_size_words": 137.5459,
       "std_chunk_size_words": 43.3583,
       "avg_context_preservation": 0.9655,
-      "avg_retrieval_quality": 0.1328,
-      "avg_memory_kb": 38.3452
+      "avg_retrieval_quality": 0.1308,
+      "avg_memory_kb": 37.8397
     }
   },
-  "recommendation": "Based on this benchmark, Recursive chunking scored highest overall (composite score 0.498), balancing context preservation, retrieval quality, processing speed, and chunk-size consistency. Recursive chunking is recommended as the default strategy for most RAG and semantic search applications: it respects paragraph and sentence boundaries, which keeps chunks semantically coherent, while remaining fast enough for large-scale ingestion pipelines. Fixed-size chunking is a reasonable fallback when raw processing speed matters more than context preservation (e.g. very large corpora with tight latency budgets), and semantic chunking is worth the extra computation for high-value document sets where retrieval precision is the top priority, such as legal or medical corpora."
+  "recommendation": "Based on this benchmark, Recursive chunking scored highest overall (composite score 0.499), balancing context preservation, retrieval quality, processing speed, and chunk-size consistency. Recursive chunking is recommended as the default strategy for most RAG and semantic search applications: it respects paragraph and sentence boundaries, which keeps chunks semantically coherent, while remaining fast enough for large-scale ingestion pipelines. Fixed-size chunking is a reasonable fallback when raw processing speed matters more than context preservation (e.g. very large corpora with tight latency budgets), and semantic chunking is worth the extra computation for high-value document sets where retrieval precision is the top priority, such as legal or medical corpora."
 }

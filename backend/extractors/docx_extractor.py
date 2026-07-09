@@ -22,6 +22,18 @@ class DocxExtractionResult:
     headings: List[str]
 
 
+def _append_paragraph(para, parts: List[str], headings: List[str]) -> None:
+    text = para.text.strip()
+    if not text:
+        return
+    style_name = (para.style.name or "").lower() if para.style else ""
+    if "heading" in style_name or "title" in style_name:
+        headings.append(text)
+        parts.append(f"\n## {text}\n")
+    else:
+        parts.append(text)
+
+
 def extract_docx_text(file_bytes: bytes) -> DocxExtractionResult:
     document = docx.Document(io.BytesIO(file_bytes))
 
@@ -29,15 +41,15 @@ def extract_docx_text(file_bytes: bytes) -> DocxExtractionResult:
     headings: List[str] = []
 
     for para in document.paragraphs:
-        text = para.text.strip()
-        if not text:
-            continue
-        style_name = (para.style.name or "").lower() if para.style else ""
-        if "heading" in style_name or "title" in style_name:
-            headings.append(text)
-            parts.append(f"\n## {text}\n")
-        else:
-            parts.append(text)
+        _append_paragraph(para, parts, headings)
+
+    # Headers and footers often hold title/page metadata omitted from body paragraphs.
+    for section in document.sections:
+        for container in (section.header, section.footer):
+            if container is None:
+                continue
+            for para in container.paragraphs:
+                _append_paragraph(para, parts, headings)
 
     for table in document.tables:
         for row in table.rows:

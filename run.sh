@@ -16,20 +16,46 @@ if [[ "$1" != "--no-install" ]]; then
 
   echo "==> Checking system dependencies (tesseract-ocr, poppler-utils)..."
   if ! command -v tesseract >/dev/null 2>&1; then
-    echo "    tesseract not found — installing via apt (requires sudo)..."
-    sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr poppler-utils
+    BUNDLED_TESS="$SCRIPT_DIR/tools/ocr-env/bin/tesseract"
+    if [[ -x "$BUNDLED_TESS" ]]; then
+      echo "    using bundled tesseract at tools/ocr-env"
+    else
+      echo "    tesseract not found — trying apt (sudo) or user-space micromamba install..."
+      if sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr poppler-utils 2>/dev/null; then
+        echo "    installed via apt"
+      else
+        echo "    apt unavailable — installing tesseract via micromamba into tools/ocr-env (no sudo)..."
+        mkdir -p "$SCRIPT_DIR/tools"
+        if [[ ! -x "$SCRIPT_DIR/tools/bin/micromamba" ]]; then
+          curl -Ls https://micro.mamba.pm/api/micromamba/linux-64/latest \
+            | tar -xj -C "$SCRIPT_DIR/tools" bin/micromamba
+        fi
+        "$SCRIPT_DIR/tools/bin/micromamba" create -y -p "$SCRIPT_DIR/tools/ocr-env" -c conda-forge tesseract
+        echo "    bundled tesseract ready at tools/ocr-env"
+      fi
+    fi
   fi
 
+  if ! command -v pdftoppm >/dev/null 2>&1; then
+    echo "    poppler-utils (pdftoppm) not found — installing via apt (requires sudo)..."
+    sudo apt-get install -y -qq poppler-utils || echo "    WARNING: poppler-utils missing; scanned PDF OCR will fail"
+  fi
+
+  TESS_CMD="$(command -v tesseract 2>/dev/null || true)"
+  [[ -z "$TESS_CMD" && -x "$SCRIPT_DIR/tools/ocr-env/bin/tesseract" ]] && TESS_CMD="$SCRIPT_DIR/tools/ocr-env/bin/tesseract"
+
   echo "==> Checking OCR language packs (English, Arabic, Urdu)..."
-  MISSING_LANGS=""
-  for lang in ara urd; do
-    if ! tesseract --list-langs 2>/dev/null | grep -qx "$lang"; then
-      MISSING_LANGS="$MISSING_LANGS tesseract-ocr-$lang"
+  if [[ -n "$TESS_CMD" ]]; then
+    MISSING_LANGS=""
+    for lang in ara urd; do
+      if ! "$TESS_CMD" --list-langs 2>/dev/null | grep -qx "$lang"; then
+        MISSING_LANGS="$MISSING_LANGS tesseract-ocr-$lang"
+      fi
+    done
+    if [[ -n "$MISSING_LANGS" ]] && command -v sudo >/dev/null 2>&1; then
+      echo "    installing:$MISSING_LANGS ..."
+      sudo apt-get install -y -qq $MISSING_LANGS 2>/dev/null || true
     fi
-  done
-  if [[ -n "$MISSING_LANGS" ]]; then
-    echo "    installing:$MISSING_LANGS ..."
-    sudo apt-get install -y -qq $MISSING_LANGS
   fi
 
   echo "==> Downloading NLTK sentence tokenizer data..."

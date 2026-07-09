@@ -27,6 +27,7 @@ function showView(name) {
   document.getElementById(`view-${name}`).classList.add("active");
   document.querySelector(`.nav-link[data-view="${name}"]`).classList.add("active");
   if (name === "benchmark") loadBenchmarkReport();
+  if (name === "embedding-benchmark") loadEmbeddingBenchmarkReport();
   if (name === "results") refreshRegistryHint();
 }
 
@@ -196,6 +197,7 @@ async function uploadAll() {
     });
 
     renderDocList();
+    renderErrorPanel(data.errors || []);
     showToast(`Processed ${data.processed_count} document(s)${data.error_count ? `, ${data.error_count} failed` : ""}`, data.error_count ? "error" : "success");
 
     if (data.processed_count > 0) {
@@ -207,6 +209,7 @@ async function uploadAll() {
 
   } catch (err) {
     filesSnapshot.forEach((f, idx) => setQueueState(idx, "error", "error", err.message));
+    renderErrorPanel([{ filename: "upload", error: err.message }]);
     showToast(err.message, "error");
   } finally {
     state.selectedFiles = [];
@@ -248,6 +251,76 @@ document.getElementById("clearRegistryBtn")?.addEventListener("click", async () 
   }
 });
 
+document.getElementById("clearResultsBtn")?.addEventListener("click", () => {
+  if (!state.results.length) {
+    showToast("No results to clear", "error");
+    return;
+  }
+  if (!confirm("Remove all processed documents from this session's Results list? (Does not delete the duplicate registry.)")) return;
+  state.results = [];
+  state.activeDocId = null;
+  Object.values(state.filePreviews).forEach(p => { try { URL.revokeObjectURL(p.url); } catch {} });
+  state.filePreviews = {};
+  renderDocList();
+  renderDocDetail();
+  showToast("Results cleared", "success");
+});
+
+function renderErrorPanel(errors) {
+  const panel = document.getElementById("errorPanel");
+  if (!panel) return;
+  if (!errors.length) {
+    panel.hidden = true;
+    panel.innerHTML = "";
+    return;
+  }
+  panel.hidden = false;
+  panel.innerHTML = `
+    <p class="error-panel-title">Extraction / processing errors</p>
+    <ul class="error-panel-list">
+      ${errors.map(e => `<li><strong>${escapeHtml(e.filename)}</strong>: ${escapeHtml(e.error)}</li>`).join("")}
+    </ul>
+  `;
+}
+
+async function deleteDocument(docId) {
+  const doc = state.results.find(r => r.document_id === docId);
+  if (!doc) return;
+  if (!confirm(`Delete "${doc.filename}" from the registry and remove its stored file?`)) return;
+  try {
+    const res = await fetch(`${API_BASE}/api/documents/${encodeURIComponent(docId)}`, { method: "DELETE" });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.detail || `Delete failed (${res.status})`);
+    }
+    state.results = state.results.filter(r => r.document_id !== docId);
+    if (state.filePreviews[docId]) {
+      try { URL.revokeObjectURL(state.filePreviews[docId].url); } catch {}
+      delete state.filePreviews[docId];
+    }
+    if (state.activeDocId === docId) state.activeDocId = state.results[0]?.document_id || null;
+    renderDocList();
+    renderDocDetail();
+    refreshRegistryHint();
+    showToast(`Deleted ${doc.filename}`, "success");
+  } catch (err) {
+    showToast(err.message, "error");
+  }
+}
+
+function downloadText(content, filename) {
+  const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function downloadJson(obj, filename) {
+  downloadText(JSON.stringify(obj, null, 2), filename);
+}
+
 refreshRegistryHint();
 
 function renderDocList() {
@@ -260,18 +333,31 @@ function renderDocList() {
   }
   docListItems.innerHTML = "";
   state.results.forEach(r => {
-    const btn = document.createElement("button");
-    btn.className = "doc-list-item" + (r.document_id === state.activeDocId ? " active" : "");
+    const item = document.createElement("div");
+    item.className = "doc-list-item" + (r.document_id === state.activeDocId ? " active" : "");
+    item.setAttribute("role", "button");
+    item.tabIndex = 0;
     const dup = r.duplicate_check.is_duplicate;
-    btn.innerHTML = `
+    item.innerHTML = `
       <span class="doc-list-item-icon">${r.metadata.file_type.toUpperCase()}</span>
       <span class="doc-list-item-body">
         <span class="doc-list-item-name">${escapeHtml(r.filename)}</span>
         <span class="doc-list-item-meta">${r.metadata.word_count} words${dup ? " · duplicate" : ""}</span>
       </span>
+      <button type="button" class="doc-delete-btn" title="Delete document" aria-label="Delete ${escapeHtml(r.filename)}">✕</button>
     `;
-    btn.addEventListener("click", () => selectDocument(r.document_id));
-    docListItems.appendChild(btn);
+    item.addEventListener("click", (e) => {
+      if (e.target.closest(".doc-delete-btn")) return;
+      selectDocument(r.document_id);
+    });
+    item.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectDocument(r.document_id); }
+    });
+    item.querySelector(".doc-delete-btn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      deleteDocument(r.document_id);
+    });
+    docListItems.appendChild(item);
   });
 }
 
@@ -527,6 +613,10 @@ function renderDocDetail() {
         <div class="metric-cell"><div class="metric-value">${Object.values(r.chunks).reduce((s, arr) => s + arr.length, 0)}</div><div class="metric-label">Chunks</div></div>
         <div class="metric-cell"><div class="metric-value">${r.timings_seconds.total}s</div><div class="metric-label">Time</div></div>
       </div>
+      <div class="download-actions">
+        <button type="button" class="btn-secondary" id="downloadTextBtn">Download text</button>
+        <button type="button" class="btn-secondary" id="downloadChunksBtn">Download chunks (JSON)</button>
+      </div>
     </div>
 
     <div class="workspace-tabs-area">
@@ -579,6 +669,15 @@ function renderDocDetail() {
 
   renderChunks(r);
   initPreviewControls(r);
+
+  document.getElementById("downloadTextBtn")?.addEventListener("click", () => {
+    const base = r.filename.replace(/\.[^.]+$/, "");
+    downloadText(r.extracted_text || "", `${base}_extracted.txt`);
+  });
+  document.getElementById("downloadChunksBtn")?.addEventListener("click", () => {
+    const base = r.filename.replace(/\.[^.]+$/, "");
+    downloadJson(r.chunks, `${base}_chunks.json`);
+  });
 }
 
 function strategyLabel(s) {
@@ -673,6 +772,56 @@ function renderBenchmark(report) {
     <div class="recommendation">
       <h3>Recommendation</h3>
       <p>${report.recommendation}</p>
+    </div>
+  `;
+}
+
+async function loadEmbeddingBenchmarkReport() {
+  const el = document.getElementById("embeddingBenchmarkContent");
+  try {
+    const res = await fetch(`${API_BASE}/api/benchmark/embedding-report`);
+    if (!res.ok) throw new Error("not_found");
+    const report = await res.json();
+    renderEmbeddingBenchmark(report);
+  } catch (err) {
+    el.innerHTML = `<p class="empty-hint">No embedding benchmark report yet. Run <code>backend/benchmark/embedding_benchmark_runner.py</code> to generate one, then reload.</p>`;
+  }
+}
+
+function renderEmbeddingBenchmark(report) {
+  const el = document.getElementById("embeddingBenchmarkContent");
+  const rows = (report.combinations || []).filter(r => !r.skipped);
+  const skipped = (report.combinations || []).filter(r => r.skipped);
+
+  el.innerHTML = `
+    <p class="bench-meta">Corpus: ${report.corpus_chunks} ${report.chunk_strategy} chunks · ${report.num_queries} labeled queries · top-k=${report.top_k}</p>
+    <div class="bench-table-wrap">
+      <table class="bench-table">
+        <thead><tr>
+          <th>Embedding model</th><th>Vector DB</th><th>Dim</th>
+          <th>Recall@${report.top_k}</th><th>Precision@${report.top_k}</th>
+          <th>Query latency (ms)</th><th>Index time (ms)</th><th>Memory (KB)</th>
+        </tr></thead>
+        <tbody>
+          ${rows.map(r => `
+            <tr>
+              <td class="bench-strategy-name">${escapeHtml(r.embedding_model)}</td>
+              <td>${escapeHtml(r.vector_db)}</td>
+              <td>${r.embedding_dimension ?? "—"}</td>
+              <td>${r.recall_at_k}</td>
+              <td>${r.precision_at_k}</td>
+              <td>${r.avg_query_latency_ms}</td>
+              <td>${r.index_time_ms}</td>
+              <td>${r.memory_kb}</td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+    ${skipped.length ? `<p class="empty-hint">Skipped: ${skipped.map(s => `${s.embedding_model}×${s.vector_db} (${escapeHtml(s.skip_reason || "unavailable")})`).join("; ")}</p>` : ""}
+    <div class="recommendation">
+      <h3>Recommendation</h3>
+      <p>${report.recommendation || ""}</p>
     </div>
   `;
 }

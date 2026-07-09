@@ -60,21 +60,35 @@ docpipeline/
 │   │   ├── fixed_size.py         # fixed word-count windows with overlap
 │   │   ├── recursive.py          # paragraph → sentence recursive packing
 │   │   └── semantic.py           # TF-IDF similarity-based topic segmentation
+│   ├── embeddings/               # embedding model wrappers (BGE, E5, Instructor, OpenAI)
+│   │   ├── base.py               # common embed(list[str]) -> list[vector] interface
+│   │   ├── local_models.py       # sentence-transformers models (BGE, E5, Instructor-XL)
+│   │   └── openai_embedder.py    # OpenAI embeddings (optional, needs OPENAI_API_KEY)
+│   ├── vectordb/                 # vector database wrappers (FAISS, Chroma, Milvus Lite)
+│   │   ├── base.py               # common index/query interface
+│   │   ├── faiss_db.py
+│   │   ├── chroma_db.py
+│   │   └── milvus_db.py
 │   ├── benchmark/
-│   │   ├── generate_sample_docs.py   # generates the 25-document benchmark corpus
-│   │   ├── benchmark_runner.py       # runs & scores all 3 strategies
-│   │   └── benchmark_results.json    # generated report (served by the API)
+│   │   ├── generate_sample_docs.py        # generates the 25-document benchmark corpus
+│   │   ├── benchmark_runner.py            # chunking strategy benchmark
+│   │   ├── embedding_benchmark_runner.py  # embedding × vector-DB benchmark
+│   │   ├── benchmark_results.json         # chunking report (served by the API)
+│   │   └── embedding_benchmark_results.json  # embedding report (served by the API)
 │   └── storage/
-│       ├── uploads/               # (scratch space)
+│       ├── uploads/               # persisted upload files (one per ingested document)
 │       └── db/document_registry.json  # duplicate-detection registry
+├── tools/
+│   └── ocr-env/                   # bundled tesseract (auto-installed by run.sh when sudo unavailable)
 ├── frontend/
 │   ├── index.html
 │   ├── style.css
 │   └── script.js
-├── sample_docs/                   # 25 generated benchmark documents
+├── sample_docs/                   # 25+ generated benchmark documents
 └── docs/
     ├── README.md                  # (this file, mirrored)
-    └── BENCHMARK_REPORT.md        # full write-up of the benchmark results
+    ├── BENCHMARK_REPORT.md        # chunking strategy benchmark write-up
+    └── EMBEDDING_BENCHMARK_REPORT.md  # embedding × vector-DB benchmark write-up
 ```
 
 ## Document Upload API
@@ -120,8 +134,10 @@ Response shape:
 Other endpoints:
 - `GET /api/health` — health check
 - `GET /api/documents` — list documents registered for duplicate detection
-- `DELETE /api/documents` — clear the duplicate-detection registry
+- `DELETE /api/documents` — clear the entire duplicate-detection registry
+- `DELETE /api/documents/{document_id}` — remove a single ingested document from the registry and delete its stored upload file
 - `GET /api/benchmark/report` — the pre-computed chunking-strategy benchmark
+- `GET /api/benchmark/embedding-report` — the embedding-model × vector-DB benchmark (see below)
 
 ## Chunking strategies
 
@@ -145,19 +161,30 @@ Three tiers are checked, in order, against a persistent JSON-backed registry (`b
 2. **Exact content** — identical normalized text (SHA-256 of whitespace-normalized, lower-cased text) — catches the same content re-saved in a different format.
 3. **Near-duplicate** — TF-IDF cosine similarity + 5-gram Jaccard shingling against previously seen documents, flagged above a 0.90 combined-similarity threshold — catches lightly edited/re-exported versions.
 
-## Re-running the benchmark
+## Re-running the benchmarks
 
+**Chunking strategy benchmark:**
 ```bash
 cd backend/benchmark
 python3 generate_sample_docs.py   # (re)generate the 25-document corpus in /sample_docs
 python3 benchmark_runner.py       # process every doc through all 3 strategies, write benchmark_results.json
 ```
 
-The frontend's **Benchmark** tab and the `/api/benchmark/report` endpoint both read straight from `benchmark_results.json`, so re-running the script updates what's shown in the UI on next page load.
+**Embedding × vector-DB benchmark:**
+```bash
+cd backend/benchmark
+EMBEDDING_DEVICE=cpu python3 embedding_benchmark_runner.py   # writes embedding_benchmark_results.json
+```
+
+Set `OPENAI_API_KEY` in the environment to include OpenAI embeddings in the run; without it, that model is skipped gracefully.
+
+The frontend **Chunk Benchmark** tab reads from `benchmark_results.json`; the **Embedding Benchmark** tab reads from `embedding_benchmark_results.json`. Re-running either script updates the UI on next page load.
 
 ## Notes on the OCR path
 
 Scanned PDFs are auto-detected: if a PDF's embedded text layer yields fewer than ~20 characters per page on average, the pipeline treats it as image-based and re-routes the file through `pdf2image` (rendering each page at 300 DPI) and then Tesseract OCR, reporting an average OCR confidence score in the metadata. Standalone images (PNG/JPG/TIFF/BMP) are OCR'd directly.
+
+If system `tesseract` is not on PATH, the pipeline falls back to a bundled install at `tools/ocr-env/` (created automatically by `run.sh` via micromamba when `sudo` is unavailable).
 
 ## Requirements
 

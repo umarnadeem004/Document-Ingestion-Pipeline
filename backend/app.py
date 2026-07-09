@@ -29,7 +29,7 @@ from extractors import (
     extract_html_text,
 )
 from preprocessing import clean_text, build_metadata
-from dedup import check_duplicate, register_document, list_registered_documents, clear_registry
+from dedup import check_duplicate, register_document, delete_document, list_registered_documents, clear_registry
 from chunking import chunk_fixed_size, chunk_recursive, chunk_semantic
 
 app = FastAPI(
@@ -48,6 +48,18 @@ app.add_middleware(
 
 SUPPORTED_EXTENSIONS = {".pdf", ".docx", ".html", ".htm", ".png", ".jpg", ".jpeg", ".tiff", ".bmp"}
 MAX_FILE_SIZE_MB = 50
+UPLOADS_DIR = os.path.join(os.path.dirname(__file__), "storage", "uploads")
+
+
+def _save_upload(document_id: str, filename: str, file_bytes: bytes) -> str:
+    """Persist uploaded bytes under storage/uploads/ and return the path."""
+    os.makedirs(UPLOADS_DIR, exist_ok=True)
+    safe_name = os.path.basename(filename).replace("/", "_").replace("\\", "_")
+    stored_name = f"{document_id}_{safe_name}"
+    stored_path = os.path.join(UPLOADS_DIR, stored_name)
+    with open(stored_path, "wb") as fp:
+        fp.write(file_bytes)
+    return stored_path
 
 
 # --------------------------------------------------------------------------
@@ -59,7 +71,13 @@ def detect_file_type(filename: str) -> str:
     return ext.lstrip(".")
 
 
-def process_document(filename: str, file_bytes: bytes, chunking_strategies: Optional[List[str]] = None) -> dict:
+def process_document(
+    filename: str,
+    file_bytes: bytes,
+    chunking_strategies: Optional[List[str]] = None,
+    document_id: Optional[str] = None,
+    save_file: bool = True,
+) -> dict:
     """Runs the full ingestion pipeline for a single document and returns a result dict."""
     start_time = time.perf_counter()
     ext = os.path.splitext(filename)[1].lower()
@@ -81,7 +99,6 @@ def process_document(filename: str, file_bytes: bytes, chunking_strategies: Opti
     if ext == ".pdf":
         pdf_result = extract_pdf_text(file_bytes)
         if pdf_result.needs_ocr:
-            # Route to OCR: scanned/image PDFs or broken CID font encoding
             ocr_result = extract_scanned_pdf_text(file_bytes)
             raw_text = ocr_result.text
             num_pages = ocr_result.num_pages
@@ -118,6 +135,12 @@ def process_document(filename: str, file_bytes: bytes, chunking_strategies: Opti
     else:
         raise ValueError(f"Unsupported file type: {ext}")
 
+    if not (raw_text or "").strip():
+        raise ValueError(
+            f"No text could be extracted from {filename}. "
+            "The file may be empty, image-only without OCR support, or use an unsupported encoding."
+        )
+
     extraction_time = time.perf_counter() - start_time
 
     # ---- 2. Cleaning ----
@@ -125,9 +148,14 @@ def process_document(filename: str, file_bytes: bytes, chunking_strategies: Opti
     cleaned = clean_text(raw_text)
     cleaning_time = time.perf_counter() - t0
 
+    if not cleaned.strip():
+        raise ValueError(
+            f"Text was extracted from {filename} but became empty after cleaning."
+        )
+
     # ---- 3. Metadata extraction (incl. language detection) ----
     t0 = time.perf_counter()
-    document_id = str(uuid.uuid4())
+    document_id = document_id or str(uuid.uuid4())
     metadata = build_metadata(
         filename=filename,
         file_type=ext.lstrip("."),
@@ -142,6 +170,10 @@ def process_document(filename: str, file_bytes: bytes, chunking_strategies: Opti
     )
     metadata["document_id"] = document_id
     metadata_time = time.perf_counter() - t0
+
+    stored_path = None
+    if save_file:
+        stored_path = _save_upload(document_id, filename, file_bytes)
 
     # ---- 4. Duplicate detection ----
     t0 = time.perf_counter()
@@ -162,7 +194,6 @@ def process_document(filename: str, file_bytes: bytes, chunking_strategies: Opti
         "matched_document_name": dup_result.matched_document_name,
     }
 
-    # Only register non-duplicate documents (or register anyway for audit trail)
     if not dup_result.is_duplicate:
         register_document(
             document_id=document_id,
@@ -170,6 +201,7 @@ def process_document(filename: str, file_bytes: bytes, chunking_strategies: Opti
             file_hash=metadata["file_hash"],
             content_hash=metadata["content_hash"],
             cleaned_text=cleaned,
+            stored_path=stored_path,
         )
 
     # ---- 5. Chunking (all 3 strategies, or a requested subset) ----
@@ -202,6 +234,7 @@ def process_document(filename: str, file_bytes: bytes, chunking_strategies: Opti
         "metadata": metadata,
         "duplicate_check": duplicate_info,
         "chunks": chunking_results,
+        "stored_path": stored_path,
         "timings_seconds": {
             "extraction": round(extraction_time, 4),
             "cleaning": round(cleaning_time, 4),
@@ -287,12 +320,51 @@ def clear_documents():
     return {"status": "cleared"}
 
 
+@app.delete("/api/documents/{document_id}")
+def remove_document(document_id: str):
+    """Remove a single document from the registry and delete its stored upload file."""
+    stored_path = delete_document(document_id)
+    if stored_path is None:
+        raise HTTPException(status_code=404, detail=f"Document {document_id} not found in registry")
+
+    file_removed = False
+    if stored_path and os.path.isfile(stored_path):
+        try:
+            os.remove(stored_path)
+            file_removed = True
+        except OSError as e:
+            raise HTTPException(
+                status_code=500,
+                detail=f"Removed from registry but failed to delete file: {e}",
+            )
+
+    return {
+        "status": "deleted",
+        "document_id": document_id,
+        "file_removed": file_removed,
+    }
+
+
 @app.get("/api/benchmark/report")
 def get_benchmark_report():
-    """Returns the latest benchmark report JSON if one has been generated."""
+    """Returns the latest chunking-strategy benchmark report JSON."""
     report_path = os.path.join(os.path.dirname(__file__), "benchmark", "benchmark_results.json")
     if not os.path.exists(report_path):
         raise HTTPException(status_code=404, detail="No benchmark report found. Run benchmark_runner.py first.")
+    import json
+    with open(report_path, "r", encoding="utf-8") as fp:
+        return json.load(fp)
+
+
+@app.get("/api/benchmark/embedding-report")
+def get_embedding_benchmark_report():
+    """Returns the latest embedding × vector-DB benchmark report JSON."""
+    report_path = os.path.join(os.path.dirname(__file__), "benchmark", "embedding_benchmark_results.json")
+    if not os.path.exists(report_path):
+        raise HTTPException(
+            status_code=404,
+            detail="No embedding benchmark report found. Run embedding_benchmark_runner.py first.",
+        )
     import json
     with open(report_path, "r", encoding="utf-8") as fp:
         return json.load(fp)
