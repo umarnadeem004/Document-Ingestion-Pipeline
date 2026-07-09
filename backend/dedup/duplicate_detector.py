@@ -15,7 +15,7 @@ from __future__ import annotations
 import json
 import os
 import threading
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass
 from typing import List, Optional
 
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -117,15 +117,12 @@ def check_duplicate(
                     best_idx = sims.argmax()
                     best_score = float(sims[best_idx])
 
-                    # Corroborate with shingle-based Jaccard similarity
                     matched_doc = [d for d in registry if d.get("text_sample")][best_idx]
                     jaccard = _jaccard_similarity(
                         _shingles(cleaned_text), _shingles(matched_doc["text_sample"])
                     )
                     combined_score = (best_score + jaccard) / 2
 
-                    # Require both signals to be strong — avoids false positives from
-                    # shared boilerplate text across unrelated benchmark/sample docs.
                     if (
                         best_score >= NEAR_DUPLICATE_THRESHOLD
                         and jaccard >= NEAR_DUPLICATE_THRESHOLD
@@ -139,7 +136,7 @@ def check_duplicate(
                             matched_document_name=matched_doc["document_name"],
                         )
                 except ValueError:
-                    pass  # empty vocabulary etc. - treat as not duplicate
+                    pass
 
         return DuplicateCheckResult(
             is_duplicate=False,
@@ -156,17 +153,41 @@ def register_document(
     file_hash: str,
     content_hash: str,
     cleaned_text: str,
+    stored_path: Optional[str] = None,
 ) -> None:
     with _lock:
         registry = _load_registry()
-        registry.append({
+        entry = {
             "document_id": document_id,
             "document_name": document_name,
             "file_hash": file_hash,
             "content_hash": content_hash,
-            "text_sample": cleaned_text[:3000],  # store sample for similarity checks
-        })
+            "text_sample": cleaned_text[:3000],
+        }
+        if stored_path:
+            entry["stored_path"] = stored_path
+        registry.append(entry)
         _save_registry(registry)
+
+
+def delete_document(document_id: str) -> Optional[str]:
+    """
+    Remove a document from the registry by ID.
+    Returns the stored file path (if any) so the caller can delete it from disk.
+    """
+    with _lock:
+        registry = _load_registry()
+        stored_path = None
+        new_registry = []
+        for doc in registry:
+            if doc["document_id"] == document_id:
+                stored_path = doc.get("stored_path")
+            else:
+                new_registry.append(doc)
+        if stored_path is None and len(new_registry) == len(registry):
+            return None
+        _save_registry(new_registry)
+        return stored_path
 
 
 def list_registered_documents() -> List[dict]:

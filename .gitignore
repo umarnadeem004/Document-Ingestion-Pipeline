@@ -33,6 +33,10 @@ desktop.ini
 backend/storage/uploads/*
 !backend/storage/uploads/.gitkeep
 backend/storage/db/document_registry.json
+tools/ocr-env/
+tools/bin/
+backend/benchmark/milvus_benchmark.db
+backend/benchmark/.milvus*.db
 
 # Logs
 *.log

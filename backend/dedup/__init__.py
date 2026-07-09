@@ -1,6 +1,7 @@
 from .duplicate_detector import (
     check_duplicate,
     register_document,
+    delete_document,
     list_registered_documents,
     clear_registry,
     DuplicateCheckResult,
@@ -9,6 +10,7 @@ from .duplicate_detector import (
 __all__ = [
     "check_duplicate",
     "register_document",
+    "delete_document",
     "list_registered_documents",
     "clear_registry",
     "DuplicateCheckResult",

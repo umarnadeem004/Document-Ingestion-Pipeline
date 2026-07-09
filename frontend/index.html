@@ -24,7 +24,8 @@
   <nav class="topnav">
     <a href="#upload" class="nav-link active" data-view="upload">Upload</a>
     <a href="#results" class="nav-link" data-view="results">Results</a>
-    <a href="#benchmark" class="nav-link" data-view="benchmark">Benchmark</a>
+    <a href="#benchmark" class="nav-link" data-view="benchmark">Chunk Benchmark</a>
+    <a href="#embedding-benchmark" class="nav-link" data-view="embedding-benchmark">Embedding Benchmark</a>
     <button class="status-pill" id="apiStatus"><span class="dot"></span>checking API…</button>
   </nav>
 </header>
@@ -66,6 +67,7 @@
     </div>
 
     <div class="queue" id="queue"></div>
+    <div class="error-panel" id="errorPanel" hidden></div>
   </section>
 
   <!-- ============ RESULTS VIEW ============ -->
@@ -78,6 +80,7 @@
         </div>
         <p class="registry-hint" id="registryHint">Duplicate check uses a saved registry of past uploads.</p>
         <button type="button" class="btn-clear-registry" id="clearRegistryBtn">Clear duplicate registry</button>
+        <button type="button" class="btn-clear-registry danger" id="clearResultsBtn">Clear all results</button>
         <div class="doc-list-items" id="docListItems">
           <p class="empty-hint">Nothing processed yet. Upload documents to see results here.</p>
         </div>
@@ -98,6 +101,18 @@
     </div>
     <div id="benchmarkContent">
       <p class="empty-hint">Loading benchmark report…</p>
+    </div>
+  </section>
+
+  <!-- ============ EMBEDDING BENCHMARK VIEW ============ -->
+  <section class="view" id="view-embedding-benchmark">
+    <div class="hero small">
+      <p class="eyebrow">04 — Retrieve</p>
+      <h1>Embedding × Vector DB benchmark</h1>
+      <p class="hero-copy">Compare BGE-Large, E5-Large, Instructor-XL (and OpenAI when configured) across FAISS, Chroma, and Milvus Lite on retrieval latency, Recall@k, Precision@k, and memory.</p>
+    </div>
+    <div id="embeddingBenchmarkContent">
+      <p class="empty-hint">Loading embedding benchmark report…</p>
     </div>
   </section>
 
