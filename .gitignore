@@ -33,6 +33,9 @@ desktop.ini
 backend/storage/uploads/*
 !backend/storage/uploads/.gitkeep
 backend/storage/db/document_registry.json
+
+# RAG index runtime data
+backend/storage/rag/
 tools/ocr-env/
 tools/bin/
 backend/benchmark/milvus_benchmark.db

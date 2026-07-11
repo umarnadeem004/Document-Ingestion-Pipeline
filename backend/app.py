@@ -13,14 +13,17 @@ import os
 import sys
 import time
 import uuid
+import threading
 from typing import List, Optional
 
-from fastapi import FastAPI, File, UploadFile, HTTPException, Query
+# Use E: Hugging Face cache before any model libraries are imported.
+sys.path.insert(0, os.path.dirname(__file__))
+import hf_cache  # noqa: F401
+
+from fastapi import BackgroundTasks, FastAPI, File, UploadFile, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
-
-sys.path.insert(0, os.path.dirname(__file__))
 
 from extractors import (
     extract_pdf_text, is_scanned_pdf,
@@ -31,6 +34,14 @@ from extractors import (
 from preprocessing import clean_text, build_metadata
 from dedup import check_duplicate, register_document, delete_document, list_registered_documents, clear_registry
 from chunking import chunk_fixed_size, chunk_recursive, chunk_semantic
+from rag import (
+    get_rag_store,
+    index_upload_result,
+    index_from_registry,
+    run_rag_query,
+    run_evaluation,
+    RESULTS_PATH as RAG_EVAL_RESULTS_PATH,
+)
 
 app = FastAPI(
     title="Document Ingestion Pipeline",
@@ -255,6 +266,28 @@ class DocumentListItem(BaseModel):
     document_name: str
 
 
+class RAGIndexRequest(BaseModel):
+    document_id: str
+
+
+class RAGQueryRequest(BaseModel):
+    query: str
+    top_k: int = 5
+    retrieve_k: int = 12
+    use_query_rewrite: bool = True
+    use_multi_query: bool = True
+    use_hybrid_search: bool = True
+    use_reranking: bool = True
+    use_graph_rag: bool = False
+    generate_answer: bool = True
+    use_llm: bool = True
+
+
+class RAGEvalRequest(BaseModel):
+    use_graph_rag: bool = False
+    top_k: int = 5
+
+
 # --------------------------------------------------------------------------
 # API Endpoints
 # --------------------------------------------------------------------------
@@ -270,6 +303,10 @@ async def upload_documents(
     strategies: Optional[str] = Query(
         default=None,
         description="Comma-separated list of chunking strategies to run: fixed_size,recursive,semantic. Defaults to all three.",
+    ),
+    index_rag: bool = Query(
+        default=True,
+        description="Automatically index non-duplicate documents into the RAG store.",
     ),
 ):
     """
@@ -295,6 +332,12 @@ async def upload_documents(
                 errors.append({"filename": f.filename, "error": "Empty file"})
                 continue
             result = process_document(f.filename, file_bytes, chunking_strategies=strategy_list)
+            if index_rag and not result.get("duplicate_check", {}).get("is_duplicate"):
+                try:
+                    rag_index = index_upload_result(result)
+                    result["rag_index"] = rag_index
+                except Exception as rag_err:
+                    result["rag_index"] = {"error": str(rag_err)}
             results.append(result)
         except Exception as e:
             errors.append({"filename": f.filename, "error": str(e)})
@@ -367,6 +410,165 @@ def get_embedding_benchmark_report():
         )
     import json
     with open(report_path, "r", encoding="utf-8") as fp:
+        return json.load(fp)
+
+
+# --------------------------------------------------------------------------
+# Advanced RAG API
+# --------------------------------------------------------------------------
+
+_rag_index_lock = threading.Lock()
+_rag_index_status = {
+    "running": False,
+    "total": 0,
+    "completed": 0,
+    "indexed_count": 0,
+    "error_count": 0,
+    "errors": [],
+    "started_at": None,
+    "finished_at": None,
+}
+
+
+def _run_rag_index_all() -> None:
+    global _rag_index_status
+    docs = list_registered_documents()
+    with _rag_index_lock:
+        _rag_index_status.update({
+            "running": True,
+            "total": len(docs),
+            "completed": 0,
+            "indexed_count": 0,
+            "error_count": 0,
+            "errors": [],
+            "started_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "finished_at": None,
+        })
+
+    indexed_count = 0
+    error_count = 0
+    errors = []
+    for i, doc in enumerate(docs, start=1):
+        try:
+            index_from_registry(doc["document_id"])
+            indexed_count += 1
+        except Exception as e:
+            error_count += 1
+            errors.append({"document_id": doc["document_id"], "error": str(e)})
+        with _rag_index_lock:
+            _rag_index_status.update({
+                "completed": i,
+                "indexed_count": indexed_count,
+                "error_count": error_count,
+                "errors": errors[-5:],
+            })
+
+    with _rag_index_lock:
+        _rag_index_status.update({
+            "running": False,
+            "finished_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        })
+
+
+@app.get("/api/rag/stats")
+def rag_stats():
+    """Return RAG index statistics."""
+    return get_rag_store().stats()
+
+
+@app.post("/api/rag/index")
+def rag_index_document(body: RAGIndexRequest):
+    """Index a previously uploaded document into the RAG store by document_id."""
+    try:
+        return index_from_registry(body.document_id)
+    except ValueError as e:
+        raise HTTPException(status_code=404, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/api/rag/index/all")
+def rag_index_all(background_tasks: BackgroundTasks):
+    """Index every document in the dedup registry (runs in background)."""
+    with _rag_index_lock:
+        if _rag_index_status["running"]:
+            return {
+                "status": "already_running",
+                "message": "Indexing is already in progress.",
+                **_rag_index_status,
+            }
+
+    docs = list_registered_documents()
+    if not docs:
+        return {"status": "no_documents", "message": "No documents in registry to index."}
+
+    background_tasks.add_task(_run_rag_index_all)
+    return {
+        "status": "started",
+        "message": f"Indexing {len(docs)} documents in the background. Poll /api/rag/index/status for progress.",
+        "document_count": len(docs),
+    }
+
+
+@app.get("/api/rag/index/status")
+def rag_index_status():
+    """Return background RAG indexing progress."""
+    with _rag_index_lock:
+        return dict(_rag_index_status)
+
+
+@app.post("/api/rag/query")
+def rag_query(body: RAGQueryRequest):
+    """
+    End-to-end Advanced RAG query:
+    query rewrite → multi-query → hybrid BM25+vector search → rerank → citations → answer.
+    """
+    if not body.query.strip():
+        raise HTTPException(status_code=400, detail="Query cannot be empty")
+    try:
+        result = run_rag_query(
+            body.query,
+            top_k=body.top_k,
+            retrieve_k=body.retrieve_k,
+            use_query_rewrite=body.use_query_rewrite,
+            use_multi_query=body.use_multi_query,
+            use_hybrid_search=body.use_hybrid_search,
+            use_reranking=body.use_reranking,
+            use_graph_rag=body.use_graph_rag,
+            generate_answer=body.generate_answer,
+            use_llm=body.use_llm,
+        )
+        return result.to_dict()
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.delete("/api/rag/index")
+def rag_clear_index():
+    """Clear the entire RAG index."""
+    get_rag_store().clear()
+    return {"status": "cleared"}
+
+
+@app.post("/api/rag/evaluate")
+def rag_run_evaluation(body: RAGEvalRequest):
+    """Run RAG performance evaluation on the sample corpus."""
+    try:
+        return run_evaluation(use_graph_rag=body.use_graph_rag, top_k=body.top_k)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.get("/api/rag/eval/report")
+def rag_evaluation_report():
+    """Return the latest RAG evaluation JSON report."""
+    if not os.path.exists(RAG_EVAL_RESULTS_PATH):
+        raise HTTPException(
+            status_code=404,
+            detail="No RAG evaluation report found. POST /api/rag/evaluate first.",
+        )
+    import json
+    with open(RAG_EVAL_RESULTS_PATH, "r", encoding="utf-8") as fp:
         return json.load(fp)
 
 

@@ -28,6 +28,7 @@ function showView(name) {
   document.querySelector(`.nav-link[data-view="${name}"]`).classList.add("active");
   if (name === "benchmark") loadBenchmarkReport();
   if (name === "embedding-benchmark") loadEmbeddingBenchmarkReport();
+  if (name === "rag") loadRagStats();
   if (name === "results") refreshRegistryHint();
 }
 
@@ -825,6 +826,145 @@ function renderEmbeddingBenchmark(report) {
     </div>
   `;
 }
+
+// ---- RAG query view -----------------------------------------------------------
+async function loadRagStats() {
+  const el = document.getElementById("ragStats");
+  try {
+    const res = await fetch(`${API_BASE}/api/rag/stats`);
+    if (!res.ok) throw new Error("stats failed");
+    const stats = await res.json();
+    el.innerHTML = `<span>${stats.chunk_count} chunks</span> · <span>${stats.document_count} documents</span> · <span>${escapeHtml(stats.embedding_model || "not indexed")}</span>`;
+  } catch {
+    el.textContent = "RAG index unavailable — is the API running?";
+  }
+}
+
+async function startRagIndexAll() {
+  const btn = document.getElementById("ragIndexAllBtn");
+  const statusEl = document.getElementById("ragIndexStatus");
+  btn.disabled = true;
+  statusEl.textContent = "Starting indexing…";
+  try {
+    const res = await fetch(`${API_BASE}/api/rag/index/all`, { method: "POST" });
+    const data = await res.json();
+    if (data.status === "already_running") {
+      statusEl.textContent = "Indexing already in progress…";
+    } else if (data.status === "started") {
+      statusEl.textContent = `Indexing ${data.document_count} documents in background…`;
+      pollRagIndexStatus();
+    } else {
+      statusEl.textContent = data.message || "Nothing to index.";
+      btn.disabled = false;
+    }
+  } catch {
+    statusEl.textContent = "Failed to start indexing.";
+    btn.disabled = false;
+  }
+}
+
+async function pollRagIndexStatus() {
+  const btn = document.getElementById("ragIndexAllBtn");
+  const statusEl = document.getElementById("ragIndexStatus");
+  try {
+    const res = await fetch(`${API_BASE}/api/rag/index/status`);
+    const data = await res.json();
+    if (data.running) {
+      statusEl.textContent = `Indexing ${data.completed}/${data.total}…`;
+      setTimeout(pollRagIndexStatus, 3000);
+    } else {
+      statusEl.textContent = `Done — ${data.indexed_count} indexed, ${data.error_count} errors.`;
+      btn.disabled = false;
+      loadRagStats();
+    }
+  } catch {
+    statusEl.textContent = "Could not check indexing status.";
+    btn.disabled = false;
+  }
+}
+
+document.getElementById("ragIndexAllBtn")?.addEventListener("click", startRagIndexAll);
+
+async function runRagQuery() {
+  const input = document.getElementById("ragQueryInput");
+  const btn = document.getElementById("ragQueryBtn");
+  const out = document.getElementById("ragResults");
+  const query = (input.value || "").trim();
+  if (!query) return;
+
+  btn.disabled = true;
+  out.innerHTML = `<p class="empty-hint">Running RAG pipeline…</p>`;
+
+  try {
+    const res = await fetch(`${API_BASE}/api/rag/query`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        query,
+        use_multi_query: document.getElementById("ragMultiQuery").checked,
+        use_hybrid_search: document.getElementById("ragHybrid").checked,
+        use_reranking: document.getElementById("ragRerank").checked,
+        use_graph_rag: document.getElementById("ragGraph").checked,
+        generate_answer: true,
+        use_llm: false,
+      }),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.detail || res.statusText);
+    }
+    const data = await res.json();
+    renderRagResults(data);
+    loadRagStats();
+  } catch (err) {
+    out.innerHTML = `<p class="empty-hint error-text">${escapeHtml(err.message)}</p>`;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function renderRagResults(data) {
+  const out = document.getElementById("ragResults");
+  const timing = Object.entries(data.timings_ms || {}).map(([k, v]) => `${k.replace(/_ms$/, "")}: ${v}ms`).join(" · ");
+
+  out.innerHTML = `
+    <div class="rag-answer">
+      <h3>Answer</h3>
+      <p>${escapeHtml(data.answer || "No answer generated.")}</p>
+    </div>
+    <div class="rag-meta">
+      <p><strong>Rewritten:</strong> ${escapeHtml(data.rewritten_query || "")}</p>
+      ${data.multi_queries?.length ? `<p><strong>Queries:</strong> ${data.multi_queries.map(q => escapeHtml(q)).join(" · ")}</p>` : ""}
+      ${timing ? `<p class="rag-timing">${escapeHtml(timing)}</p>` : ""}
+    </div>
+    <div class="rag-citations">
+      <h3>Citations</h3>
+      ${(data.citations || []).map(c => `
+        <div class="citation-card">
+          <span class="citation-id">${escapeHtml(c.citation_id)}</span>
+          <strong>${escapeHtml(c.document_name)}</strong>
+          <p>${escapeHtml(c.excerpt)}</p>
+        </div>
+      `).join("") || "<p class='empty-hint'>No citations.</p>"}
+    </div>
+    <div class="rag-contexts">
+      <h3>Retrieved contexts (${(data.contexts || []).length})</h3>
+      ${(data.contexts || []).map(c => `
+        <div class="chunk-card">
+          <div class="chunk-head">
+            <span class="chunk-id">${escapeHtml(c.document_name)} · score ${c.score?.toFixed?.(3) ?? c.score}</span>
+          </div>
+          <div class="chunk-text">${escapeHtml(truncate(c.text, 500))}</div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+document.getElementById("ragQueryBtn")?.addEventListener("click", runRagQuery);
+document.getElementById("ragQueryInput")?.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") runRagQuery();
+});
 
 // ---- Helpers -----------------------------------------------------------
 function escapeHtml(str) {

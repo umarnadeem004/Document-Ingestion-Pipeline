@@ -22,6 +22,9 @@ def clear_model_cache() -> None:
 def _load_model(model_id: str):
     if model_id not in _MODEL_CACHE:
         import os
+        import sys
+        sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+        import hf_cache  # noqa: F401 — prefer E: HF_HOME before downloads
         from sentence_transformers import SentenceTransformer
         # Default to CPU: benchmark corpora are small and typical dev GPUs
         # (<= 4GB) OOM when loading multiple large embedding models.

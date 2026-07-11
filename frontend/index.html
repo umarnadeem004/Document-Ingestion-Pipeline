@@ -26,6 +26,7 @@
     <a href="#results" class="nav-link" data-view="results">Results</a>
     <a href="#benchmark" class="nav-link" data-view="benchmark">Chunk Benchmark</a>
     <a href="#embedding-benchmark" class="nav-link" data-view="embedding-benchmark">Embedding Benchmark</a>
+    <a href="#rag" class="nav-link" data-view="rag">RAG Query</a>
     <button class="status-pill" id="apiStatus"><span class="dot"></span>checking API…</button>
   </nav>
 </header>
@@ -113,6 +114,35 @@
     </div>
     <div id="embeddingBenchmarkContent">
       <p class="empty-hint">Loading embedding benchmark report…</p>
+    </div>
+  </section>
+
+  <!-- ============ RAG QUERY VIEW ============ -->
+  <section class="view" id="view-rag">
+    <div class="hero small">
+      <p class="eyebrow">05 — Retrieve &amp; Answer</p>
+      <h1>Advanced RAG Query</h1>
+      <p class="hero-copy">Query rewrite, multi-query retrieval, hybrid BM25 + vector search, reranking, and citations. Upload documents first — they are indexed automatically.</p>
+    </div>
+    <div class="rag-panel">
+      <div class="rag-stats" id="ragStats">Loading index stats…</div>
+      <div class="rag-actions">
+        <button type="button" class="btn-clear-registry" id="ragIndexAllBtn">Index all uploaded documents</button>
+        <span class="rag-index-status" id="ragIndexStatus"></span>
+      </div>
+      <div class="rag-query-row">
+        <input type="text" id="ragQueryInput" class="rag-input" placeholder="Ask a question about your documents…" />
+        <button type="button" class="btn-primary" id="ragQueryBtn">Search</button>
+      </div>
+      <div class="rag-options">
+        <label class="chip"><input type="checkbox" id="ragMultiQuery" checked><span>Multi-query</span></label>
+        <label class="chip"><input type="checkbox" id="ragHybrid" checked><span>Hybrid search</span></label>
+        <label class="chip"><input type="checkbox" id="ragRerank" checked><span>Reranking</span></label>
+        <label class="chip"><input type="checkbox" id="ragGraph"><span>Graph RAG</span></label>
+      </div>
+      <div id="ragResults">
+        <p class="empty-hint">Enter a query to run the RAG pipeline.</p>
+      </div>
     </div>
   </section>
 

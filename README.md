@@ -37,8 +37,16 @@ sudo apt-get install -y tesseract-ocr poppler-utils
 
 then re-run `./run.sh --no-install`.
 
-### API docs
-FastAPI auto-generates interactive API docs at **http://localhost:8000/docs**.
+### Windows quick start
+
+```powershell
+cd docpipeline
+.\run_windows.ps1
+```
+
+This sets `HF_HOME` to `E:\hf-cache\huggingface` (models stay on E:, not C:), adds Tesseract to PATH, and starts the API on **http://localhost:8080**.
+
+Hugging Face models (~19 GB) should live under `E:\hf-cache\huggingface\hub`. Copy `.env.example` values into your user environment if you run outside `run_windows.ps1`.
 
 ## Project structure
 
@@ -198,3 +206,44 @@ If system `tesseract` is not on PATH, the pipeline falls back to a bundled insta
 ## Development
 
 Active branch: `Umar-AI`. Push to both `origin` and `enterprise` after each commit.
+
+## Advanced RAG System
+
+The pipeline extends into a full retrieval-augmented generation stack:
+
+| Stage | Module | Description |
+|-------|--------|-------------|
+| Query rewriting | `backend/rag/query_rewriter.py` | Expands abbreviations; optional LLM rewrite when `OPENAI_API_KEY` is set |
+| Multi-query retrieval | `backend/rag/multi_query.py` | Generates diverse query variants for broader recall |
+| Hybrid search | `backend/rag/hybrid_search.py` | BM25 + dense vector search fused with Reciprocal Rank Fusion |
+| Context reranking | `backend/rag/reranker.py` | Cross-encoder reranking (`ms-marco-MiniLM-L-6-v2`) |
+| Citation generation | `backend/rag/citations.py` | Source excerpts with document references |
+| Graph RAG (optional) | `backend/rag/graph_rag.py` | Entity co-occurrence graph for chunk expansion |
+
+### RAG API
+
+| Endpoint | Method | Purpose |
+|----------|--------|---------|
+| `/api/rag/stats` | GET | Index statistics |
+| `/api/rag/index` | POST | Index a document by `document_id` |
+| `/api/rag/index/all` | POST | Index all registered documents |
+| `/api/rag/query` | POST | End-to-end RAG query |
+| `/api/rag/evaluate` | POST | Run performance evaluation |
+| `/api/rag/eval/report` | GET | Latest evaluation JSON |
+
+Uploads auto-index into the RAG store when `index_rag=true` (default).
+
+```bash
+curl -X POST "http://localhost:8080/api/rag/query" \
+  -H "Content-Type: application/json" \
+  -d '{"query": "How does machine learning work?", "use_graph_rag": false}'
+```
+
+### RAG evaluation
+
+```bash
+cd backend/rag
+python evaluation.py
+```
+
+Writes `backend/benchmark/rag_evaluation_results.json` and `docs/RAG_EVALUATION_REPORT.md`.

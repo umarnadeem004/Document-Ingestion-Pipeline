@@ -19,6 +19,7 @@ import time
 import tracemalloc
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+import hf_cache  # noqa: F401 — use E: HF cache before loading models
 
 from benchmark_runner import extract_text_for_file
 from chunking import chunk_recursive

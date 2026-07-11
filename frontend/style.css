@@ -679,6 +679,39 @@ table.bench-table tr:last-child td { border-bottom: none; }
 .recommendation p { font-size: 13.5px; line-height: 1.6; color: var(--text-muted); margin: 0; }
 
 /* ==========================================================================
+   RAG query view
+   ========================================================================== */
+.rag-panel { margin-top: 24px; }
+.rag-stats {
+  font-family: var(--font-mono); font-size: 12px; color: var(--text-faint);
+  margin-bottom: 12px;
+}
+.rag-actions { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+.rag-index-status { font-size: 12px; color: var(--text-muted); }
+.rag-query-row { display: flex; gap: 12px; margin-bottom: 16px; }
+.rag-input {
+  flex: 1; background: var(--surface); border: 1px solid var(--border);
+  color: var(--text); padding: 12px 16px; border-radius: var(--radius-sm);
+  font-size: 14px;
+}
+.rag-options { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.rag-answer, .rag-citations, .rag-contexts {
+  background: var(--surface); border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md); padding: 20px; margin-bottom: 16px;
+}
+.rag-answer h3, .rag-citations h3, .rag-contexts h3 {
+  font-family: var(--font-display); font-size: 14px; margin: 0 0 12px; color: var(--amber);
+}
+.rag-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.6; }
+.rag-timing { font-family: var(--font-mono); font-size: 11px; color: var(--text-faint); }
+.citation-card {
+  padding: 12px 0; border-bottom: 1px solid var(--border-soft);
+}
+.citation-card:last-child { border-bottom: none; }
+.citation-id { font-family: var(--font-mono); color: var(--amber); margin-right: 8px; }
+.error-text { color: var(--red); }
+
+/* ==========================================================================
    Toast
    ========================================================================== */
 .toast {
