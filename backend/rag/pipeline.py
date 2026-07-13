@@ -94,7 +94,7 @@ def run_rag_query(
             multi_queries=[query],
             contexts=[],
             citations=[],
-            answer="RAG index is empty. POST /api/rag/index after uploading documents.",
+            answer="RAG index is empty. Upload documents, then click “Index all uploaded documents” on the RAG Query tab.",
             graph_expanded_chunks=[],
             timings_ms={},
             config=_config_dict(locals()),

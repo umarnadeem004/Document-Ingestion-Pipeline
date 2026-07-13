@@ -828,13 +828,27 @@ function renderEmbeddingBenchmark(report) {
 }
 
 // ---- RAG query view -----------------------------------------------------------
+let ragChunkCount = 0;
+
 async function loadRagStats() {
   const el = document.getElementById("ragStats");
+  const statusEl = document.getElementById("ragIndexStatus");
   try {
     const res = await fetch(`${API_BASE}/api/rag/stats`);
     if (!res.ok) throw new Error("stats failed");
     const stats = await res.json();
+    ragChunkCount = stats.chunk_count || 0;
     el.innerHTML = `<span>${stats.chunk_count} chunks</span> · <span>${stats.document_count} documents</span> · <span>${escapeHtml(stats.embedding_model || "not indexed")}</span>`;
+    if (ragChunkCount === 0 && statusEl && !statusEl.textContent) {
+      statusEl.textContent = "Index is empty — click “Index all uploaded documents” before searching.";
+    }
+    // Resume progress UI if a background index job is already running
+    const st = await fetch(`${API_BASE}/api/rag/index/status`).then(r => r.ok ? r.json() : null).catch(() => null);
+    if (st?.running) {
+      document.getElementById("ragIndexAllBtn").disabled = true;
+      statusEl.textContent = `Indexing ${st.completed}/${st.total}…`;
+      pollRagIndexStatus();
+    }
   } catch {
     el.textContent = "RAG index unavailable — is the API running?";
   }
@@ -850,6 +864,7 @@ async function startRagIndexAll() {
     const data = await res.json();
     if (data.status === "already_running") {
       statusEl.textContent = "Indexing already in progress…";
+      pollRagIndexStatus();
     } else if (data.status === "started") {
       statusEl.textContent = `Indexing ${data.document_count} documents in background…`;
       pollRagIndexStatus();
@@ -872,10 +887,12 @@ async function pollRagIndexStatus() {
     if (data.running) {
       statusEl.textContent = `Indexing ${data.completed}/${data.total}…`;
       setTimeout(pollRagIndexStatus, 3000);
-    } else {
+    } else if (data.finished_at) {
       statusEl.textContent = `Done — ${data.indexed_count} indexed, ${data.error_count} errors.`;
       btn.disabled = false;
       loadRagStats();
+    } else {
+      btn.disabled = false;
     }
   } catch {
     statusEl.textContent = "Could not check indexing status.";
@@ -890,7 +907,10 @@ async function runRagQuery() {
   const btn = document.getElementById("ragQueryBtn");
   const out = document.getElementById("ragResults");
   const query = (input.value || "").trim();
-  if (!query) return;
+  if (!query) {
+    showToast("Enter a question first.", "error");
+    return;
+  }
 
   btn.disabled = true;
   out.innerHTML = `<p class="empty-hint">Running RAG pipeline…</p>`;
@@ -911,7 +931,7 @@ async function runRagQuery() {
     });
     if (!res.ok) {
       const err = await res.json().catch(() => ({}));
-      throw new Error(err.detail || res.statusText);
+      throw new Error(typeof err.detail === "string" ? err.detail : (err.detail?.[0]?.msg || res.statusText));
     }
     const data = await res.json();
     renderRagResults(data);
@@ -926,11 +946,25 @@ async function runRagQuery() {
 function renderRagResults(data) {
   const out = document.getElementById("ragResults");
   const timing = Object.entries(data.timings_ms || {}).map(([k, v]) => `${k.replace(/_ms$/, "")}: ${v}ms`).join(" · ");
+  const contexts = data.contexts || [];
+  const citations = data.citations || [];
+  const emptyIndex = !contexts.length && /index is empty/i.test(data.answer || "");
+
+  if (emptyIndex) {
+    out.innerHTML = `
+      <div class="rag-answer">
+        <h3>Index empty</h3>
+        <p>${escapeHtml(data.answer)}</p>
+        <p class="empty-hint">Go to Upload if needed, then use <strong>Index all uploaded documents</strong> above.</p>
+      </div>
+    `;
+    return;
+  }
 
   out.innerHTML = `
     <div class="rag-answer">
       <h3>Answer</h3>
-      <p>${escapeHtml(data.answer || "No answer generated.")}</p>
+      <p class="rag-answer-body">${escapeHtml(data.answer || "No answer generated.").replace(/\n/g, "<br>")}</p>
     </div>
     <div class="rag-meta">
       <p><strong>Rewritten:</strong> ${escapeHtml(data.rewritten_query || "")}</p>
@@ -938,25 +972,25 @@ function renderRagResults(data) {
       ${timing ? `<p class="rag-timing">${escapeHtml(timing)}</p>` : ""}
     </div>
     <div class="rag-citations">
-      <h3>Citations</h3>
-      ${(data.citations || []).map(c => `
+      <h3>Citations (${citations.length})</h3>
+      ${citations.length ? citations.map(c => `
         <div class="citation-card">
           <span class="citation-id">${escapeHtml(c.citation_id)}</span>
           <strong>${escapeHtml(c.document_name)}</strong>
           <p>${escapeHtml(c.excerpt)}</p>
         </div>
-      `).join("") || "<p class='empty-hint'>No citations.</p>"}
+      `).join("") : "<p class='empty-hint'>No citations for this query.</p>"}
     </div>
     <div class="rag-contexts">
-      <h3>Retrieved contexts (${(data.contexts || []).length})</h3>
-      ${(data.contexts || []).map(c => `
+      <h3>Retrieved contexts (${contexts.length})</h3>
+      ${contexts.length ? contexts.map(c => `
         <div class="chunk-card">
           <div class="chunk-head">
             <span class="chunk-id">${escapeHtml(c.document_name)} · score ${c.score?.toFixed?.(3) ?? c.score}</span>
           </div>
           <div class="chunk-text">${escapeHtml(truncate(c.text, 500))}</div>
         </div>
-      `).join("")}
+      `).join("") : "<p class='empty-hint'>No matching chunks found.</p>"}
     </div>
   `;
 }

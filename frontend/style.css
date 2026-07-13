@@ -702,6 +702,7 @@ table.bench-table tr:last-child td { border-bottom: none; }
 .rag-answer h3, .rag-citations h3, .rag-contexts h3 {
   font-family: var(--font-display); font-size: 14px; margin: 0 0 12px; color: var(--amber);
 }
+.rag-answer-body { white-space: normal; line-height: 1.55; }
 .rag-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.6; }
 .rag-timing { font-family: var(--font-mono); font-size: 11px; color: var(--text-faint); }
 .citation-card {
