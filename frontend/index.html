@@ -26,7 +26,7 @@
     <a href="#results" class="nav-link" data-view="results">Results</a>
     <a href="#benchmark" class="nav-link" data-view="benchmark">Chunk Benchmark</a>
     <a href="#embedding-benchmark" class="nav-link" data-view="embedding-benchmark">Embedding Benchmark</a>
-    <a href="#rag" class="nav-link" data-view="rag">RAG Query</a>
+    <a href="#rag" class="nav-link" data-view="rag">Chat</a>
     <button class="status-pill" id="apiStatus"><span class="dot"></span>checking API…</button>
   </nav>
 </header>
@@ -120,28 +120,36 @@
   <!-- ============ RAG QUERY VIEW ============ -->
   <section class="view" id="view-rag">
     <div class="hero small">
-      <p class="eyebrow">05 — Retrieve &amp; Answer</p>
-      <h1>Advanced RAG Query</h1>
-      <p class="hero-copy">Ask questions over your indexed documents. Use multi-query, hybrid BM25 + vector search, reranking, and optional Graph RAG. If the index is empty, upload files first, then click Index all.</p>
+      <p class="eyebrow">05 — Chat</p>
+      <h1>Document chat</h1>
+      <p class="hero-copy">Chat with your indexed documents like a normal chatbot. Follow-up questions remember earlier turns. Upload and index documents first if the index is empty.</p>
     </div>
-    <div class="rag-panel">
-      <div class="rag-stats" id="ragStats">Loading index stats…</div>
-      <div class="rag-actions">
-        <button type="button" class="btn-clear-registry" id="ragIndexAllBtn">Index all uploaded documents</button>
-        <span class="rag-index-status" id="ragIndexStatus"></span>
-      </div>
-      <div class="rag-query-row">
-        <input type="text" id="ragQueryInput" class="rag-input" placeholder="Ask a question about your documents…" />
-        <button type="button" class="btn-primary" id="ragQueryBtn">Search</button>
+    <div class="rag-panel rag-chat-panel">
+      <div class="rag-chat-toolbar">
+        <div class="rag-stats" id="ragStats">Loading index stats…</div>
+        <div class="rag-actions">
+          <button type="button" class="btn-clear-registry" id="ragIndexAllBtn">Index all</button>
+          <button type="button" class="btn-clear-registry" id="ragClearIndexBtn">Clear indexed docs</button>
+          <button type="button" class="btn-clear-registry" id="ragClearChatBtn">Clear chat</button>
+          <span class="rag-index-status" id="ragIndexStatus"></span>
+        </div>
       </div>
       <div class="rag-options">
-        <label class="chip"><input type="checkbox" id="ragMultiQuery" checked><span>Multi-query</span></label>
+        <label class="chip"><input type="checkbox" id="ragMultiQuery"><span>Multi-query</span></label>
         <label class="chip"><input type="checkbox" id="ragHybrid" checked><span>Hybrid search</span></label>
         <label class="chip"><input type="checkbox" id="ragRerank" checked><span>Reranking</span></label>
         <label class="chip"><input type="checkbox" id="ragGraph"><span>Graph RAG</span></label>
+        <label class="chip"><input type="checkbox" id="ragUseLlm" checked><span>Use LLM</span></label>
       </div>
-      <div id="ragResults">
-        <p class="empty-hint">Enter a query to run the RAG pipeline.</p>
+
+      <div class="rag-chat-shell">
+        <div class="rag-chat-thread" id="ragChatThread">
+          <p class="empty-hint" id="ragChatEmpty">Ask anything about your documents. Your conversation stays here until you clear it.</p>
+        </div>
+        <form class="rag-chat-composer" id="ragChatForm" autocomplete="off">
+          <input type="text" id="ragQueryInput" class="rag-input" placeholder="Message…" />
+          <button type="submit" class="btn-primary" id="ragQueryBtn">Send</button>
+        </form>
       </div>
     </div>
   </section>

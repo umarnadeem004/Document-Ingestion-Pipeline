@@ -61,10 +61,21 @@ def format_answer_with_citations(
     answer: str,
     citations: List[Citation],
 ) -> str:
-    """Append citation reference list to generated answer."""
+    """Append citation reference lines immediately after the generated answer."""
     if not citations:
         return answer
-    lines = [answer, "", "Sources:"]
+    lines = [answer.rstrip(), "", "Citations:"]
     for c in citations:
-        lines.append(f"{c.citation_id} {c.document_name} — {c.excerpt}")
+        page = f", p. {c.page_hint}" if c.page_hint else ""
+        lines.append(f"{c.citation_id} {c.document_name}{page} — {c.excerpt}")
     return "\n".join(lines)
+
+
+def format_citation_lines(citations: List[Citation]) -> List[str]:
+    """One display line per citation."""
+    lines: List[str] = []
+    for c in citations:
+        page = f", p. {c.page_hint}" if c.page_hint else ""
+        lines.append(f"{c.citation_id} {c.document_name}{page} — {c.excerpt}")
+    return lines
+

@@ -9,31 +9,57 @@ and returns extracted text, metadata, and generated chunks as JSON.
 """
 from __future__ import annotations
 
+import json
 import os
 import sys
 import time
-import uuid
 import threading
 from typing import List, Optional
 
-# Use E: Hugging Face cache before any model libraries are imported.
+# Use local Hugging Face cache before any model libraries are imported.
 sys.path.insert(0, os.path.dirname(__file__))
 import hf_cache  # noqa: F401
+
+
+def _load_dotenv() -> None:
+    """Load key=value pairs from repo-root or backend .env without overriding existing env."""
+    candidates = [
+        os.path.join(os.path.dirname(__file__), "..", ".env"),
+        os.path.join(os.path.dirname(__file__), ".env"),
+    ]
+    for path in candidates:
+        path = os.path.abspath(path)
+        if not os.path.isfile(path):
+            continue
+        try:
+            with open(path, "r", encoding="utf-8") as fp:
+                for line in fp:
+                    line = line.strip()
+                    if not line or line.startswith("#") or "=" not in line:
+                        continue
+                    key, _, value = line.partition("=")
+                    key = key.strip()
+                    value = value.strip().strip("'").strip('"')
+                    if key and key not in os.environ:
+                        os.environ[key] = value
+        except OSError:
+            pass
+        break
+
+
+_load_dotenv()
 
 from fastapi import BackgroundTasks, FastAPI, File, UploadFile, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
-from extractors import (
-    extract_pdf_text, is_scanned_pdf,
-    extract_scanned_pdf_text, extract_image_text,
-    extract_docx_text,
-    extract_html_text,
+from dedup import delete_document, list_registered_documents, clear_registry
+from pipeline_service import (
+    UPLOADS_DIR,
+    process_document,
+    validate_chunk_strategies,
 )
-from preprocessing import clean_text, build_metadata
-from dedup import check_duplicate, register_document, delete_document, list_registered_documents, clear_registry
-from chunking import chunk_fixed_size, chunk_recursive, chunk_semantic
 from rag import (
     get_rag_store,
     index_upload_result,
@@ -42,6 +68,7 @@ from rag import (
     run_evaluation,
     RESULTS_PATH as RAG_EVAL_RESULTS_PATH,
 )
+from rag.llm_client import llm_configured as _llm_configured
 
 app = FastAPI(
     title="Document Ingestion Pipeline",
@@ -57,204 +84,25 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-SUPPORTED_EXTENSIONS = {".pdf", ".docx", ".html", ".htm", ".png", ".jpg", ".jpeg", ".tiff", ".bmp"}
-MAX_FILE_SIZE_MB = 50
-UPLOADS_DIR = os.path.join(os.path.dirname(__file__), "storage", "uploads")
+
+def _warm_rag_models() -> None:
+    """Load embedder + reranker once in the background so the first chat is faster."""
+    try:
+        from embeddings.local_models import BGEEmbedder
+        from rag.reranker import _get_cross_encoder
+
+        print("[rag] warming embedding model…", flush=True)
+        BGEEmbedder().embed(["warmup"], is_query=True)
+        print("[rag] warming reranker…", flush=True)
+        _get_cross_encoder()
+        print("[rag] model warmup complete", flush=True)
+    except Exception as exc:
+        print(f"[rag] model warmup skipped: {exc}", flush=True)
 
 
-def _save_upload(document_id: str, filename: str, file_bytes: bytes) -> str:
-    """Persist uploaded bytes under storage/uploads/ and return the path."""
-    os.makedirs(UPLOADS_DIR, exist_ok=True)
-    safe_name = os.path.basename(filename).replace("/", "_").replace("\\", "_")
-    stored_name = f"{document_id}_{safe_name}"
-    stored_path = os.path.join(UPLOADS_DIR, stored_name)
-    with open(stored_path, "wb") as fp:
-        fp.write(file_bytes)
-    return stored_path
-
-
-# --------------------------------------------------------------------------
-# Core pipeline logic (shared by /upload and the benchmark runner)
-# --------------------------------------------------------------------------
-
-def detect_file_type(filename: str) -> str:
-    ext = os.path.splitext(filename)[1].lower()
-    return ext.lstrip(".")
-
-
-def process_document(
-    filename: str,
-    file_bytes: bytes,
-    chunking_strategies: Optional[List[str]] = None,
-    document_id: Optional[str] = None,
-    save_file: bool = True,
-) -> dict:
-    """Runs the full ingestion pipeline for a single document and returns a result dict."""
-    start_time = time.perf_counter()
-    ext = os.path.splitext(filename)[1].lower()
-
-    if ext not in SUPPORTED_EXTENSIONS:
-        raise ValueError(f"Unsupported file type: {ext}. Supported: {sorted(SUPPORTED_EXTENSIONS)}")
-
-    file_size_mb = len(file_bytes) / (1024 * 1024)
-    if file_size_mb > MAX_FILE_SIZE_MB:
-        raise ValueError(f"File exceeds max size of {MAX_FILE_SIZE_MB}MB")
-
-    num_pages = None
-    extraction_engine = None
-    is_scanned = False
-    ocr_confidence = None
-    extra_meta = {}
-
-    # ---- 1. Extraction (format-aware routing) ----
-    if ext == ".pdf":
-        pdf_result = extract_pdf_text(file_bytes)
-        if pdf_result.needs_ocr:
-            ocr_result = extract_scanned_pdf_text(file_bytes)
-            raw_text = ocr_result.text
-            num_pages = ocr_result.num_pages
-            extraction_engine = ocr_result.engine_used
-            is_scanned = True
-            ocr_confidence = ocr_result.avg_confidence
-        else:
-            raw_text = pdf_result.text
-            num_pages = pdf_result.num_pages
-            extraction_engine = pdf_result.engine_used
-            is_scanned = False
-
-    elif ext == ".docx":
-        docx_result = extract_docx_text(file_bytes)
-        raw_text = docx_result.text
-        extraction_engine = "python-docx"
-        extra_meta["num_paragraphs"] = docx_result.num_paragraphs
-        extra_meta["num_tables"] = docx_result.num_tables
-        extra_meta["headings"] = docx_result.headings[:20]
-
-    elif ext in (".html", ".htm"):
-        html_result = extract_html_text(file_bytes)
-        raw_text = html_result.text
-        extraction_engine = "beautifulsoup"
-        extra_meta["page_title"] = html_result.title
-        extra_meta["headings"] = html_result.headings[:20]
-        extra_meta["links_count"] = html_result.links_count
-
-    elif ext in (".png", ".jpg", ".jpeg", ".tiff", ".bmp"):
-        raw_text = extract_image_text(file_bytes)
-        extraction_engine = "tesseract-ocr"
-        is_scanned = True
-
-    else:
-        raise ValueError(f"Unsupported file type: {ext}")
-
-    if not (raw_text or "").strip():
-        raise ValueError(
-            f"No text could be extracted from {filename}. "
-            "The file may be empty, image-only without OCR support, or use an unsupported encoding."
-        )
-
-    extraction_time = time.perf_counter() - start_time
-
-    # ---- 2. Cleaning ----
-    t0 = time.perf_counter()
-    cleaned = clean_text(raw_text)
-    cleaning_time = time.perf_counter() - t0
-
-    if not cleaned.strip():
-        raise ValueError(
-            f"Text was extracted from {filename} but became empty after cleaning."
-        )
-
-    # ---- 3. Metadata extraction (incl. language detection) ----
-    t0 = time.perf_counter()
-    document_id = document_id or str(uuid.uuid4())
-    metadata = build_metadata(
-        filename=filename,
-        file_type=ext.lstrip("."),
-        file_size_bytes=len(file_bytes),
-        cleaned_text=cleaned,
-        raw_file_bytes=file_bytes,
-        num_pages=num_pages,
-        extraction_engine=extraction_engine,
-        is_scanned=is_scanned,
-        ocr_confidence=ocr_confidence,
-        extra=extra_meta,
-    )
-    metadata["document_id"] = document_id
-    metadata_time = time.perf_counter() - t0
-
-    stored_path = None
-    if save_file:
-        stored_path = _save_upload(document_id, filename, file_bytes)
-
-    # ---- 4. Duplicate detection ----
-    t0 = time.perf_counter()
-    dup_result = check_duplicate(
-        document_id=document_id,
-        document_name=filename,
-        file_hash=metadata["file_hash"],
-        content_hash=metadata["content_hash"],
-        cleaned_text=cleaned,
-    )
-    dedup_time = time.perf_counter() - t0
-
-    duplicate_info = {
-        "is_duplicate": dup_result.is_duplicate,
-        "duplicate_type": dup_result.duplicate_type,
-        "similarity_score": dup_result.similarity_score,
-        "matched_document_id": dup_result.matched_document_id,
-        "matched_document_name": dup_result.matched_document_name,
-    }
-
-    if not dup_result.is_duplicate:
-        register_document(
-            document_id=document_id,
-            document_name=filename,
-            file_hash=metadata["file_hash"],
-            content_hash=metadata["content_hash"],
-            cleaned_text=cleaned,
-            stored_path=stored_path,
-        )
-
-    # ---- 5. Chunking (all 3 strategies, or a requested subset) ----
-    strategies_to_run = chunking_strategies or ["fixed_size", "recursive", "semantic"]
-    chunking_results = {}
-    chunking_timings = {}
-
-    strategy_fns = {
-        "fixed_size": lambda t: chunk_fixed_size(t, chunk_size_words=200, overlap_words=30),
-        "recursive": lambda t: chunk_recursive(t, target_chunk_size_words=200, max_chunk_size_words=300),
-        "semantic": lambda t: chunk_semantic(t, min_chunk_size_words=60, max_chunk_size_words=300),
-    }
-
-    for strategy in strategies_to_run:
-        if strategy not in strategy_fns:
-            continue
-        t0 = time.perf_counter()
-        chunks = strategy_fns[strategy](cleaned)
-        elapsed = time.perf_counter() - t0
-        chunking_timings[strategy] = round(elapsed, 4)
-        chunking_results[strategy] = [c.to_dict() for c in chunks]
-
-    total_time = time.perf_counter() - start_time
-
-    return {
-        "document_id": document_id,
-        "filename": filename,
-        "extracted_text": cleaned,
-        "raw_text_preview": raw_text[:500],
-        "metadata": metadata,
-        "duplicate_check": duplicate_info,
-        "chunks": chunking_results,
-        "stored_path": stored_path,
-        "timings_seconds": {
-            "extraction": round(extraction_time, 4),
-            "cleaning": round(cleaning_time, 4),
-            "metadata": round(metadata_time, 4),
-            "deduplication": round(dedup_time, 4),
-            "chunking": chunking_timings,
-            "total": round(total_time, 4),
-        },
-    }
+@app.on_event("startup")
+def _on_startup() -> None:
+    threading.Thread(target=_warm_rag_models, daemon=True).start()
 
 
 # --------------------------------------------------------------------------
@@ -270,17 +118,23 @@ class RAGIndexRequest(BaseModel):
     document_id: str
 
 
+class ChatMessage(BaseModel):
+    role: str  # "user" | "assistant"
+    content: str
+
+
 class RAGQueryRequest(BaseModel):
     query: str
-    top_k: int = 5
-    retrieve_k: int = 12
+    top_k: int = 4
+    retrieve_k: int = 8
     use_query_rewrite: bool = True
-    use_multi_query: bool = True
+    use_multi_query: bool = False
     use_hybrid_search: bool = True
     use_reranking: bool = True
     use_graph_rag: bool = False
     generate_answer: bool = True
     use_llm: bool = True
+    chat_history: List[ChatMessage] = []
 
 
 class RAGEvalRequest(BaseModel):
@@ -294,11 +148,25 @@ class RAGEvalRequest(BaseModel):
 
 @app.get("/api/health")
 def health_check():
-    return {"status": "ok", "service": "Document Ingestion Pipeline"}
+    return {
+        "status": "ok",
+        "service": "Document Ingestion Pipeline",
+        "openai_configured": _llm_configured(),
+    }
+
+
+def _index_upload_results_background(payloads: List[dict]) -> None:
+    """Embed/index uploaded docs without blocking the upload HTTP response."""
+    for result in payloads:
+        try:
+            index_upload_result(result)
+        except Exception as rag_err:
+            print(f"[rag] background index failed for {result.get('filename')}: {rag_err}")
 
 
 @app.post("/api/upload")
 async def upload_documents(
+    background_tasks: BackgroundTasks,
     files: List[UploadFile] = File(...),
     strategies: Optional[str] = Query(
         default=None,
@@ -306,7 +174,7 @@ async def upload_documents(
     ),
     index_rag: bool = Query(
         default=True,
-        description="Automatically index non-duplicate documents into the RAG store.",
+        description="Automatically index non-duplicate documents into the RAG store (runs in background).",
     ),
 ):
     """
@@ -321,26 +189,35 @@ async def upload_documents(
     strategy_list = None
     if strategies:
         strategy_list = [s.strip() for s in strategies.split(",") if s.strip()]
+        try:
+            validate_chunk_strategies(strategy_list)
+        except ValueError as e:
+            raise HTTPException(status_code=400, detail=str(e))
 
     results = []
     errors = []
+    pending_rag: List[dict] = []
 
     for f in files:
+        filename = f.filename or "unnamed"
         try:
+            if not f.filename:
+                errors.append({"filename": filename, "error": "Missing filename"})
+                continue
             file_bytes = await f.read()
             if len(file_bytes) == 0:
-                errors.append({"filename": f.filename, "error": "Empty file"})
+                errors.append({"filename": filename, "error": "Empty file"})
                 continue
-            result = process_document(f.filename, file_bytes, chunking_strategies=strategy_list)
+            result = process_document(filename, file_bytes, chunking_strategies=strategy_list)
             if index_rag and not result.get("duplicate_check", {}).get("is_duplicate"):
-                try:
-                    rag_index = index_upload_result(result)
-                    result["rag_index"] = rag_index
-                except Exception as rag_err:
-                    result["rag_index"] = {"error": str(rag_err)}
+                result["rag_index"] = {"status": "queued"}
+                pending_rag.append(result)
             results.append(result)
         except Exception as e:
-            errors.append({"filename": f.filename, "error": str(e)})
+            errors.append({"filename": filename, "error": str(e)})
+
+    if pending_rag:
+        background_tasks.add_task(_index_upload_results_background, pending_rag)
 
     return {
         "processed_count": len(results),
@@ -358,16 +235,33 @@ def get_registered_documents():
 
 @app.delete("/api/documents")
 def clear_documents():
-    """Clears the deduplication registry (useful for demos/testing)."""
+    """Clears the deduplication registry, uploaded files, and the live RAG index."""
+    docs = list_registered_documents()
     clear_registry()
-    return {"status": "cleared"}
+    removed_files = 0
+    if os.path.isdir(UPLOADS_DIR):
+        for name in os.listdir(UPLOADS_DIR):
+            path = os.path.join(UPLOADS_DIR, name)
+            if os.path.isfile(path) and name != ".gitkeep":
+                try:
+                    os.remove(path)
+                    removed_files += 1
+                except OSError:
+                    pass
+    get_rag_store().clear()
+    return {
+        "status": "cleared",
+        "documents_cleared": len(docs),
+        "files_removed": removed_files,
+        "rag_index_cleared": True,
+    }
 
 
 @app.delete("/api/documents/{document_id}")
 def remove_document(document_id: str):
-    """Remove a single document from the registry and delete its stored upload file."""
-    stored_path = delete_document(document_id)
-    if stored_path is None:
+    """Remove a single document from the registry, disk, and RAG index."""
+    found, stored_path = delete_document(document_id)
+    if not found:
         raise HTTPException(status_code=404, detail=f"Document {document_id} not found in registry")
 
     file_removed = False
@@ -381,10 +275,13 @@ def remove_document(document_id: str):
                 detail=f"Removed from registry but failed to delete file: {e}",
             )
 
+    rag_removed = get_rag_store().remove_document(document_id)
+
     return {
         "status": "deleted",
         "document_id": document_id,
         "file_removed": file_removed,
+        "rag_chunks_removed": rag_removed,
     }
 
 
@@ -394,7 +291,6 @@ def get_benchmark_report():
     report_path = os.path.join(os.path.dirname(__file__), "benchmark", "benchmark_results.json")
     if not os.path.exists(report_path):
         raise HTTPException(status_code=404, detail="No benchmark report found. Run benchmark_runner.py first.")
-    import json
     with open(report_path, "r", encoding="utf-8") as fp:
         return json.load(fp)
 
@@ -408,7 +304,6 @@ def get_embedding_benchmark_report():
             status_code=404,
             detail="No embedding benchmark report found. Run embedding_benchmark_runner.py first.",
         )
-    import json
     with open(report_path, "r", encoding="utf-8") as fp:
         return json.load(fp)
 
@@ -473,7 +368,9 @@ def _run_rag_index_all() -> None:
 @app.get("/api/rag/stats")
 def rag_stats():
     """Return RAG index statistics."""
-    return get_rag_store().stats()
+    stats = get_rag_store().stats()
+    stats["openai_configured"] = _llm_configured()
+    return stats
 
 
 @app.post("/api/rag/index")
@@ -537,6 +434,7 @@ def rag_query(body: RAGQueryRequest):
             use_graph_rag=body.use_graph_rag,
             generate_answer=body.generate_answer,
             use_llm=body.use_llm,
+            chat_history=[m.model_dump() for m in body.chat_history],
         )
         return result.to_dict()
     except Exception as e:
@@ -552,7 +450,7 @@ def rag_clear_index():
 
 @app.post("/api/rag/evaluate")
 def rag_run_evaluation(body: RAGEvalRequest):
-    """Run RAG performance evaluation on the sample corpus."""
+    """Run RAG performance evaluation on the sample corpus (isolated from live index)."""
     try:
         return run_evaluation(use_graph_rag=body.use_graph_rag, top_k=body.top_k)
     except Exception as e:
@@ -567,7 +465,6 @@ def rag_evaluation_report():
             status_code=404,
             detail="No RAG evaluation report found. POST /api/rag/evaluate first.",
         )
-    import json
     with open(RAG_EVAL_RESULTS_PATH, "r", encoding="utf-8") as fp:
         return json.load(fp)
 
@@ -592,7 +489,10 @@ def serve_frontend_css():
     path = os.path.join(FRONTEND_DIR, "style.css")
     if not os.path.isfile(path):
         raise HTTPException(status_code=404, detail="style.css not found")
-    return FileResponse(path, media_type="text/css")
+    return FileResponse(path, media_type="text/css", headers={
+        "Cache-Control": "no-cache, must-revalidate",
+        "Pragma": "no-cache",
+    })
 
 
 @app.get("/script.js")
@@ -600,7 +500,14 @@ def serve_frontend_js():
     path = os.path.join(FRONTEND_DIR, "script.js")
     if not os.path.isfile(path):
         raise HTTPException(status_code=404, detail="script.js not found")
-    return FileResponse(path, media_type="application/javascript")
+    return FileResponse(path, media_type="application/javascript", headers={
+        "Cache-Control": "no-cache, must-revalidate",
+        "Pragma": "no-cache",
+    })
+
+
+# Re-export for any old imports that expected process_document on app.
+__all__ = ["app", "process_document"]
 
 
 if __name__ == "__main__":

@@ -35,3 +35,17 @@ def configure_hf_cache(hf_home: str | None = None) -> str:
 
 # Apply on import so any process that loads this module gets the correct path.
 configure_hf_cache()
+
+
+def configure_tesseract() -> None:
+    """Add Tesseract-OCR to PATH on Windows if not already present."""
+    import sys
+    if sys.platform != "win32":
+        return
+    tess_default = r"C:\Program Files\Tesseract-OCR"
+    current_path = os.environ.get("PATH", "")
+    if tess_default.lower() not in current_path.lower():
+        os.environ["PATH"] = tess_default + os.pathsep + current_path
+
+
+configure_tesseract()

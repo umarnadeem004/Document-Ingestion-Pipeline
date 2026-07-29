@@ -16,7 +16,7 @@ import json
 import os
 import threading
 from dataclasses import dataclass
-from typing import List, Optional
+from typing import List, Optional, Tuple
 
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
@@ -170,24 +170,29 @@ def register_document(
         _save_registry(registry)
 
 
-def delete_document(document_id: str) -> Optional[str]:
+def delete_document(document_id: str) -> Tuple[bool, Optional[str]]:
     """
     Remove a document from the registry by ID.
-    Returns the stored file path (if any) so the caller can delete it from disk.
+
+    Returns:
+        (found, stored_path) — found is False if the id was not in the registry.
+        stored_path may be None even when found=True (legacy entries / no file).
     """
     with _lock:
         registry = _load_registry()
         stored_path = None
+        found = False
         new_registry = []
         for doc in registry:
             if doc["document_id"] == document_id:
+                found = True
                 stored_path = doc.get("stored_path")
             else:
                 new_registry.append(doc)
-        if stored_path is None and len(new_registry) == len(registry):
-            return None
+        if not found:
+            return False, None
         _save_registry(new_registry)
-        return stored_path
+        return True, stored_path
 
 
 def list_registered_documents() -> List[dict]:

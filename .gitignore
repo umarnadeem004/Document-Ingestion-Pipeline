@@ -1,48 +1,14 @@
-# Python
+# Secrets / local env
+.env
+.env.local
+*.pem
 __pycache__/
-*.py[cod]
-*.pyo
-*.pyd
-.Python
+*.pyc
 .venv/
 venv/
-env/
-*.egg-info/
-dist/
-build/
-.pytest_cache/
-.mypy_cache/
 
-# Environment / secrets
-.env
-.env.*
-*.pem
-
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-
-# OS
-Thumbs.db
-.DS_Store
-desktop.ini
-
-# Runtime / local data
+# Runtime / local data (do not push)
 backend/storage/uploads/*
 !backend/storage/uploads/.gitkeep
 backend/storage/db/document_registry.json
-
-# RAG index runtime data
 backend/storage/rag/
-tools/ocr-env/
-tools/bin/
-backend/benchmark/milvus_benchmark.db
-backend/benchmark/.milvus*.db
-
-# Logs
-*.log
-
-# Editor backups
-*~

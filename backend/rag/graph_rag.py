@@ -8,7 +8,8 @@ from typing import Dict, List, Set, Tuple
 from .models import ChunkRecord
 from .store import HybridRAGStore
 
-_ENTITY_RE = re.compile(r"\b[a-z][a-z0-9-]{3,}\b", re.IGNORECASE)
+# Unicode-aware tokens (Latin / Arabic / Urdu); length filter applied in extractor.
+_ENTITY_RE = re.compile(r"[^\W_]{4,}", re.UNICODE)
 _STOP = {
     "about", "after", "also", "been", "being", "both", "from", "have", "into",
     "more", "other", "such", "than", "that", "their", "there", "these", "this",

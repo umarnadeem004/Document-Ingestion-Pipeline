@@ -1,7 +1,6 @@
 """Query rewriting for improved retrieval."""
 from __future__ import annotations
 
-import os
 import re
 from typing import Optional
 
@@ -34,15 +33,14 @@ def _rule_based_rewrite(query: str) -> str:
 
 
 def _openai_rewrite(query: str) -> Optional[str]:
-    api_key = os.environ.get("OPENAI_API_KEY")
-    if not api_key:
-        return None
     try:
-        from openai import OpenAI
+        from .llm_client import get_llm_client
 
-        client = OpenAI(api_key=api_key)
+        client, model, _provider = get_llm_client()
+        if client is None:
+            return None
         response = client.chat.completions.create(
-            model=os.environ.get("RAG_LLM_MODEL", "gpt-4o-mini"),
+            model=model,
             messages=[
                 {
                     "role": "system",

@@ -1,12 +1,16 @@
 """Cross-encoder reranking of retrieved contexts."""
 from __future__ import annotations
 
-from typing import List, Optional
+import os
+from typing import List
 
 from .models import RetrievedChunk
 
 _cross_encoder = None
 _cross_encoder_failed = False
+
+# ms-marco MiniLM: clearly relevant usually > 0; unrelated often << 0.
+_DEFAULT_MIN_SCORE = -1.0
 
 
 def _get_cross_encoder():
@@ -16,7 +20,6 @@ def _get_cross_encoder():
     if _cross_encoder is not None:
         return _cross_encoder
     try:
-        import os
         import sys
         sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
         import hf_cache  # noqa: F401
@@ -35,10 +38,14 @@ def rerank_contexts(
     contexts: List[RetrievedChunk],
     *,
     top_k: int = 5,
+    min_score: float | None = None,
 ) -> List[RetrievedChunk]:
-    """Rerank with cross-encoder; fallback to original hybrid scores."""
+    """Rerank with cross-encoder; drop low-relevance hits; fallback to hybrid scores."""
     if not contexts:
         return []
+
+    if min_score is None:
+        min_score = float(os.environ.get("RAG_RERANK_MIN_SCORE", str(_DEFAULT_MIN_SCORE)))
 
     model = _get_cross_encoder()
     if model is None:
@@ -61,7 +68,16 @@ def rerank_contexts(
             )
         )
 
-    reranked.sort(key=lambda c: c.rerank_score, reverse=True)
-    for i, ctx in enumerate(reranked[:top_k], start=1):
+    reranked.sort(key=lambda c: c.rerank_score if c.rerank_score is not None else c.score, reverse=True)
+
+    filtered = [
+        c for c in reranked
+        if (c.rerank_score if c.rerank_score is not None else c.score) >= min_score
+    ]
+    # Always keep the best hit so empty-index UX stays informative.
+    if not filtered and reranked:
+        filtered = reranked[:1]
+
+    for i, ctx in enumerate(filtered[:top_k], start=1):
         ctx.rank = i
-    return reranked[:top_k]
+    return filtered[:top_k]

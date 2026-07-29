@@ -1,9 +1,31 @@
 """Multi-query generation for broader retrieval coverage."""
 from __future__ import annotations
 
-import os
 import re
 from typing import List
+
+
+_WH_TOPIC = re.compile(
+    r"^(?:what|who|where|when|why|how)\s+"
+    r"(?:is|are|was|were|do|does|did|can|could|should|would|will)\s+"
+    r"(.+?)\s*$",
+    re.IGNORECASE,
+)
+_VERB_TOPIC = re.compile(
+    r"^(?:explain|describe|define|summarize|overview of)\s+(.+?)\s*$",
+    re.IGNORECASE,
+)
+
+
+def _topic_phrase(query: str) -> str:
+    """Pull the subject out of a question so templates don't wrap the whole question."""
+    q = query.strip().rstrip("?").strip()
+    if not q:
+        return q
+    match = _WH_TOPIC.match(q) or _VERB_TOPIC.match(q)
+    if match:
+        return match.group(1).strip()
+    return q
 
 
 def _template_variants(query: str) -> List[str]:
@@ -11,39 +33,49 @@ def _template_variants(query: str) -> List[str]:
     if not q:
         return []
 
+    topic = _topic_phrase(q)
     variants = [q]
-    lower = q.lower()
+    if topic and topic.lower() != q.lower().rstrip("?"):
+        variants.append(topic)
 
-    if not lower.startswith("what"):
-        variants.append(f"What is {q}?")
-    if not lower.startswith("how"):
-        variants.append(f"How does {q} work?")
-    if "explain" not in lower:
-        variants.append(f"Explain {q}")
-    if "overview" not in lower:
-        variants.append(f"Overview of {q}")
+    lower_topic = topic.lower()
+    variants.extend(
+        [
+            f"What is {topic}?",
+            f"How does {topic} work?",
+            f"Explain {topic}",
+            f"Overview of {topic}",
+        ]
+    )
 
-    # dedupe preserving order
+    # Skip templates that only restate a near-identical question.
     seen = set()
-    unique = []
+    unique: List[str] = []
     for v in variants:
-        key = v.lower()
-        if key not in seen:
-            seen.add(key)
-            unique.append(v)
+        key = re.sub(r"[?\s]+$", "", v.lower()).strip()
+        if not key or key in seen:
+            continue
+        # Drop awkward doubles like "what is what is X"
+        if re.search(r"\b(what is|how does|explain|overview of)\s+\1\b", key):
+            continue
+        if key.startswith("what is what ") or key.startswith("how does what "):
+            continue
+        if key.startswith("explain what is ") or key.startswith("overview of what is "):
+            continue
+        seen.add(key)
+        unique.append(v)
     return unique[:4]
 
 
 def _openai_multi_query(query: str, count: int = 3) -> List[str]:
-    api_key = os.environ.get("OPENAI_API_KEY")
-    if not api_key:
-        return []
     try:
-        from openai import OpenAI
+        from .llm_client import get_llm_client
 
-        client = OpenAI(api_key=api_key)
+        client, model, _provider = get_llm_client()
+        if client is None:
+            return []
         response = client.chat.completions.create(
-            model=os.environ.get("RAG_LLM_MODEL", "gpt-4o-mini"),
+            model=model,
             messages=[
                 {
                     "role": "system",

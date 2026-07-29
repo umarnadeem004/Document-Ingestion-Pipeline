@@ -23,11 +23,12 @@ with a full web UI for uploading files and inspecting results.
 ## Quick start
 
 ```bash
-cd docpipeline
+cd Document-Ingestion-Pipeline
+cp .env.example .env   # optional: set OPENAI_API_KEY for synthesized RAG answers
 ./run.sh
 ```
 
-Then open **http://localhost:8000** in your browser. That's the whole UI — drag files onto the upload zone (or click to browse), pick which chunking strategies to run, and hit **Upload & Process**. Results, metadata, and chunks appear in the **Results** tab; the pre-computed strategy comparison lives under **Benchmark**.
+Then open **http://localhost:8000** in your browser. That's the whole UI — drag files onto the upload zone (or click to browse), pick which chunking strategies to run, and hit **Upload & Process**. Results, metadata, and chunks appear in the **Results** tab; ask questions under **RAG Query**; the pre-computed strategy comparison lives under **Chunk Benchmark** / **Embedding Benchmark**.
 
 If `run.sh` can't install system packages (no sudo), install them yourself first:
 
@@ -203,10 +204,6 @@ If system `tesseract` is not on PATH, the pipeline falls back to a bundled insta
 - System packages: `tesseract-ocr`, `poppler-utils`, plus `tesseract-ocr-ara` and `tesseract-ocr-urd` for Arabic/Urdu OCR (all installed automatically by `run.sh` when possible)
 - See `backend/requirements.txt` for Python packages
 
-## Development
-
-Active branch: `Umar-AI`. Push to both `origin` and `enterprise` after each commit.
-
 ## Advanced RAG System
 
 The pipeline extends into a full retrieval-augmented generation stack:
@@ -231,19 +228,19 @@ The pipeline extends into a full retrieval-augmented generation stack:
 | `/api/rag/evaluate` | POST | Run performance evaluation |
 | `/api/rag/eval/report` | GET | Latest evaluation JSON |
 
-Uploads auto-index into the RAG store when `index_rag=true` (default).
+Uploads auto-index into the RAG store when `index_rag=true` (default). If the index stays empty, use **Index all uploaded documents** on the RAG Query tab. Evaluation writes to an isolated `storage/rag_eval/` store so it does not wipe the live chat index.
 
 ```bash
-curl -X POST "http://localhost:8080/api/rag/query" \
+curl -X POST "http://localhost:8000/api/rag/query" \
   -H "Content-Type: application/json" \
-  -d '{"query": "How does machine learning work?", "use_graph_rag": false}'
+  -d '{"query": "How does machine learning work?", "use_llm": true, "use_graph_rag": false}'
 ```
 
 ### RAG evaluation
 
 ```bash
-cd backend/rag
-python evaluation.py
+cd backend
+python -m rag.evaluation
 ```
 
 Writes `backend/benchmark/rag_evaluation_results.json` and `docs/RAG_EVALUATION_REPORT.md`.

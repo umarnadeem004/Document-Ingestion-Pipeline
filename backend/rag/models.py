@@ -91,9 +91,10 @@ class RAGQueryResult:
     graph_expanded_chunks: List[str]
     timings_ms: Dict[str, float]
     config: Dict[str, Any]
+    answer_error: Optional[str] = None
 
     def to_dict(self) -> dict:
-        return {
+        payload = {
             "query": self.query,
             "rewritten_query": self.rewritten_query,
             "multi_queries": self.multi_queries,
@@ -104,3 +105,6 @@ class RAGQueryResult:
             "timings_ms": {k: round(v, 2) for k, v in self.timings_ms.items()},
             "config": self.config,
         }
+        if self.answer_error:
+            payload["answer_error"] = self.answer_error
+        return payload

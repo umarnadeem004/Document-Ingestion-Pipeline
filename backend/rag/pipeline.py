@@ -2,15 +2,16 @@
 from __future__ import annotations
 
 import os
+import re
 import time
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 from embeddings.local_models import BGEEmbedder
 
 from .citations import format_answer_with_citations, generate_citations
 from .graph_rag import graph_expand
 from .hybrid_search import hybrid_search, merge_multi_query_results
-from .models import ChunkRecord, RAGQueryResult, RetrievedChunk
+from .models import RAGQueryResult, RetrievedChunk
 from .multi_query import generate_multi_queries
 from .query_rewriter import rewrite_query
 from .reranker import rerank_contexts
@@ -21,41 +22,134 @@ def _get_embedder():
     return BGEEmbedder()
 
 
-def _generate_answer(query: str, contexts: List[RetrievedChunk], citations) -> Optional[str]:
-    api_key = os.environ.get("OPENAI_API_KEY")
-    if not api_key or not contexts:
-        return _fallback_answer(query, contexts, citations)
+def _generate_answer(
+    query: str,
+    contexts: List[RetrievedChunk],
+    citations,
+    chat_history: Optional[List[Dict[str, str]]] = None,
+) -> Tuple[Optional[str], Optional[str]]:
+    """
+    Returns (answer, answer_error).
+    answer_error is set when synthesis was requested but LLM failed or key is missing.
+    """
+    from .llm_client import get_llm_client
+
+    if not contexts:
+        return _fallback_answer(query, contexts, citations), None
+
+    client, model, provider = get_llm_client()
+    if client is None:
+        return (
+            _fallback_answer(query, contexts, citations),
+            "No LLM API key set (GROQ_API_KEY / OPENAI_API_KEY / XAI_API_KEY) — showing retrieved excerpts instead.",
+        )
 
     try:
-        from openai import OpenAI
-
-        client = OpenAI(api_key=api_key)
         context_block = "\n\n".join(
             f"[{i}] ({c.chunk.document_name}) {c.chunk.text[:800]}"
             for i, c in enumerate(contexts, start=1)
         )
+        messages: List[Dict[str, str]] = [
+            {
+                "role": "system",
+                "content": (
+                    "You are a helpful document assistant in a multi-turn chat. "
+                    "Answer using the provided document context and earlier conversation. "
+                    "Remember what the user asked before and stay consistent. "
+                    "Cite sources using [1], [2], etc. If unsure, say you don't know. "
+                    "Reply in the same language the user used when possible."
+                ),
+            }
+        ]
+        # Keep recent turns so follow-ups like "tell me more" make sense.
+        for turn in (chat_history or [])[-8:]:
+            role = turn.get("role")
+            content = (turn.get("content") or "").strip()
+            if role in ("user", "assistant") and content:
+                messages.append({"role": role, "content": content[:2000]})
+
+        messages.append(
+            {
+                "role": "user",
+                "content": (
+                    f"Question: {query}\n\n"
+                    f"Document context:\n{context_block}"
+                ),
+            }
+        )
         response = client.chat.completions.create(
-            model=os.environ.get("RAG_LLM_MODEL", "gpt-4o-mini"),
-            messages=[
-                {
-                    "role": "system",
-                    "content": (
-                        "Answer the question using only the provided context. "
-                        "Cite sources using [1], [2], etc. If unsure, say you don't know."
-                    ),
-                },
-                {
-                    "role": "user",
-                    "content": f"Question: {query}\n\nContext:\n{context_block}",
-                },
-            ],
+            model=model,
+            messages=messages,
             temperature=0.2,
             max_tokens=500,
         )
         answer = (response.choices[0].message.content or "").strip()
-        return format_answer_with_citations(answer, citations)
+        return format_answer_with_citations(answer, citations), None
+    except Exception as exc:
+        return (
+            _fallback_answer(query, contexts, citations),
+            f"LLM answer failed via {provider} ({type(exc).__name__}: {exc}). Showing retrieved excerpts instead.",
+        )
+
+
+def _resolve_followup_query(
+    query: str,
+    chat_history: Optional[List[Dict[str, str]]],
+    *,
+    use_llm: bool,
+) -> str:
+    """Turn short follow-ups into a standalone retrieval query using chat history."""
+    history = chat_history or []
+    if not history or not use_llm:
+        return query.strip()
+
+    # Skip if the new question already looks self-contained.
+    if len(query.split()) >= 8 and not re.search(
+        r"\b(it|this|that|those|they|he|she|more|also|same|above|previous)\b",
+        query.lower(),
+    ):
+        return query.strip()
+
+    from .llm_client import get_llm_client
+
+    client, model, _provider = get_llm_client()
+    if client is None:
+        return query.strip()
+
+    try:
+        prior = []
+        for turn in history[-6:]:
+            role = turn.get("role", "")
+            content = (turn.get("content") or "").strip()
+            if role and content:
+                prior.append(f"{role}: {content[:500]}")
+        response = client.chat.completions.create(
+            model=model,
+            messages=[
+                {
+                    "role": "system",
+                    "content": (
+                        "Rewrite the latest user message into one standalone search query "
+                        "that includes needed context from the chat. "
+                        "Return only the rewritten query, no quotes or explanation."
+                    ),
+                },
+                {
+                    "role": "user",
+                    "content": (
+                        "Chat so far:\n"
+                        + "\n".join(prior)
+                        + f"\n\nLatest user message:\n{query}"
+                    ),
+                },
+            ],
+            temperature=0.1,
+            max_tokens=120,
+        )
+        text = (response.choices[0].message.content or "").strip().strip('"')
+        return text or query.strip()
     except Exception:
-        return _fallback_answer(query, contexts, citations)
+        return query.strip()
 
 
 def _fallback_answer(query: str, contexts: List[RetrievedChunk], citations) -> str:
@@ -65,8 +159,11 @@ def _fallback_answer(query: str, contexts: List[RetrievedChunk], citations) -> s
     lines = [f"Retrieved context for: {query}", ""]
     for c in contexts[:3]:
         lines.append(f"- {c.chunk.document_name}: {c.chunk.text[:240]}...")
-    lines.append("")
-    lines.append("Set OPENAI_API_KEY for synthesized answers with citations.")
+    if citations:
+        lines.extend(["", "Citations:"])
+        for c in citations:
+            page = f", p. {c.page_hint}" if c.page_hint else ""
+            lines.append(f"{c.citation_id} {c.document_name}{page} — {c.excerpt}")
     return "\n".join(lines)
 
 
@@ -82,10 +179,12 @@ def run_rag_query(
     use_graph_rag: bool = False,
     generate_answer: bool = True,
     use_llm: bool = True,
+    chat_history: Optional[List[Dict[str, str]]] = None,
 ) -> RAGQueryResult:
     """Execute the full Advanced RAG retrieval pipeline."""
     timings: Dict[str, float] = {}
     store = get_rag_store()
+    chat_history = chat_history or []
 
     if store.chunk_count == 0:
         return RAGQueryResult(
@@ -101,12 +200,22 @@ def run_rag_query(
         )
 
     t0 = time.perf_counter()
-    rewritten = rewrite_query(query, use_llm=use_llm) if use_query_rewrite else query.strip()
+    # Only resolve follow-ups when there is prior chat (avoids an extra LLM call).
+    if chat_history:
+        standalone = _resolve_followup_query(query, chat_history, use_llm=use_llm)
+    else:
+        standalone = query.strip()
+    timings["followup_resolve_ms"] = (time.perf_counter() - t0) * 1000
+
+    t0 = time.perf_counter()
+    # Rule-based rewrite is enough for chat speed; LLM rewrite is redundant with follow-up resolve.
+    rewritten = rewrite_query(standalone, use_llm=False) if use_query_rewrite else standalone.strip()
     timings["query_rewrite_ms"] = (time.perf_counter() - t0) * 1000
 
     t0 = time.perf_counter()
+    # Template variants only — LLM multi-query adds latency without much chat benefit.
     multi_queries = (
-        generate_multi_queries(rewritten, use_llm=use_llm, max_queries=4)
+        generate_multi_queries(rewritten, use_llm=False, max_queries=3)
         if use_multi_query
         else [rewritten]
     )
@@ -114,9 +223,9 @@ def run_rag_query(
 
     embedder = _get_embedder()
     t0 = time.perf_counter()
-    query_vectors = {
-        q: embedder.embed([q], is_query=True)[0] for q in multi_queries
-    }
+    # Batch-encode all query variants in one pass (much faster than N encode calls).
+    vectors = embedder.embed(multi_queries, is_query=True)
+    query_vectors = {q: vec for q, vec in zip(multi_queries, vectors)}
     timings["embedding_ms"] = (time.perf_counter() - t0) * 1000
 
     t0 = time.perf_counter()
@@ -168,9 +277,17 @@ def run_rag_query(
         final_contexts = merged[:top_k]
     timings["rerank_ms"] = (time.perf_counter() - t0) * 1000
 
+    answer = None
+    answer_error = None
     t0 = time.perf_counter()
     citations = generate_citations(rewritten, final_contexts)
-    answer = _generate_answer(rewritten, final_contexts, citations) if generate_answer else None
+    if generate_answer:
+        answer, answer_error = _generate_answer(
+            query,
+            final_contexts,
+            citations,
+            chat_history=chat_history,
+        )
     timings["answer_ms"] = (time.perf_counter() - t0) * 1000
 
     return RAGQueryResult(
@@ -183,6 +300,7 @@ def run_rag_query(
         graph_expanded_chunks=graph_expanded_ids,
         timings_ms=timings,
         config=_config_dict(locals()),
+        answer_error=answer_error,
     )
 
 

@@ -1,0 +1,140 @@
+================================================================================
+  INGEST — WHAT THIS PROJECT DOES (SIMPLE STEP-BY-STEP)
+  One-page guide: upload → process → embed → store → ask → benchmark
+================================================================================
+
+This project turns documents (PDF, Word, HTML, scanned images) into searchable
+pieces of text, then lets you ask questions and get answers with citations.
+
+
+--------------------------------------------------------------------------------
+1. YOU UPLOAD A FILE
+--------------------------------------------------------------------------------
+- You open the web UI (http://localhost:8080) and drop a file (or many).
+- You pick which chunking methods to run (fixed size, recursive, semantic).
+- The browser sends the file to the backend API (/api/upload).
+- The file is saved on disk under backend/storage/uploads/.
+
+
+--------------------------------------------------------------------------------
+2. TEXT IS EXTRACTED
+--------------------------------------------------------------------------------
+- PDF with real text  → read with pdf tools (pdfplumber / PyMuPDF).
+- Scanned PDF / image → OCR with Tesseract (reads the picture as text).
+- Word (.docx)        → python-docx.
+- HTML                → BeautifulSoup (strips tags, keeps text).
+- Result: raw text from the document.
+
+
+--------------------------------------------------------------------------------
+3. TEXT IS CLEANED
+--------------------------------------------------------------------------------
+- Extra spaces and weird characters are removed.
+- Broken line wraps (like "com- puter") are fixed.
+- Language is detected (English, Arabic, Urdu, etc.).
+- Metadata is built: filename, type, pages, word count, hashes, OCR confidence.
+
+
+--------------------------------------------------------------------------------
+4. DUPLICATE CHECK
+--------------------------------------------------------------------------------
+- The system compares this file to past uploads.
+- Exact same file bytes     → exact-file duplicate.
+- Same text, different file → exact-content duplicate.
+- Very similar text         → near-duplicate (TF-IDF + shingles).
+- Unique docs are added to a small registry (document_registry.json).
+
+
+--------------------------------------------------------------------------------
+5. CHUNKING (SPLIT INTO SMALL PIECES)
+--------------------------------------------------------------------------------
+Clean text is split into chunks so search works better later.
+
+  A) Fixed-size  — cut every ~200 words (with a little overlap).
+  B) Recursive   — prefer paragraphs/sentences, pack up to a word budget.
+  C) Semantic    — start a new chunk when the topic seems to change.
+
+You can compare all three side by side in the Results tab.
+RAG search mainly uses the recursive-style chunks when indexing.
+
+
+--------------------------------------------------------------------------------
+6. EMBEDDING (TURN TEXT INTO NUMBERS)
+--------------------------------------------------------------------------------
+- An embedding model (BGE-Large) turns each chunk into a vector
+  (a list of numbers that mean “what this text is about”).
+- Similar meaning → similar vectors.
+- This runs on CPU by default (can be slow the first time the model loads).
+- After upload, indexing often runs in the background so the UI can finish.
+
+
+--------------------------------------------------------------------------------
+7. VECTOR DATABASE / RAG STORE
+--------------------------------------------------------------------------------
+Indexed chunks are saved in the project’s RAG store:
+
+  - Vectors  → for meaning-based (semantic) search.
+  - BM25     → for keyword search (exact words).
+  - Chunk text + metadata → so answers can show source excerpts.
+
+Together this is “hybrid search”: keywords + meaning, then merged.
+
+
+--------------------------------------------------------------------------------
+8. YOU ASK A QUESTION (RAG QUERY)
+--------------------------------------------------------------------------------
+Step by step when you type a question:
+
+  1) Query rewrite   — clean up / expand the question (LLM if API key set).
+  2) Multi-query     — make a few related search queries for better coverage.
+  3) Embed queries   — turn those queries into vectors too.
+  4) Hybrid search   — BM25 + vector search, fused with RRF.
+  5) Rerank          — a small cross-encoder model reorders the best hits.
+  6) Citations       — build [1], [2]… source lines from the top chunks.
+  7) Answer          — if GROQ/OpenAI key is set, an LLM writes a short answer
+                       using only those chunks, then shows citation lines.
+                       If no key, you only see the retrieved excerpts.
+
+
+--------------------------------------------------------------------------------
+9. BENCHMARKS (PRE-COMPUTED COMPARISONS)
+--------------------------------------------------------------------------------
+These are separate test runs (not needed for normal chatting):
+
+  Chunk benchmark
+  - Runs many sample docs through fixed / recursive / semantic chunking.
+  - Scores speed, chunk shape, and retrieval quality.
+  - Results: backend/benchmark/benchmark_results.json (Chunk Benchmark tab).
+
+  Embedding benchmark
+  - Tries embedding models × vector DBs (FAISS, Chroma, Milvus Lite, etc.).
+  - Measures embed time and retrieval quality.
+  - Results: embedding_benchmark_results.json (Embedding Benchmark tab).
+
+UI tabs just display those saved reports; they do not re-run the big tests
+unless you run the benchmark scripts yourself.
+
+
+--------------------------------------------------------------------------------
+10. END-TO-END PICTURE
+--------------------------------------------------------------------------------
+  File upload
+      → extract text (or OCR)
+      → clean + metadata + duplicate check
+      → chunk (3 strategies for comparison)
+      → embed chunks (BGE vectors)
+      → store in RAG index (vectors + BM25 + text)
+      → you ask a question
+      → search + rerank + cite
+      → LLM answer (optional) with citation lines
+
+
+--------------------------------------------------------------------------------
+QUICK TIPS
+--------------------------------------------------------------------------------
+- Upload alone shows Results (text, metadata, chunks).
+- Asking questions needs the RAG index (auto after upload, or “Index all”).
+- First model load (embed/rerank) can take a minute; later queries are faster.
+- Set GROQ_API_KEY (or OPENAI_API_KEY) in .env for full written answers.
+
+================================================================================

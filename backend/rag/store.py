@@ -11,25 +11,32 @@ import numpy as np
 
 from .models import ChunkRecord
 
-RAG_STORAGE_DIR = os.path.join(os.path.dirname(__file__), "..", "storage", "rag")
-CHUNKS_PATH = os.path.join(RAG_STORAGE_DIR, "chunks.json")
-FAISS_PATH = os.path.join(RAG_STORAGE_DIR, "faiss.index")
-META_PATH = os.path.join(RAG_STORAGE_DIR, "meta.json")
+DEFAULT_RAG_STORAGE_DIR = os.path.join(os.path.dirname(__file__), "..", "storage", "rag")
+EVAL_RAG_STORAGE_DIR = os.path.join(os.path.dirname(__file__), "..", "storage", "rag_eval")
 
-_lock = threading.Lock()
-_TOKEN_RE = re.compile(r"[a-z0-9]+", re.IGNORECASE)
+# Reentrant: add_chunks/remove_document hold the lock then call save().
+_lock = threading.RLock()
+# Unicode letters/digits so BM25 works for Arabic/Urdu as well as Latin.
+_TOKEN_RE = re.compile(r"[^\W_]+", re.UNICODE)
 
 
 def _tokenize(text: str) -> List[str]:
-    return _TOKEN_RE.findall(text.lower())
+    return [t.lower() for t in _TOKEN_RE.findall(text or "") if t.strip()]
 
 
 class HybridRAGStore:
-    """In-memory BM25 + FAISS index with JSON persistence."""
+    """In-memory BM25 + FAISS index with JSON + numpy persistence."""
 
-    def __init__(self):
+    def __init__(self, storage_dir: Optional[str] = None):
+        self.storage_dir = os.path.abspath(storage_dir or DEFAULT_RAG_STORAGE_DIR)
+        self.chunks_path = os.path.join(self.storage_dir, "chunks.json")
+        self.faiss_path = os.path.join(self.storage_dir, "faiss.index")
+        self.meta_path = os.path.join(self.storage_dir, "meta.json")
+        self.vectors_path = os.path.join(self.storage_dir, "vectors.npy")
+
         self._chunks: List[ChunkRecord] = []
         self._chunk_index: Dict[str, int] = {}
+        self._vectors: Optional[np.ndarray] = None  # shape (n, dim), L2-normalized
         self._bm25 = None
         self._tokenized_corpus: List[List[str]] = []
         self._faiss_index = None
@@ -47,50 +54,78 @@ class HybridRAGStore:
 
     def load(self) -> None:
         with _lock:
-            if not os.path.exists(CHUNKS_PATH):
+            if not os.path.exists(self.chunks_path):
                 self._chunks = []
                 self._chunk_index = {}
+                self._vectors = None
                 self._rebuild_bm25()
+                self._faiss_index = None
                 self._loaded = True
                 return
 
-            with open(CHUNKS_PATH, "r", encoding="utf-8") as fp:
+            with open(self.chunks_path, "r", encoding="utf-8") as fp:
                 raw = json.load(fp)
             self._chunks = [ChunkRecord.from_dict(c) for c in raw.get("chunks", [])]
             self._chunk_index = {c.chunk_id: i for i, c in enumerate(self._chunks)}
             self._embedding_model = raw.get("embedding_model", "BGE-Large")
             self._dimension = raw.get("dimension", 0)
 
-            if os.path.exists(META_PATH):
-                with open(META_PATH, "r", encoding="utf-8") as fp:
+            if os.path.exists(self.meta_path):
+                with open(self.meta_path, "r", encoding="utf-8") as fp:
                     meta = json.load(fp)
                 self._embedding_model = meta.get("embedding_model", self._embedding_model)
                 self._dimension = meta.get("dimension", self._dimension)
 
+            self._load_vectors()
             self._rebuild_bm25()
             self._load_faiss()
+            # Rebuild FAISS from persisted vectors if index file is missing but vectors exist.
+            if self._faiss_index is None and self._vectors is not None and len(self._vectors):
+                self._rebuild_faiss_from_vectors()
             self._loaded = True
 
     def save(self) -> None:
         with _lock:
-            os.makedirs(RAG_STORAGE_DIR, exist_ok=True)
-            payload = {
-                "chunks": [c.to_dict() for c in self._chunks],
-                "embedding_model": self._embedding_model,
-                "dimension": self._dimension,
-            }
-            with open(CHUNKS_PATH, "w", encoding="utf-8") as fp:
-                json.dump(payload, fp, indent=2, ensure_ascii=False)
+            self._save_unlocked()
 
-            meta = {
-                "embedding_model": self._embedding_model,
-                "dimension": self._dimension,
-                "chunk_count": len(self._chunks),
-            }
-            with open(META_PATH, "w", encoding="utf-8") as fp:
-                json.dump(meta, fp, indent=2)
+    def _save_unlocked(self) -> None:
+        os.makedirs(self.storage_dir, exist_ok=True)
+        payload = {
+            "chunks": [c.to_dict() for c in self._chunks],
+            "embedding_model": self._embedding_model,
+            "dimension": self._dimension,
+        }
+        with open(self.chunks_path, "w", encoding="utf-8") as fp:
+            json.dump(payload, fp, indent=2, ensure_ascii=False)
 
-            self._save_faiss()
+        meta = {
+            "embedding_model": self._embedding_model,
+            "dimension": self._dimension,
+            "chunk_count": len(self._chunks),
+        }
+        with open(self.meta_path, "w", encoding="utf-8") as fp:
+            json.dump(meta, fp, indent=2)
+
+        self._save_vectors()
+        self._save_faiss()
+
+    def _load_vectors(self) -> None:
+        if not os.path.exists(self.vectors_path) or not self._chunks:
+            self._vectors = None
+            return
+        arr = np.load(self.vectors_path)
+        if arr.ndim != 2 or arr.shape[0] != len(self._chunks):
+            self._vectors = None
+            return
+        self._vectors = arr.astype(np.float32)
+        self._dimension = int(arr.shape[1])
+
+    def _save_vectors(self) -> None:
+        if self._vectors is None or len(self._vectors) == 0:
+            if os.path.exists(self.vectors_path):
+                os.remove(self.vectors_path)
+            return
+        np.save(self.vectors_path, self._vectors.astype(np.float32))
 
     def _rebuild_bm25(self) -> None:
         from rank_bm25 import BM25Okapi
@@ -104,22 +139,36 @@ class HybridRAGStore:
         self._dimension = dimension
         self._faiss_index = faiss.IndexFlatIP(dimension)
 
+    def _rebuild_faiss_from_vectors(self) -> None:
+        import faiss
+
+        if self._vectors is None or len(self._vectors) == 0:
+            self._faiss_index = None
+            self._dimension = 0
+            return
+        dim = int(self._vectors.shape[1])
+        self._init_faiss(dim)
+        arr = np.ascontiguousarray(self._vectors, dtype=np.float32)
+        faiss.normalize_L2(arr)
+        self._vectors = arr
+        self._faiss_index.add(arr)
+
     def _load_faiss(self) -> None:
-        if not os.path.exists(FAISS_PATH) or self._dimension <= 0:
+        if not os.path.exists(self.faiss_path) or self._dimension <= 0:
             self._faiss_index = None
             return
         import faiss
 
-        self._faiss_index = faiss.read_index(FAISS_PATH)
+        self._faiss_index = faiss.read_index(self.faiss_path)
 
     def _save_faiss(self) -> None:
         if self._faiss_index is None or self._faiss_index.ntotal == 0:
-            if os.path.exists(FAISS_PATH):
-                os.remove(FAISS_PATH)
+            if os.path.exists(self.faiss_path):
+                os.remove(self.faiss_path)
             return
         import faiss
 
-        faiss.write_index(self._faiss_index, FAISS_PATH)
+        faiss.write_index(self._faiss_index, self.faiss_path)
 
     def add_chunks(
         self,
@@ -148,6 +197,11 @@ class HybridRAGStore:
                 return 0
 
             dim = len(new_vectors[0])
+            arr = np.array(new_vectors, dtype=np.float32)
+            import faiss
+
+            faiss.normalize_L2(arr)
+
             if self._faiss_index is None:
                 self._init_faiss(dim)
             elif self._dimension != dim:
@@ -156,40 +210,55 @@ class HybridRAGStore:
                 )
 
             self._embedding_model = embedding_model
-            arr = np.array(new_vectors, dtype=np.float32)
-            import faiss
-            faiss.normalize_L2(arr)
             self._faiss_index.add(arr)
+            if self._vectors is None or len(self._vectors) == 0:
+                self._vectors = arr
+            else:
+                self._vectors = np.vstack([self._vectors, arr])
+
             self._rebuild_bm25()
-            self.save()
+            self._save_unlocked()
             return added
 
     def remove_document(self, document_id: str) -> int:
         self._ensure_loaded()
         with _lock:
-            remaining = [c for c in self._chunks if c.document_id != document_id]
-            removed = len(self._chunks) - len(remaining)
+            original_count = len(self._chunks)
+            keep_idx = [i for i, c in enumerate(self._chunks) if c.document_id != document_id]
+            removed = original_count - len(keep_idx)
             if removed == 0:
                 return 0
-            self._chunks = remaining
+
+            self._chunks = [self._chunks[i] for i in keep_idx]
             self._chunk_index = {c.chunk_id: i for i, c in enumerate(self._chunks)}
-            self._faiss_index = None
-            self._dimension = 0
+
+            if self._vectors is not None and len(self._vectors) == original_count:
+                self._vectors = self._vectors[keep_idx] if keep_idx else None
+            else:
+                self._vectors = None
+
             self._rebuild_bm25()
-            if os.path.exists(FAISS_PATH):
-                os.remove(FAISS_PATH)
-            self.save()
+            if self._vectors is not None and len(self._vectors):
+                self._rebuild_faiss_from_vectors()
+            else:
+                self._faiss_index = None
+                self._dimension = 0
+                if os.path.exists(self.faiss_path):
+                    os.remove(self.faiss_path)
+
+            self._save_unlocked()
             return removed
 
     def clear(self) -> None:
         with _lock:
             self._chunks = []
             self._chunk_index = {}
+            self._vectors = None
             self._bm25 = None
             self._tokenized_corpus = []
             self._faiss_index = None
             self._dimension = 0
-            for path in (CHUNKS_PATH, FAISS_PATH, META_PATH):
+            for path in (self.chunks_path, self.faiss_path, self.meta_path, self.vectors_path):
                 if os.path.exists(path):
                     os.remove(path)
             self._loaded = True
@@ -254,3 +323,17 @@ def get_rag_store() -> HybridRAGStore:
         _store = HybridRAGStore()
         _store.load()
     return _store
+
+
+def set_rag_store(store: Optional[HybridRAGStore]) -> None:
+    """Replace the process-wide store singleton (used by isolated evaluation)."""
+    global _store
+    with _lock:
+        _store = store
+
+
+def make_eval_store() -> HybridRAGStore:
+    """Return a store rooted at storage/rag_eval (does not touch the live index)."""
+    store = HybridRAGStore(storage_dir=EVAL_RAG_STORAGE_DIR)
+    store.load()
+    return store

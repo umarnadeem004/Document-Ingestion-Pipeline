@@ -679,22 +679,116 @@ table.bench-table tr:last-child td { border-bottom: none; }
 .recommendation p { font-size: 13.5px; line-height: 1.6; color: var(--text-muted); margin: 0; }
 
 /* ==========================================================================
-   RAG query view
+   RAG chat view
    ========================================================================== */
 .rag-panel { margin-top: 24px; }
+.rag-chat-toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px; margin-bottom: 12px;
+}
 .rag-stats {
   font-family: var(--font-mono); font-size: 12px; color: var(--text-faint);
-  margin-bottom: 12px;
 }
-.rag-actions { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+.rag-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .rag-index-status { font-size: 12px; color: var(--text-muted); }
-.rag-query-row { display: flex; gap: 12px; margin-bottom: 16px; }
-.rag-input {
-  flex: 1; background: var(--surface); border: 1px solid var(--border);
-  color: var(--text); padding: 12px 16px; border-radius: var(--radius-sm);
+.rag-options { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+
+.rag-chat-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 420px;
+  max-height: min(70vh, 720px);
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.rag-chat-thread {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background:
+    radial-gradient(1200px 400px at 10% -10%, rgba(242,169,59,0.06), transparent 55%),
+    var(--surface-2);
+}
+.chat-msg { display: flex; width: 100%; }
+.chat-msg-user { justify-content: flex-end; }
+.chat-msg-assistant { justify-content: flex-start; }
+.chat-bubble {
+  max-width: min(780px, 92%);
+  padding: 12px 16px;
+  border-radius: 16px;
+  line-height: 1.55;
+  font-size: 14px;
+  border: 1px solid var(--border-soft);
+  background: var(--surface);
+  color: var(--text);
+}
+.chat-msg-user .chat-bubble {
+  background: rgba(242,169,59,0.14);
+  border-color: var(--amber-dim);
+  border-bottom-right-radius: 4px;
+}
+.chat-msg-assistant .chat-bubble {
+  border-bottom-left-radius: 4px;
+}
+.chat-pending { color: var(--text-muted); font-style: italic; }
+.chat-citations {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-soft);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.chat-citations summary {
+  cursor: pointer;
+  color: var(--amber);
+  font-family: var(--font-display);
+  margin-bottom: 8px;
+}
+.chat-meta {
+  margin: 10px 0 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-faint);
+}
+.rag-chat-composer {
+  display: flex;
+  gap: 10px;
+  padding: 14px;
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+}
+.rag-chat-composer .rag-input {
+  flex: 1;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
   font-size: 14px;
 }
-.rag-options { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.rag-answer-body { white-space: normal; line-height: 1.55; }
+.citation-line-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.citation-line-list li {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+.error-text { color: var(--red); }
+
+/* legacy blocks kept for other views */
 .rag-answer, .rag-citations, .rag-contexts {
   background: var(--surface); border: 1px solid var(--border-soft);
   border-radius: var(--radius-md); padding: 20px; margin-bottom: 16px;
@@ -702,7 +796,6 @@ table.bench-table tr:last-child td { border-bottom: none; }
 .rag-answer h3, .rag-citations h3, .rag-contexts h3 {
   font-family: var(--font-display); font-size: 14px; margin: 0 0 12px; color: var(--amber);
 }
-.rag-answer-body { white-space: normal; line-height: 1.55; }
 .rag-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.6; }
 .rag-timing { font-family: var(--font-mono); font-size: 11px; color: var(--text-faint); }
 .citation-card {
@@ -710,7 +803,6 @@ table.bench-table tr:last-child td { border-bottom: none; }
 }
 .citation-card:last-child { border-bottom: none; }
 .citation-id { font-family: var(--font-mono); color: var(--amber); margin-right: 8px; }
-.error-text { color: var(--red); }
 
 /* ==========================================================================
    Toast

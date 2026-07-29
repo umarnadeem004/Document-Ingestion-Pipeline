@@ -80,9 +80,7 @@ def index_from_registry(document_id: str) -> dict:
 
     stored_path = entry.get("stored_path")
     if stored_path and os.path.isfile(stored_path):
-        import sys
-        sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-        from app import process_document
+        from pipeline_service import process_document
 
         filename = entry.get("document_name") or os.path.basename(stored_path)
         with open(stored_path, "rb") as fp:

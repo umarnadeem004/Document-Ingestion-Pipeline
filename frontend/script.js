@@ -141,7 +141,7 @@ uploadBtn.addEventListener("click", uploadAll);
 async function uploadAll() {
   if (!state.selectedFiles.length) return;
 
-  const strategies = Array.from(document.querySelectorAll(".chip input:checked")).map(i => i.value);
+  const strategies = Array.from(document.querySelectorAll(".strategy-picker .chip input:checked")).map(i => i.value);
   if (strategies.length === 0) {
     showToast("Select at least one chunking strategy", "error");
     return;
@@ -171,35 +171,51 @@ async function uploadAll() {
 
     const data = await res.json();
 
-    // Map results back to queue rows (by filename order-of-appearance)
-    const resultByName = {};
-    data.results.forEach(r => { resultByName[r.filename] = r; });
-    const errorByName = {};
-    data.errors.forEach(e => { errorByName[e.filename] = e; });
+    // Map by upload order using unused matching slots (avoids same-filename collisions).
+    const unusedResults = [...(data.results || [])];
+    const unusedErrors = [...(data.errors || [])];
+    const ragIndexErrors = [];
 
     filesSnapshot.forEach((f, idx) => {
-      if (resultByName[f.name]) {
-        const r = resultByName[f.name];
+      const rIdx = unusedResults.findIndex(r => r.filename === f.name);
+      if (rIdx >= 0) {
+        const r = unusedResults.splice(rIdx, 1)[0];
         state.filePreviews[r.document_id] = {
           url: URL.createObjectURL(f),
           type: f.type,
           name: f.name,
         };
         state.results.push(r);
+        if (r.rag_index?.error) {
+          ragIndexErrors.push({ filename: r.filename, error: `RAG index: ${r.rag_index.error}` });
+        }
         if (r.duplicate_check.is_duplicate) {
           setQueueState(idx, "duplicate", "duplicate", `Matches "${r.duplicate_check.matched_document_name}" (${r.duplicate_check.duplicate_type}, ${(r.duplicate_check.similarity_score*100).toFixed(0)}%)`);
         } else {
           const totalChunks = Object.values(r.chunks).reduce((s, arr) => s + arr.length, 0);
-          setQueueState(idx, "done", "done", `${r.metadata.word_count} words · ${totalChunks} chunks · ${r.timings_seconds.total}s`);
+          const ragNote = r.rag_index?.error
+            ? " · RAG index failed"
+            : (r.rag_index?.status === "queued"
+              ? " · RAG indexing in background"
+              : (r.rag_index?.chunks_indexed != null ? ` · RAG ${r.rag_index.chunks_indexed} chunks` : ""));
+          setQueueState(idx, "done", "done", `${r.metadata.word_count} words · ${totalChunks} chunks · ${r.timings_seconds.total}s${ragNote}`);
         }
-      } else if (errorByName[f.name]) {
-        setQueueState(idx, "error", "error", errorByName[f.name].error);
+        return;
+      }
+      const eIdx = unusedErrors.findIndex(e => e.filename === f.name);
+      if (eIdx >= 0) {
+        const e = unusedErrors.splice(eIdx, 1)[0];
+        setQueueState(idx, "error", "error", e.error);
       }
     });
 
     renderDocList();
-    renderErrorPanel(data.errors || []);
-    showToast(`Processed ${data.processed_count} document(s)${data.error_count ? `, ${data.error_count} failed` : ""}`, data.error_count ? "error" : "success");
+    renderErrorPanel([...(data.errors || []), ...ragIndexErrors]);
+    const toastMsg = `Processed ${data.processed_count} document(s)`
+      + (data.error_count ? `, ${data.error_count} failed` : "")
+      + (ragIndexErrors.length ? `, ${ragIndexErrors.length} RAG index error(s)` : "");
+    showToast(toastMsg, (data.error_count || ragIndexErrors.length) ? "error" : "success");
+    if (typeof loadRagStats === "function") loadRagStats();
 
     if (data.processed_count > 0) {
       setTimeout(() => showView("results"), 600);
@@ -241,12 +257,13 @@ async function refreshRegistryHint() {
 }
 
 document.getElementById("clearRegistryBtn")?.addEventListener("click", async () => {
-  if (!confirm("Clear the duplicate registry? All future uploads will be treated as new until matched again.")) return;
+  if (!confirm("Clear the duplicate registry and RAG index? This also removes stored uploads.")) return;
   try {
     const res = await fetch(`${API_BASE}/api/documents`, { method: "DELETE" });
     if (!res.ok) throw new Error("Failed to clear registry");
-    showToast("Duplicate registry cleared", "success");
+    showToast("Duplicate registry and RAG index cleared", "success");
     refreshRegistryHint();
+    if (typeof loadRagStats === "function") loadRagStats();
   } catch (err) {
     showToast(err.message, "error");
   }
@@ -287,12 +304,12 @@ function renderErrorPanel(errors) {
 async function deleteDocument(docId) {
   const doc = state.results.find(r => r.document_id === docId);
   if (!doc) return;
-  if (!confirm(`Delete "${doc.filename}" from the registry and remove its stored file?`)) return;
+  if (!confirm(`Delete "${doc.filename}" from the registry, disk, and RAG index?`)) return;
   try {
     const res = await fetch(`${API_BASE}/api/documents/${encodeURIComponent(docId)}`, { method: "DELETE" });
     if (!res.ok) {
       const err = await res.json().catch(() => ({}));
-      throw new Error(err.detail || `Delete failed (${res.status})`);
+      throw new Error(typeof err.detail === "string" ? err.detail : (err.detail?.[0]?.msg || `Delete failed (${res.status})`));
     }
     state.results = state.results.filter(r => r.document_id !== docId);
     if (state.filePreviews[docId]) {
@@ -303,6 +320,7 @@ async function deleteDocument(docId) {
     renderDocList();
     renderDocDetail();
     refreshRegistryHint();
+    if (typeof loadRagStats === "function") loadRagStats();
     showToast(`Deleted ${doc.filename}`, "success");
   } catch (err) {
     showToast(err.message, "error");
@@ -838,7 +856,10 @@ async function loadRagStats() {
     if (!res.ok) throw new Error("stats failed");
     const stats = await res.json();
     ragChunkCount = stats.chunk_count || 0;
-    el.innerHTML = `<span>${stats.chunk_count} chunks</span> · <span>${stats.document_count} documents</span> · <span>${escapeHtml(stats.embedding_model || "not indexed")}</span>`;
+    const llmHint = stats.openai_configured
+      ? "LLM answers enabled"
+      : "no LLM API key (extractive answers)";
+    el.innerHTML = `<span>${stats.chunk_count} chunks</span> · <span>${stats.document_count} documents</span> · <span>${escapeHtml(stats.embedding_model || "not indexed")}</span> · <span>${llmHint}</span>`;
     if (ragChunkCount === 0 && statusEl && !statusEl.textContent) {
       statusEl.textContent = "Index is empty — click “Index all uploaded documents” before searching.";
     }
@@ -902,18 +923,123 @@ async function pollRagIndexStatus() {
 
 document.getElementById("ragIndexAllBtn")?.addEventListener("click", startRagIndexAll);
 
-async function runRagQuery() {
+const ragChat = {
+  messages: [], // { role, content, citations?, meta?, pending? }
+};
+
+function clearRagChat() {
+  ragChat.messages = [];
+  try { sessionStorage.removeItem("ragChatMessages"); } catch (_) {}
+  renderRagChat();
   const input = document.getElementById("ragQueryInput");
-  const btn = document.getElementById("ragQueryBtn");
-  const out = document.getElementById("ragResults");
-  const query = (input.value || "").trim();
-  if (!query) {
-    showToast("Enter a question first.", "error");
+  if (input) {
+    input.value = "";
+    input.focus();
+  }
+}
+
+async function clearIndexedDocs() {
+  if (!confirm("Clear all uploaded/indexed documents and the RAG index? Chat messages will also clear.")) return;
+  const statusEl = document.getElementById("ragIndexStatus");
+  try {
+    const res = await fetch(`${API_BASE}/api/documents`, { method: "DELETE" });
+    if (!res.ok) throw new Error("Failed to clear");
+    clearRagChat();
+    statusEl.textContent = "Indexed docs cleared — upload new files to chat.";
+    loadRagStats();
+    showToast("Indexed documents cleared", "success");
+  } catch (err) {
+    showToast(err.message || "Could not clear index", "error");
+  }
+}
+
+document.getElementById("ragClearChatBtn")?.addEventListener("click", clearRagChat);
+document.getElementById("ragClearIndexBtn")?.addEventListener("click", clearIndexedDocs);
+
+function renderRagChat() {
+  const thread = document.getElementById("ragChatThread");
+  if (!thread) return;
+
+  if (!ragChat.messages.length) {
+    thread.innerHTML = `<p class="empty-hint" id="ragChatEmpty">Ask anything about your documents. Your conversation stays here until you clear it.</p>`;
     return;
   }
 
+  thread.innerHTML = ragChat.messages.map((msg, idx) => {
+    if (msg.role === "user") {
+      return `
+        <div class="chat-msg chat-msg-user" data-idx="${idx}">
+          <div class="chat-bubble">${escapeHtml(msg.content).replace(/\n/g, "<br>")}</div>
+        </div>`;
+    }
+
+    if (msg.pending) {
+      return `
+        <div class="chat-msg chat-msg-assistant" data-idx="${idx}">
+          <div class="chat-bubble chat-pending">Thinking…</div>
+        </div>`;
+    }
+
+    const answerText = (msg.content || "")
+      .replace(/\n+(?:Citations|Sources):\s*\n[\s\S]*$/i, "")
+      .trim();
+    const citations = msg.citations || [];
+    const citationLines = citations.map(c => {
+      const page = c.page_hint ? `, p. ${c.page_hint}` : "";
+      return `${c.citation_id} ${c.document_name}${page} — ${c.excerpt}`;
+    });
+    const citationsHtml = citationLines.length
+      ? `<details class="chat-citations"><summary>Citations (${citationLines.length})</summary>
+          <ul class="citation-line-list">
+            ${citationLines.map(line => `<li>${escapeHtml(line)}</li>`).join("")}
+          </ul>
+        </details>`
+      : "";
+    const errHtml = msg.error
+      ? `<p class="empty-hint error-text">${escapeHtml(msg.error)}</p>`
+      : "";
+    const metaHtml = msg.meta
+      ? `<p class="chat-meta">${escapeHtml(msg.meta)}</p>`
+      : "";
+
+    return `
+      <div class="chat-msg chat-msg-assistant" data-idx="${idx}">
+        <div class="chat-bubble">
+          ${errHtml}
+          <div class="rag-answer-body">${escapeHtml(answerText || "No answer.").replace(/\n/g, "<br>")}</div>
+          ${citationsHtml}
+          ${metaHtml}
+        </div>
+      </div>`;
+  }).join("");
+
+  thread.scrollTop = thread.scrollHeight;
+}
+
+async function runRagQuery(event) {
+  if (event) event.preventDefault();
+
+  const input = document.getElementById("ragQueryInput");
+  const btn = document.getElementById("ragQueryBtn");
+  const query = (input.value || "").trim();
+  if (!query) {
+    showToast("Enter a message first.", "error");
+    return;
+  }
+
+  const historyForApi = ragChat.messages
+    .filter(m => !m.pending && m.role && m.content)
+    .map(m => ({
+      role: m.role,
+      content: (m.content || "").replace(/\n+(?:Citations|Sources):\s*\n[\s\S]*$/i, "").trim(),
+    }));
+
+  ragChat.messages.push({ role: "user", content: query });
+  ragChat.messages.push({ role: "assistant", content: "", pending: true });
+  input.value = "";
+  renderRagChat();
   btn.disabled = true;
-  out.innerHTML = `<p class="empty-hint">Running RAG pipeline…</p>`;
+  input.disabled = true;
 
   try {
     const res = await fetch(`${API_BASE}/api/rag/query`, {
@@ -921,12 +1047,14 @@ async function runRagQuery() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         query,
+        chat_history: historyForApi,
         use_multi_query: document.getElementById("ragMultiQuery").checked,
         use_hybrid_search: document.getElementById("ragHybrid").checked,
         use_reranking: document.getElementById("ragRerank").checked,
         use_graph_rag: document.getElementById("ragGraph").checked,
         generate_answer: true,
-        use_llm: false,
+        use_llm: document.getElementById("ragUseLlm")?.checked ?? true,
+        use_query_rewrite: document.getElementById("ragUseLlm")?.checked ?? true,
       }),
     });
     if (!res.ok) {
@@ -934,71 +1062,54 @@ async function runRagQuery() {
       throw new Error(typeof err.detail === "string" ? err.detail : (err.detail?.[0]?.msg || res.statusText));
     }
     const data = await res.json();
-    renderRagResults(data);
+    const timing = Object.entries(data.timings_ms || {})
+      .map(([k, v]) => `${k.replace(/_ms$/, "")}: ${v}ms`)
+      .join(" · ");
+    const graphNote = data.config?.use_graph_rag
+      ? ((data.graph_expanded_chunks || []).length
+          ? ` · graph +${(data.graph_expanded_chunks || []).length}`
+          : " · graph on")
+      : "";
+
+    // Replace pending assistant bubble
+    ragChat.messages[ragChat.messages.length - 1] = {
+      role: "assistant",
+      content: data.answer || "No answer generated.",
+      citations: data.citations || [],
+      error: data.answer_error || "",
+      meta: timing ? `${timing}${graphNote}` : graphNote.replace(/^ · /, ""),
+      pending: false,
+    };
+    renderRagChat();
     loadRagStats();
   } catch (err) {
-    out.innerHTML = `<p class="empty-hint error-text">${escapeHtml(err.message)}</p>`;
+    ragChat.messages[ragChat.messages.length - 1] = {
+      role: "assistant",
+      content: err.message || "Something went wrong.",
+      error: err.message,
+      pending: false,
+    };
+    renderRagChat();
+    showToast(err.message, "error");
   } finally {
     btn.disabled = false;
+    input.disabled = false;
+    input.focus();
   }
 }
 
+document.getElementById("ragChatForm")?.addEventListener("submit", runRagQuery);
+
+// Keep legacy name for any leftover callers
 function renderRagResults(data) {
-  const out = document.getElementById("ragResults");
-  const timing = Object.entries(data.timings_ms || {}).map(([k, v]) => `${k.replace(/_ms$/, "")}: ${v}ms`).join(" · ");
-  const contexts = data.contexts || [];
-  const citations = data.citations || [];
-  const emptyIndex = !contexts.length && /index is empty/i.test(data.answer || "");
-
-  if (emptyIndex) {
-    out.innerHTML = `
-      <div class="rag-answer">
-        <h3>Index empty</h3>
-        <p>${escapeHtml(data.answer)}</p>
-        <p class="empty-hint">Go to Upload if needed, then use <strong>Index all uploaded documents</strong> above.</p>
-      </div>
-    `;
-    return;
-  }
-
-  out.innerHTML = `
-    <div class="rag-answer">
-      <h3>Answer</h3>
-      <p class="rag-answer-body">${escapeHtml(data.answer || "No answer generated.").replace(/\n/g, "<br>")}</p>
-    </div>
-    <div class="rag-meta">
-      <p><strong>Rewritten:</strong> ${escapeHtml(data.rewritten_query || "")}</p>
-      ${data.multi_queries?.length ? `<p><strong>Queries:</strong> ${data.multi_queries.map(q => escapeHtml(q)).join(" · ")}</p>` : ""}
-      ${timing ? `<p class="rag-timing">${escapeHtml(timing)}</p>` : ""}
-    </div>
-    <div class="rag-citations">
-      <h3>Citations (${citations.length})</h3>
-      ${citations.length ? citations.map(c => `
-        <div class="citation-card">
-          <span class="citation-id">${escapeHtml(c.citation_id)}</span>
-          <strong>${escapeHtml(c.document_name)}</strong>
-          <p>${escapeHtml(c.excerpt)}</p>
-        </div>
-      `).join("") : "<p class='empty-hint'>No citations for this query.</p>"}
-    </div>
-    <div class="rag-contexts">
-      <h3>Retrieved contexts (${contexts.length})</h3>
-      ${contexts.length ? contexts.map(c => `
-        <div class="chunk-card">
-          <div class="chunk-head">
-            <span class="chunk-id">${escapeHtml(c.document_name)} · score ${c.score?.toFixed?.(3) ?? c.score}</span>
-          </div>
-          <div class="chunk-text">${escapeHtml(truncate(c.text, 500))}</div>
-        </div>
-      `).join("") : "<p class='empty-hint'>No matching chunks found.</p>"}
-    </div>
-  `;
+  ragChat.messages.push({
+    role: "assistant",
+    content: data.answer || "",
+    citations: data.citations || [],
+    error: data.answer_error || "",
+  });
+  renderRagChat();
 }
-
-document.getElementById("ragQueryBtn")?.addEventListener("click", runRagQuery);
-document.getElementById("ragQueryInput")?.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") runRagQuery();
-});
 
 // ---- Helpers -----------------------------------------------------------
 function escapeHtml(str) {
