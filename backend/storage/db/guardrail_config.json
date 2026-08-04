@@ -1,0 +1,7 @@
+{
+  "prompt_injection": true,
+  "jailbreak": true,
+  "pii_leakage": true,
+  "toxic_content": true,
+  "data_exfiltration": true
+}

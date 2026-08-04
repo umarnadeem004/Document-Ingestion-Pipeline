@@ -1,0 +1,148 @@
+{
+  "document_id": "6282db95-df9e-4406-be2e-95e645176986",
+  "filename": "overview_of_renewable_energy_storage.html",
+  "extracted_text": "## Overview of Renewable Energy Storage\n\nAs renewable energy sources like solar and wind become more prevalent, effective energy storage systems are essential to ensure a stable and reliable power supply despite the intermittent nature of these sources.\n\nLithium-ion batteries are currently the dominant technology for grid-scale and residential energy storage due to their high energy density, declining costs, and proven reliability across a range of applications.\n\nPumped hydroelectric storage remains the largest form of energy storage worldwide, using excess electricity to pump water uphill to a reservoir, which can later be released to generate power on demand.\n\nEmerging technologies such as flow batteries and compressed air energy storage offer promising alternatives for long-duration storage, potentially complementing lithium-ion systems in future grid designs.\n\nEffective energy storage not only smooths out supply fluctuations but also enables greater integration of renewables into the grid, reducing reliance on fossil fuel peaker plants during periods of high demand.\n\nResearchers and practitioners in this area continue to debate the best methods for overview of Renewable Energy Storage, with new studies regularly refining earlier assumptions and challenging conventional wisdom.\n\nFrom a historical perspective, our understanding of overview of Renewable Energy Storage has changed considerably over the past few decades as new tools and data sources became available.\n\nReal-world case studies illustrate both the opportunities and the limitations that come with applying these ideas about overview of Renewable Energy Storage in practice, often revealing gaps between theory and implementation.\n\nEducation and public awareness play an important role in overview of Renewable Energy Storage, since informed individuals and organizations are better equipped to make sound decisions in this area.\n\nLooking to the future, experts expect continued innovation in overview of Renewable Energy Storage, driven by advances in technology, shifting societal priorities, and lessons learned from past successes and failures.",
+  "raw_text_preview": "\n## Overview of Renewable Energy Storage\n\n\nAs renewable energy sources like solar and wind become more prevalent, effective energy storage systems are essential to ensure a stable and reliable power supply despite the intermittent nature of these sources.\n\nLithium-ion batteries are currently the dominant technology for grid-scale and residential energy storage due to their high energy density, declining costs, and proven reliability across a range of applications.\n\nPumped hydroelectric storage r",
+  "metadata": {
+    "document_name": "overview_of_renewable_energy_storage.html",
+    "file_type": "html",
+    "file_size_bytes": 2310,
+    "file_size_kb": 2.26,
+    "num_pages": null,
+    "word_count": 301,
+    "char_count": 2135,
+    "sentence_count": 10,
+    "language_code": "en",
+    "language_name": "English",
+    "language_confidence": 1.0,
+    "extraction_engine": "beautifulsoup",
+    "is_scanned_document": false,
+    "ocr_confidence": null,
+    "content_hash": "e45a4b7a6127d064db22774dc4cd26b74d180d52b26483f2c974a1673e2a1f93",
+    "file_hash": "2b1bfbb49fa1db38dcca9cf2d318d4933c94caca16f3813cb3f23716b6c23236",
+    "processed_at": "2026-07-30T05:58:39.664259+00:00",
+    "page_title": "Overview of Renewable Energy Storage",
+    "headings": [
+      "Overview of Renewable Energy Storage"
+    ],
+    "links_count": 0,
+    "document_id": "6282db95-df9e-4406-be2e-95e645176986"
+  },
+  "duplicate_check": {
+    "is_duplicate": true,
+    "duplicate_type": "exact_file",
+    "similarity_score": 1.0,
+    "matched_document_id": "6282db95-df9e-4406-be2e-95e645176986",
+    "matched_document_name": "overview_of_renewable_energy_storage.html"
+  },
+  "chunks": {
+    "fixed_size": [
+      {
+        "chunk_id": "fixed-0",
+        "text": "## Overview of Renewable Energy Storage As renewable energy sources like solar and wind become more prevalent, effective energy storage systems are essential to ensure a stable and reliable power supply despite the intermittent nature of these sources. Lithium-ion batteries are currently the dominant technology for grid-scale and residential energy storage due to their high energy density, declining costs, and proven reliability across a range of applications. Pumped hydroelectric storage remains the largest form of energy storage worldwide, using excess electricity to pump water uphill to a reservoir, which can later be released to generate power on demand. Emerging technologies such as flow batteries and compressed air energy storage offer promising alternatives for long-duration storage, potentially complementing lithium-ion systems in future grid designs. Effective energy storage not only smooths out supply fluctuations but also enables greater integration of renewables into the grid, reducing reliance on fossil fuel peaker plants during periods of high demand. Researchers and practitioners in this area continue to debate the best methods for overview of Renewable Energy Storage, with new studies regularly refining earlier assumptions and challenging conventional wisdom. From a historical perspective, our understanding of overview of Renewable Energy Storage has changed considerably over the",
+        "method": "fixed_size",
+        "word_count": 200,
+        "char_count": 1418,
+        "start_word": 0,
+        "end_word": 200,
+        "metadata": {
+          "overlap_words": 30,
+          "chunk_size_words": 200
+        }
+      },
+      {
+        "chunk_id": "fixed-1",
+        "text": "Energy Storage, with new studies regularly refining earlier assumptions and challenging conventional wisdom. From a historical perspective, our understanding of overview of Renewable Energy Storage has changed considerably over the past few decades as new tools and data sources became available. Real-world case studies illustrate both the opportunities and the limitations that come with applying these ideas about overview of Renewable Energy Storage in practice, often revealing gaps between theory and implementation. Education and public awareness play an important role in overview of Renewable Energy Storage, since informed individuals and organizations are better equipped to make sound decisions in this area. Looking to the future, experts expect continued innovation in overview of Renewable Energy Storage, driven by advances in technology, shifting societal priorities, and lessons learned from past successes and failures.",
+        "method": "fixed_size",
+        "word_count": 131,
+        "char_count": 938,
+        "start_word": 170,
+        "end_word": 301,
+        "metadata": {
+          "overlap_words": 30,
+          "chunk_size_words": 200
+        }
+      }
+    ],
+    "recursive": [
+      {
+        "chunk_id": "recursive-0",
+        "text": "## Overview of Renewable Energy Storage As renewable energy sources like solar and wind become more prevalent, effective energy storage systems are essential to ensure a stable and reliable power supply despite the intermittent nature of these sources. Lithium-ion batteries are currently the dominant technology for grid-scale and residential energy storage due to their high energy density, declining costs, and proven reliability across a range of applications. Pumped hydroelectric storage remains the largest form of energy storage worldwide, using excess electricity to pump water uphill to a reservoir, which can later be released to generate power on demand. Emerging technologies such as flow batteries and compressed air energy storage offer promising alternatives for long-duration storage, potentially complementing lithium-ion systems in future grid designs. Effective energy storage not only smooths out supply fluctuations but also enables greater integration of renewables into the grid, reducing reliance on fossil fuel peaker plants during periods of high demand. Researchers and practitioners in this area continue to debate the best methods for overview of Renewable Energy Storage, with new studies regularly refining earlier assumptions and challenging conventional wisdom. From a historical perspective, our understanding of overview of Renewable Energy Storage has changed considerably over the past few decades as new tools and data sources became available.",
+        "method": "recursive",
+        "word_count": 211,
+        "char_count": 1483,
+        "start_word": 0,
+        "end_word": 211,
+        "metadata": {
+          "sentence_count": 8
+        }
+      },
+      {
+        "chunk_id": "recursive-1",
+        "text": "From a historical perspective, our understanding of overview of Renewable Energy Storage has changed considerably over the past few decades as new tools and data sources became available. Real-world case studies illustrate both the opportunities and the limitations that come with applying these ideas about overview of Renewable Energy Storage in practice, often revealing gaps between theory and implementation. Education and public awareness play an important role in overview of Renewable Energy Storage, since informed individuals and organizations are better equipped to make sound decisions in this area. Looking to the future, experts expect continued innovation in overview of Renewable Energy Storage, driven by advances in technology, shifting societal priorities, and lessons learned from past successes and failures.",
+        "method": "recursive",
+        "word_count": 118,
+        "char_count": 829,
+        "start_word": 211,
+        "end_word": 329,
+        "metadata": {
+          "sentence_count": 4
+        }
+      }
+    ],
+    "semantic": [
+      {
+        "chunk_id": "semantic-0",
+        "text": "## Overview of Renewable Energy Storage As renewable energy sources like solar and wind become more prevalent, effective energy storage systems are essential to ensure a stable and reliable power supply despite the intermittent nature of these sources. Lithium-ion batteries are currently the dominant technology for grid-scale and residential energy storage due to their high energy density, declining costs, and proven reliability across a range of applications.",
+        "method": "semantic",
+        "word_count": 67,
+        "char_count": 464,
+        "start_word": 0,
+        "end_word": 67,
+        "metadata": {
+          "sentence_count": 3,
+          "boundary_threshold": 0.0375
+        }
+      },
+      {
+        "chunk_id": "semantic-1",
+        "text": "Pumped hydroelectric storage remains the largest form of energy storage worldwide, using excess electricity to pump water uphill to a reservoir, which can later be released to generate power on demand. Emerging technologies such as flow batteries and compressed air energy storage offer promising alternatives for long-duration storage, potentially complementing lithium-ion systems in future grid designs. Effective energy storage not only smooths out supply fluctuations but also enables greater integration of renewables into the grid, reducing reliance on fossil fuel peaker plants during periods of high demand.",
+        "method": "semantic",
+        "word_count": 87,
+        "char_count": 616,
+        "start_word": 67,
+        "end_word": 154,
+        "metadata": {
+          "sentence_count": 3,
+          "boundary_threshold": 0.0375
+        }
+      },
+      {
+        "chunk_id": "semantic-2",
+        "text": "Researchers and practitioners in this area continue to debate the best methods for overview of Renewable Energy Storage, with new studies regularly refining earlier assumptions and challenging conventional wisdom. From a historical perspective, our understanding of overview of Renewable Energy Storage has changed considerably over the past few decades as new tools and data sources became available. Real-world case studies illustrate both the opportunities and the limitations that come with applying these ideas about overview of Renewable Energy Storage in practice, often revealing gaps between theory and implementation. Education and public awareness play an important role in overview of Renewable Energy Storage, since informed individuals and organizations are better equipped to make sound decisions in this area. Looking to the future, experts expect continued innovation in overview of Renewable Energy Storage, driven by advances in technology, shifting societal priorities, and lessons learned from past successes and failures.",
+        "method": "semantic",
+        "word_count": 147,
+        "char_count": 1043,
+        "start_word": 154,
+        "end_word": 301,
+        "metadata": {
+          "sentence_count": 5,
+          "boundary_threshold": 0.0375
+        }
+      }
+    ]
+  },
+  "stored_path": null,
+  "timings_seconds": {
+    "extraction": 0.0955,
+    "cleaning": 0.0003,
+    "metadata": 0.0084,
+    "deduplication": 0.001,
+    "chunking": {
+      "fixed_size": 0.0001,
+      "recursive": 0.0002,
+      "semantic": 0.0082
+    },
+    "total": 0.1136
+  }
+}

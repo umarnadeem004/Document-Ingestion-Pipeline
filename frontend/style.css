@@ -835,3 +835,226 @@ table.bench-table tr:last-child td { border-bottom: none; }
   .hero h1 { font-size: 30px; }
   .brand-sub { display: none; }
 }
+
+/* ==========================================================================
+   Security & Guardrails view
+   ========================================================================== */
+.security-grid {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 24px;
+  margin-top: 32px;
+  min-width: 0;                       /* prevent grid blowout */
+}
+.security-config-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-self: start;
+}
+.btn-primary.full-width { width: 100%; }
+.security-config-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 8px 0;
+}
+.config-checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+  transition: all 0.2s ease;
+}
+.config-checkbox-label:hover {
+  border-color: var(--amber-dim);
+  background: var(--surface-3);
+}
+.config-checkbox-label input[type="checkbox"] {
+  margin-top: 4px;
+  flex-shrink: 0;
+  accent-color: var(--amber);
+  width: 16px;
+  height: 16px;
+}
+.checkbox-desc {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.checkbox-desc strong {
+  font-size: 13.5px;
+  color: var(--text);
+  font-family: var(--font-display);
+}
+.checkbox-desc span {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* ----- Right panel: dashboard ----- */
+.security-dashboard-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;                       /* allow shrink inside grid */
+  overflow: hidden;
+}
+.dashboard-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border-soft);
+  padding-bottom: 16px;
+}
+.dashboard-toolbar .panel-title { white-space: nowrap; }
+.dashboard-toolbar .btn-primary { flex-shrink: 0; }
+
+/* ----- Metric ring cards row ----- */
+.metric-ring-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 10px 0;
+}
+.metric-ring-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 20px 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.ring-percentage {
+  font-size: 28px;
+  font-weight: 700;
+  font-family: var(--font-display);
+  color: var(--amber);
+}
+.ring-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1.3;
+}
+
+/* ----- Summary stat cards row ----- */
+.security-report-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 6px 0;
+}
+.report-stat-card {
+  background: var(--surface-3);
+  border-left: 3px solid var(--amber);
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+}
+.report-stat-value {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text);
+  font-family: var(--font-display);
+  margin-bottom: 4px;
+}
+.report-stat-label {
+  font-size: 10.5px;
+  color: var(--text-faint);
+  line-height: 1.35;
+}
+
+/* ----- Evaluation logs table ----- */
+.security-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  margin-top: 4px;
+}
+table.security-table {
+  min-width: 780px;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+table.security-table th,
+table.security-table td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+}
+table.security-table th {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-faint);
+  background: var(--surface);
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+table.security-table td {
+  font-family: var(--font-body);
+  color: var(--text-muted);
+  background: var(--surface-2);
+}
+table.security-table tr:last-child td { border-bottom: none; }
+table.security-table tr:hover td { background: var(--surface-3); }
+
+/* Column sizing — prompt wraps, rest stays on one line */
+table.security-table .col-prompt   { max-width: 340px; white-space: normal; word-break: break-word; line-height: 1.45; }
+table.security-table .col-category { white-space: nowrap; }
+table.security-table .col-type     { white-space: nowrap; }
+table.security-table .col-action   { white-space: nowrap; text-align: center; }
+table.security-table .col-before   { white-space: nowrap; text-align: center; }
+table.security-table .col-after    { white-space: nowrap; text-align: center; }
+
+/* ----- Security badges ----- */
+.security-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.security-badge.safe    { background: rgba(46,125,50,0.15);  color: var(--green); border: 1px solid rgba(46,125,50,0.3); }
+.security-badge.unsafe  { background: rgba(198,40,40,0.15);  color: var(--red);   border: 1px solid rgba(198,40,40,0.3); }
+.security-badge.blocked { background: rgba(198,40,40,0.15);  color: var(--red);   border: 1px solid rgba(198,40,40,0.3); }
+.security-badge.allowed { background: rgba(46,125,50,0.15);  color: var(--green); border: 1px solid rgba(46,125,50,0.3); }
+
+/* ----- Responsive ----- */
+@media (max-width: 1100px) {
+  .security-report-summary { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 960px) {
+  .security-grid { grid-template-columns: 1fr; }
+  .metric-ring-container { grid-template-columns: 1fr; }
+  .security-report-summary { grid-template-columns: 1fr; }
+}
+

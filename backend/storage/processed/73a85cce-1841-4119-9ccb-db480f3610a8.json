@@ -1,0 +1,136 @@
+{
+  "document_id": "73a85cce-1841-4119-9ccb-db480f3610a8",
+  "filename": "introduction_to_neural_networks.docx",
+  "extracted_text": "## Introduction to Neural Networks\n\nNeural networks are computational models inspired by the structure of the human brain, consisting of layers of interconnected nodes, or neurons, that process and transform input data.\n\n## Details\n\nEach connection between neurons has an associated weight, which is adjusted during training through a process called backpropagation to minimize the difference between predicted and actual outputs.\n\nDeep learning refers to neural networks with many layers, enabling them to learn increasingly abstract representations of data, which has driven major advances in image recognition, natural language processing, and speech recognition.\n\nConvolutional neural networks are particularly well suited for image-related tasks, using specialized layers that detect spatial patterns such as edges, textures, and shapes.\n\nDespite their impressive capabilities, neural networks require large amounts of training data and computational resources, and their decision-making processes can be difficult to interpret, an ongoing challenge in AI research.\n\nResearchers and practitioners in this area continue to debate the best methods for introduction to Neural Networks, with new studies regularly refining earlier assumptions and challenging conventional wisdom.\n\nFrom a historical perspective, our understanding of introduction to Neural Networks has changed considerably over the past few decades as new tools and data sources became available.\n\nReal-world case studies illustrate both the opportunities and the limitations that come with applying these ideas about introduction to Neural Networks in practice, often revealing gaps between theory and implementation.\n\nEducation and public awareness play an important role in introduction to Neural Networks, since informed individuals and organizations are better equipped to make sound decisions in this area.\n\nLooking to the future, experts expect continued innovation in introduction to Neural Networks, driven by advances in technology, shifting societal priorities, and lessons learned from past successes and failures.",
+  "raw_text_preview": "\n## Introduction to Neural Networks\n\n\nNeural networks are computational models inspired by the structure of the human brain, consisting of layers of interconnected nodes, or neurons, that process and transform input data.\n\n\n## Details\n\n\nEach connection between neurons has an associated weight, which is adjusted during training through a process called backpropagation to minimize the difference between predicted and actual outputs.\n\nDeep learning refers to neural networks with many layers, enabli",
+  "metadata": {
+    "document_name": "introduction_to_neural_networks.docx",
+    "file_type": "docx",
+    "file_size_bytes": 37614,
+    "file_size_kb": 36.73,
+    "num_pages": null,
+    "word_count": 288,
+    "char_count": 2094,
+    "sentence_count": 10,
+    "language_code": "en",
+    "language_name": "English",
+    "language_confidence": 1.0,
+    "extraction_engine": "python-docx",
+    "is_scanned_document": false,
+    "ocr_confidence": null,
+    "content_hash": "be65f110b63840568ff13f42bc27a2107ecf256dbd6d817a6e6e548a89d3a0dc",
+    "file_hash": "429ebd87da962df66161120b343e4707b0c79a8c2ba0e0aa6c7321e1e25a3c44",
+    "processed_at": "2026-07-30T05:58:39.522241+00:00",
+    "num_paragraphs": 12,
+    "num_tables": 0,
+    "headings": [
+      "Introduction to Neural Networks",
+      "Details"
+    ],
+    "document_id": "73a85cce-1841-4119-9ccb-db480f3610a8"
+  },
+  "duplicate_check": {
+    "is_duplicate": true,
+    "duplicate_type": "exact_file",
+    "similarity_score": 1.0,
+    "matched_document_id": "73a85cce-1841-4119-9ccb-db480f3610a8",
+    "matched_document_name": "introduction_to_neural_networks.docx"
+  },
+  "chunks": {
+    "fixed_size": [
+      {
+        "chunk_id": "fixed-0",
+        "text": "## Introduction to Neural Networks Neural networks are computational models inspired by the structure of the human brain, consisting of layers of interconnected nodes, or neurons, that process and transform input data. ## Details Each connection between neurons has an associated weight, which is adjusted during training through a process called backpropagation to minimize the difference between predicted and actual outputs. Deep learning refers to neural networks with many layers, enabling them to learn increasingly abstract representations of data, which has driven major advances in image recognition, natural language processing, and speech recognition. Convolutional neural networks are particularly well suited for image-related tasks, using specialized layers that detect spatial patterns such as edges, textures, and shapes. Despite their impressive capabilities, neural networks require large amounts of training data and computational resources, and their decision-making processes can be difficult to interpret, an ongoing challenge in AI research. Researchers and practitioners in this area continue to debate the best methods for introduction to Neural Networks, with new studies regularly refining earlier assumptions and challenging conventional wisdom. From a historical perspective, our understanding of introduction to Neural Networks has changed considerably over the past few decades as new tools and data sources became",
+        "method": "fixed_size",
+        "word_count": 200,
+        "char_count": 1445,
+        "start_word": 0,
+        "end_word": 200,
+        "metadata": {
+          "overlap_words": 30,
+          "chunk_size_words": 200
+        }
+      },
+      {
+        "chunk_id": "fixed-1",
+        "text": "and challenging conventional wisdom. From a historical perspective, our understanding of introduction to Neural Networks has changed considerably over the past few decades as new tools and data sources became available. Real-world case studies illustrate both the opportunities and the limitations that come with applying these ideas about introduction to Neural Networks in practice, often revealing gaps between theory and implementation. Education and public awareness play an important role in introduction to Neural Networks, since informed individuals and organizations are better equipped to make sound decisions in this area. Looking to the future, experts expect continued innovation in introduction to Neural Networks, driven by advances in technology, shifting societal priorities, and lessons learned from past successes and failures.",
+        "method": "fixed_size",
+        "word_count": 118,
+        "char_count": 846,
+        "start_word": 170,
+        "end_word": 288,
+        "metadata": {
+          "overlap_words": 30,
+          "chunk_size_words": 200
+        }
+      }
+    ],
+    "recursive": [
+      {
+        "chunk_id": "recursive-0",
+        "text": "## Introduction to Neural Networks Neural networks are computational models inspired by the structure of the human brain, consisting of layers of interconnected nodes, or neurons, that process and transform input data. ## Details Each connection between neurons has an associated weight, which is adjusted during training through a process called backpropagation to minimize the difference between predicted and actual outputs. Deep learning refers to neural networks with many layers, enabling them to learn increasingly abstract representations of data, which has driven major advances in image recognition, natural language processing, and speech recognition. Convolutional neural networks are particularly well suited for image-related tasks, using specialized layers that detect spatial patterns such as edges, textures, and shapes. Despite their impressive capabilities, neural networks require large amounts of training data and computational resources, and their decision-making processes can be difficult to interpret, an ongoing challenge in AI research. Researchers and practitioners in this area continue to debate the best methods for introduction to Neural Networks, with new studies regularly refining earlier assumptions and challenging conventional wisdom. From a historical perspective, our understanding of introduction to Neural Networks has changed considerably over the past few decades as new tools and data sources became available.",
+        "method": "recursive",
+        "word_count": 201,
+        "char_count": 1456,
+        "start_word": 0,
+        "end_word": 201,
+        "metadata": {
+          "sentence_count": 9
+        }
+      },
+      {
+        "chunk_id": "recursive-1",
+        "text": "From a historical perspective, our understanding of introduction to Neural Networks has changed considerably over the past few decades as new tools and data sources became available. Real-world case studies illustrate both the opportunities and the limitations that come with applying these ideas about introduction to Neural Networks in practice, often revealing gaps between theory and implementation. Education and public awareness play an important role in introduction to Neural Networks, since informed individuals and organizations are better equipped to make sound decisions in this area. Looking to the future, experts expect continued innovation in introduction to Neural Networks, driven by advances in technology, shifting societal priorities, and lessons learned from past successes and failures.",
+        "method": "recursive",
+        "word_count": 114,
+        "char_count": 809,
+        "start_word": 201,
+        "end_word": 315,
+        "metadata": {
+          "sentence_count": 4
+        }
+      }
+    ],
+    "semantic": [
+      {
+        "chunk_id": "semantic-0",
+        "text": "## Introduction to Neural Networks Neural networks are computational models inspired by the structure of the human brain, consisting of layers of interconnected nodes, or neurons, that process and transform input data. ## Details Each connection between neurons has an associated weight, which is adjusted during training through a process called backpropagation to minimize the difference between predicted and actual outputs.",
+        "method": "semantic",
+        "word_count": 61,
+        "char_count": 427,
+        "start_word": 0,
+        "end_word": 61,
+        "metadata": {
+          "sentence_count": 4,
+          "boundary_threshold": 0.0194
+        }
+      },
+      {
+        "chunk_id": "semantic-1",
+        "text": "Deep learning refers to neural networks with many layers, enabling them to learn increasingly abstract representations of data, which has driven major advances in image recognition, natural language processing, and speech recognition. Convolutional neural networks are particularly well suited for image-related tasks, using specialized layers that detect spatial patterns such as edges, textures, and shapes. Despite their impressive capabilities, neural networks require large amounts of training data and computational resources, and their decision-making processes can be difficult to interpret, an ongoing challenge in AI research. Researchers and practitioners in this area continue to debate the best methods for introduction to Neural Networks, with new studies regularly refining earlier assumptions and challenging conventional wisdom. From a historical perspective, our understanding of introduction to Neural Networks has changed considerably over the past few decades as new tools and data sources became available. Real-world case studies illustrate both the opportunities and the limitations that come with applying these ideas about introduction to Neural Networks in practice, often revealing gaps between theory and implementation. Education and public awareness play an important role in introduction to Neural Networks, since informed individuals and organizations are better equipped to make sound decisions in this area. Looking to the future, experts expect continued innovation in introduction to Neural Networks, driven by advances in technology, shifting societal priorities, and lessons learned from past successes and failures.",
+        "method": "semantic",
+        "word_count": 227,
+        "char_count": 1655,
+        "start_word": 61,
+        "end_word": 288,
+        "metadata": {
+          "sentence_count": 8,
+          "boundary_threshold": 0.0194
+        }
+      }
+    ]
+  },
+  "stored_path": null,
+  "timings_seconds": {
+    "extraction": 0.0328,
+    "cleaning": 0.0006,
+    "metadata": 0.0064,
+    "deduplication": 0.0009,
+    "chunking": {
+      "fixed_size": 0.0,
+      "recursive": 0.0002,
+      "semantic": 0.0101
+    },
+    "total": 0.0511
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "document_id": "67941a15-fdf7-483f-848d-4c7fe03dfb77",
+  "filename": "an_introduction_to_quantum_computing_scanned.pdf",
+  "extracted_text": "An Introduction to Quantum Computing Quantum computing is a novel computational paradigm that leverages the principles of quantum mechanics, such as superposition and entanglement, to process information in fundamentally different ways than classical computers. Unlike a classical bit, which can be either 0 or 1, a quantum bit or qubit can exist in a superposition of both states simultaneously, allowing quantum computers to explore many possible solutions in parallel. Entanglement is another key quantum phenomenon, where the state of one qubit becomes correlated with another, even when separated by large distances, enabling powerful forms of parallel computation and communication. Quantum algorithms, such as Shor's algorithm for factoring large numbers, have the potential to solve certain problems exponentially faster than the best known classical algorithms, with significant implications for cryptography. Despite rapid progress, practical quantum computers remain limited by gqubit stability and error rates, and researchers are actively working on error correction techniques to build more reliable, scalable quantum systems. Researchers and practitioners in this area continue to debate the best methods for an Introduction to Quantum Computing, with new studies regularly refining earlier assumptions and challenging conventional wisdom. From a historical perspective, our understanding of an Introduction to Quantum Computing has changed considerably over the past few decades as new tools and data sources became available. Real-world case studies illustrate both the opportunities and the limitations that come with applying these ideas about an Introduction to Quantum Computing in practice, often revealing gaps between theory and implementation. Education and public awareness play an important role in an Introduction to Quantum Computing, since informed individuals and organizations are better equipped to make sound decisions in this area. Looking to the future, experts expect continued innovation in an Introduction to Quantum Computing, driven by advances in technology, shifting societal priorities, and lessons learned from past successes and failures.",
+  "raw_text_preview": "An Introduction to Quantum Computing Quantum computing is a novel computational paradigm that leverages the principles of quantum mechanics, such as superposition and entanglement, to process information in fundamentally different ways than classical computers. Unlike a classical bit, which can be either 0 or 1, a quantum bit or qubit can exist in a superposition of both states simultaneously, allowing quantum computers to explore many possible solutions in parallel. Entanglement is another key ",
+  "metadata": {
+    "document_name": "an_introduction_to_quantum_computing_scanned.pdf",
+    "file_type": "pdf",
+    "file_size_bytes": 283479,
+    "file_size_kb": 276.83,
+    "num_pages": 1,
+    "word_count": 306,
+    "char_count": 2184,
+    "sentence_count": 10,
+    "language_code": "en",
+    "language_name": "English",
+    "language_confidence": 1.0,
+    "extraction_engine": "tesseract-ocr",
+    "is_scanned_document": true,
+    "ocr_confidence": 94.95,
+    "content_hash": "58228ee78bb4dd46af0ba6a15d3bf2445c6c5a5d6e888df933c0f5daf8a09e69",
+    "file_hash": "a39399afbc5e731a3b75994772f2c6469b690230a06f1cca259bb082ce901d81",
+    "processed_at": "2026-07-30T05:58:23.504237+00:00",
+    "document_id": "67941a15-fdf7-483f-848d-4c7fe03dfb77"
+  },
+  "duplicate_check": {
+    "is_duplicate": true,
+    "duplicate_type": "exact_file",
+    "similarity_score": 1.0,
+    "matched_document_id": "67941a15-fdf7-483f-848d-4c7fe03dfb77",
+    "matched_document_name": "an_introduction_to_quantum_computing_scanned.pdf"
+  },
+  "chunks": {
+    "fixed_size": [
+      {
+        "chunk_id": "fixed-0",
+        "text": "An Introduction to Quantum Computing Quantum computing is a novel computational paradigm that leverages the principles of quantum mechanics, such as superposition and entanglement, to process information in fundamentally different ways than classical computers. Unlike a classical bit, which can be either 0 or 1, a quantum bit or qubit can exist in a superposition of both states simultaneously, allowing quantum computers to explore many possible solutions in parallel. Entanglement is another key quantum phenomenon, where the state of one qubit becomes correlated with another, even when separated by large distances, enabling powerful forms of parallel computation and communication. Quantum algorithms, such as Shor's algorithm for factoring large numbers, have the potential to solve certain problems exponentially faster than the best known classical algorithms, with significant implications for cryptography. Despite rapid progress, practical quantum computers remain limited by gqubit stability and error rates, and researchers are actively working on error correction techniques to build more reliable, scalable quantum systems. Researchers and practitioners in this area continue to debate the best methods for an Introduction to Quantum Computing, with new studies regularly refining earlier assumptions and challenging conventional wisdom. From a historical perspective, our understanding of an Introduction to Quantum Computing",
+        "method": "fixed_size",
+        "word_count": 200,
+        "char_count": 1443,
+        "start_word": 0,
+        "end_word": 200,
+        "metadata": {
+          "overlap_words": 30,
+          "chunk_size_words": 200
+        }
+      },
+      {
+        "chunk_id": "fixed-1",
+        "text": "methods for an Introduction to Quantum Computing, with new studies regularly refining earlier assumptions and challenging conventional wisdom. From a historical perspective, our understanding of an Introduction to Quantum Computing has changed considerably over the past few decades as new tools and data sources became available. Real-world case studies illustrate both the opportunities and the limitations that come with applying these ideas about an Introduction to Quantum Computing in practice, often revealing gaps between theory and implementation. Education and public awareness play an important role in an Introduction to Quantum Computing, since informed individuals and organizations are better equipped to make sound decisions in this area. Looking to the future, experts expect continued innovation in an Introduction to Quantum Computing, driven by advances in technology, shifting societal priorities, and lessons learned from past successes and failures.",
+        "method": "fixed_size",
+        "word_count": 136,
+        "char_count": 972,
+        "start_word": 170,
+        "end_word": 306,
+        "metadata": {
+          "overlap_words": 30,
+          "chunk_size_words": 200
+        }
+      }
+    ],
+    "recursive": [
+      {
+        "chunk_id": "recursive-0",
+        "text": "An Introduction to Quantum Computing Quantum computing is a novel computational paradigm that leverages the principles of quantum mechanics, such as superposition and entanglement, to process information in fundamentally different ways than classical computers. Unlike a classical bit, which can be either 0 or 1, a quantum bit or qubit can exist in a superposition of both states simultaneously, allowing quantum computers to explore many possible solutions in parallel. Entanglement is another key quantum phenomenon, where the state of one qubit becomes correlated with another, even when separated by large distances, enabling powerful forms of parallel computation and communication. Quantum algorithms, such as Shor's algorithm for factoring large numbers, have the potential to solve certain problems exponentially faster than the best known classical algorithms, with significant implications for cryptography. Despite rapid progress, practical quantum computers remain limited by gqubit stability and error rates, and researchers are actively working on error correction techniques to build more reliable, scalable quantum systems. Researchers and practitioners in this area continue to debate the best methods for an Introduction to Quantum Computing, with new studies regularly refining earlier assumptions and challenging conventional wisdom. From a historical perspective, our understanding of an Introduction to Quantum Computing has changed considerably over the past few decades as new tools and data sources became available.",
+        "method": "recursive",
+        "word_count": 216,
+        "char_count": 1542,
+        "start_word": 0,
+        "end_word": 216,
+        "metadata": {
+          "sentence_count": 7
+        }
+      },
+      {
+        "chunk_id": "recursive-1",
+        "text": "From a historical perspective, our understanding of an Introduction to Quantum Computing has changed considerably over the past few decades as new tools and data sources became available. Real-world case studies illustrate both the opportunities and the limitations that come with applying these ideas about an Introduction to Quantum Computing in practice, often revealing gaps between theory and implementation. Education and public awareness play an important role in an Introduction to Quantum Computing, since informed individuals and organizations are better equipped to make sound decisions in this area. Looking to the future, experts expect continued innovation in an Introduction to Quantum Computing, driven by advances in technology, shifting societal priorities, and lessons learned from past successes and failures.",
+        "method": "recursive",
+        "word_count": 118,
+        "char_count": 829,
+        "start_word": 216,
+        "end_word": 334,
+        "metadata": {
+          "sentence_count": 4
+        }
+      }
+    ],
+    "semantic": [
+      {
+        "chunk_id": "semantic-0",
+        "text": "An Introduction to Quantum Computing Quantum computing is a novel computational paradigm that leverages the principles of quantum mechanics, such as superposition and entanglement, to process information in fundamentally different ways than classical computers. Unlike a classical bit, which can be either 0 or 1, a quantum bit or qubit can exist in a superposition of both states simultaneously, allowing quantum computers to explore many possible solutions in parallel. Entanglement is another key quantum phenomenon, where the state of one qubit becomes correlated with another, even when separated by large distances, enabling powerful forms of parallel computation and communication. Quantum algorithms, such as Shor's algorithm for factoring large numbers, have the potential to solve certain problems exponentially faster than the best known classical algorithms, with significant implications for cryptography.",
+        "method": "semantic",
+        "word_count": 129,
+        "char_count": 918,
+        "start_word": 0,
+        "end_word": 129,
+        "metadata": {
+          "sentence_count": 4,
+          "boundary_threshold": 0.0482
+        }
+      },
+      {
+        "chunk_id": "semantic-1",
+        "text": "Despite rapid progress, practical quantum computers remain limited by gqubit stability and error rates, and researchers are actively working on error correction techniques to build more reliable, scalable quantum systems. Researchers and practitioners in this area continue to debate the best methods for an Introduction to Quantum Computing, with new studies regularly refining earlier assumptions and challenging conventional wisdom. From a historical perspective, our understanding of an Introduction to Quantum Computing has changed considerably over the past few decades as new tools and data sources became available. Real-world case studies illustrate both the opportunities and the limitations that come with applying these ideas about an Introduction to Quantum Computing in practice, often revealing gaps between theory and implementation.",
+        "method": "semantic",
+        "word_count": 118,
+        "char_count": 849,
+        "start_word": 129,
+        "end_word": 247,
+        "metadata": {
+          "sentence_count": 4,
+          "boundary_threshold": 0.0482
+        }
+      },
+      {
+        "chunk_id": "semantic-2",
+        "text": "Education and public awareness play an important role in an Introduction to Quantum Computing, since informed individuals and organizations are better equipped to make sound decisions in this area. Looking to the future, experts expect continued innovation in an Introduction to Quantum Computing, driven by advances in technology, shifting societal priorities, and lessons learned from past successes and failures.",
+        "method": "semantic",
+        "word_count": 59,
+        "char_count": 415,
+        "start_word": 247,
+        "end_word": 306,
+        "metadata": {
+          "sentence_count": 2,
+          "boundary_threshold": 0.0482
+        }
+      }
+    ]
+  },
+  "stored_path": null,
+  "timings_seconds": {
+    "extraction": 13.7453,
+    "cleaning": 0.0007,
+    "metadata": 0.9289,
+    "deduplication": 0.0008,
+    "chunking": {
+      "fixed_size": 0.0001,
+      "recursive": 0.0769,
+      "semantic": 0.0987
+    },
+    "total": 14.8515
+  }
+}

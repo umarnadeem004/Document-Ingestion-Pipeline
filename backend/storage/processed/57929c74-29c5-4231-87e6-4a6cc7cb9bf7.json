@@ -1,0 +1,117 @@
+{
+  "document_id": "57929c74-29c5-4231-87e6-4a6cc7cb9bf7",
+  "filename": "understanding_financial_markets.pdf",
+  "extracted_text": "Understanding Financial Markets\nFinancial markets are venues where buyers and sellers trade assets such as stocks, bonds, currencies,\nand commodities. They play a critical role in allocating capital efficiently throughout the economy.\nThe stock market allows companies to raise capital by issuing shares to investors, who in turn gain\npartial ownership and the potential to benefit from the company's growth through dividends or price\nappreciation.\nBond markets function differently: investors lend money to governments or corporations in exchange\nfor periodic interest payments and the return of principal at maturity, making bonds generally lower risk\nthan equities.\nMarket volatility reflects the degree of price fluctuation over a given period and is often driven by\neconomic data releases, geopolitical events, and shifts in investor sentiment.\nDiversification, the practice of spreading investments across different asset classes and sectors, is a\nfoundational risk management strategy that helps reduce the impact of any single investment's poor\nperformance.\nResearchers and practitioners in this area continue to debate the best methods for understanding\nFinancial Markets, with new studies regularly refining earlier assumptions and challenging conventional\nwisdom.\nFrom a historical perspective, our understanding of understanding Financial Markets has changed\nconsiderably over the past few decades as new tools and data sources became available.\nReal-world case studies illustrate both the opportunities and the limitations that come with applying\nthese ideas about understanding Financial Markets in practice, often revealing gaps between theory\nand implementation.\nEducation and public awareness play an important role in understanding Financial Markets, since\ninformed individuals and organizations are better equipped to make sound decisions in this area.\nLooking to the future, experts expect continued innovation in understanding Financial Markets, driven\nby advances in technology, shifting societal priorities, and lessons learned from past successes and\nfailures.",
+  "raw_text_preview": "Understanding Financial Markets\nFinancial markets are venues where buyers and sellers trade assets such as stocks, bonds, currencies,\nand commodities. They play a critical role in allocating capital efficiently throughout the economy.\nThe stock market allows companies to raise capital by issuing shares to investors, who in turn gain\npartial ownership and the potential to benefit from the company's growth through dividends or price\nappreciation.\nBond markets function differently: investors lend m",
+  "metadata": {
+    "document_name": "understanding_financial_markets.pdf",
+    "file_type": "pdf",
+    "file_size_bytes": 3067,
+    "file_size_kb": 3.0,
+    "num_pages": 1,
+    "word_count": 289,
+    "char_count": 2084,
+    "sentence_count": 11,
+    "language_code": "en",
+    "language_name": "English",
+    "language_confidence": 1.0,
+    "extraction_engine": "pdfplumber",
+    "is_scanned_document": false,
+    "ocr_confidence": null,
+    "content_hash": "9417ad41425928551387895f862f0536f737e8ed221d0fdd0aeeda429daa5e46",
+    "file_hash": "4962c372556b103e93bd1489ddba9531b5d86435b4ea4b711a93f351a5319de9",
+    "processed_at": "2026-07-30T05:59:04.447815+00:00",
+    "document_id": "57929c74-29c5-4231-87e6-4a6cc7cb9bf7"
+  },
+  "duplicate_check": {
+    "is_duplicate": true,
+    "duplicate_type": "exact_file",
+    "similarity_score": 1.0,
+    "matched_document_id": "57929c74-29c5-4231-87e6-4a6cc7cb9bf7",
+    "matched_document_name": "understanding_financial_markets.pdf"
+  },
+  "chunks": {
+    "fixed_size": [
+      {
+        "chunk_id": "fixed-0",
+        "text": "Understanding Financial Markets Financial markets are venues where buyers and sellers trade assets such as stocks, bonds, currencies, and commodities. They play a critical role in allocating capital efficiently throughout the economy. The stock market allows companies to raise capital by issuing shares to investors, who in turn gain partial ownership and the potential to benefit from the company's growth through dividends or price appreciation. Bond markets function differently: investors lend money to governments or corporations in exchange for periodic interest payments and the return of principal at maturity, making bonds generally lower risk than equities. Market volatility reflects the degree of price fluctuation over a given period and is often driven by economic data releases, geopolitical events, and shifts in investor sentiment. Diversification, the practice of spreading investments across different asset classes and sectors, is a foundational risk management strategy that helps reduce the impact of any single investment's poor performance. Researchers and practitioners in this area continue to debate the best methods for understanding Financial Markets, with new studies regularly refining earlier assumptions and challenging conventional wisdom. From a historical perspective, our understanding of understanding Financial Markets has changed considerably over the past few decades as new tools",
+        "method": "fixed_size",
+        "word_count": 200,
+        "char_count": 1422,
+        "start_word": 0,
+        "end_word": 200,
+        "metadata": {
+          "overlap_words": 30,
+          "chunk_size_words": 200
+        }
+      },
+      {
+        "chunk_id": "fixed-1",
+        "text": "studies regularly refining earlier assumptions and challenging conventional wisdom. From a historical perspective, our understanding of understanding Financial Markets has changed considerably over the past few decades as new tools and data sources became available. Real-world case studies illustrate both the opportunities and the limitations that come with applying these ideas about understanding Financial Markets in practice, often revealing gaps between theory and implementation. Education and public awareness play an important role in understanding Financial Markets, since informed individuals and organizations are better equipped to make sound decisions in this area. Looking to the future, experts expect continued innovation in understanding Financial Markets, driven by advances in technology, shifting societal priorities, and lessons learned from past successes and failures.",
+        "method": "fixed_size",
+        "word_count": 119,
+        "char_count": 893,
+        "start_word": 170,
+        "end_word": 289,
+        "metadata": {
+          "overlap_words": 30,
+          "chunk_size_words": 200
+        }
+      }
+    ],
+    "recursive": [
+      {
+        "chunk_id": "recursive-0",
+        "text": "Understanding Financial Markets\nFinancial markets are venues where buyers and sellers trade assets such as stocks, bonds, currencies,\nand commodities. They play a critical role in allocating capital efficiently throughout the economy. The stock market allows companies to raise capital by issuing shares to investors, who in turn gain\npartial ownership and the potential to benefit from the company's growth through dividends or price\nappreciation. Bond markets function differently: investors lend money to governments or corporations in exchange\nfor periodic interest payments and the return of principal at maturity, making bonds generally lower risk\nthan equities. Market volatility reflects the degree of price fluctuation over a given period and is often driven by\neconomic data releases, geopolitical events, and shifts in investor sentiment. Diversification, the practice of spreading investments across different asset classes and sectors, is a\nfoundational risk management strategy that helps reduce the impact of any single investment's poor\nperformance. Researchers and practitioners in this area continue to debate the best methods for understanding\nFinancial Markets, with new studies regularly refining earlier assumptions and challenging conventional\nwisdom. From a historical perspective, our understanding of understanding Financial Markets has changed\nconsiderably over the past few decades as new tools and data sources became available.",
+        "method": "recursive",
+        "word_count": 205,
+        "char_count": 1457,
+        "start_word": 0,
+        "end_word": 205,
+        "metadata": {
+          "sentence_count": 8
+        }
+      },
+      {
+        "chunk_id": "recursive-1",
+        "text": "From a historical perspective, our understanding of understanding Financial Markets has changed\nconsiderably over the past few decades as new tools and data sources became available. Real-world case studies illustrate both the opportunities and the limitations that come with applying\nthese ideas about understanding Financial Markets in practice, often revealing gaps between theory\nand implementation. Education and public awareness play an important role in understanding Financial Markets, since\ninformed individuals and organizations are better equipped to make sound decisions in this area. Looking to the future, experts expect continued innovation in understanding Financial Markets, driven\nby advances in technology, shifting societal priorities, and lessons learned from past successes and\nfailures.",
+        "method": "recursive",
+        "word_count": 110,
+        "char_count": 809,
+        "start_word": 205,
+        "end_word": 315,
+        "metadata": {
+          "sentence_count": 4
+        }
+      }
+    ],
+    "semantic": [
+      {
+        "chunk_id": "semantic-0",
+        "text": "Understanding Financial Markets\nFinancial markets are venues where buyers and sellers trade assets such as stocks, bonds, currencies,\nand commodities. They play a critical role in allocating capital efficiently throughout the economy. The stock market allows companies to raise capital by issuing shares to investors, who in turn gain\npartial ownership and the potential to benefit from the company's growth through dividends or price\nappreciation. Bond markets function differently: investors lend money to governments or corporations in exchange\nfor periodic interest payments and the return of principal at maturity, making bonds generally lower risk\nthan equities. Market volatility reflects the degree of price fluctuation over a given period and is often driven by\neconomic data releases, geopolitical events, and shifts in investor sentiment. Diversification, the practice of spreading investments across different asset classes and sectors, is a\nfoundational risk management strategy that helps reduce the impact of any single investment's poor\nperformance. Researchers and practitioners in this area continue to debate the best methods for understanding\nFinancial Markets, with new studies regularly refining earlier assumptions and challenging conventional\nwisdom. From a historical perspective, our understanding of understanding Financial Markets has changed\nconsiderably over the past few decades as new tools and data sources became available. Real-world case studies illustrate both the opportunities and the limitations that come with applying\nthese ideas about understanding Financial Markets in practice, often revealing gaps between theory\nand implementation. Education and public awareness play an important role in understanding Financial Markets, since\ninformed individuals and organizations are better equipped to make sound decisions in this area. Looking to the future, experts expect continued innovation in understanding Financial Markets, driven\nby advances in technology, shifting societal priorities, and lessons learned from past successes and\nfailures.",
+        "method": "semantic",
+        "word_count": 289,
+        "char_count": 2084,
+        "start_word": 0,
+        "end_word": 289,
+        "metadata": {
+          "sentence_count": 11,
+          "boundary_threshold": 0.0
+        }
+      }
+    ]
+  },
+  "stored_path": null,
+  "timings_seconds": {
+    "extraction": 0.0776,
+    "cleaning": 0.0003,
+    "metadata": 0.0076,
+    "deduplication": 0.0008,
+    "chunking": {
+      "fixed_size": 0.0,
+      "recursive": 0.0004,
+      "semantic": 0.0108
+    },
+    "total": 0.0976
+  }
+}

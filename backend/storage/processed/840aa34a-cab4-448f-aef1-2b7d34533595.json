@@ -1,0 +1,92 @@
+{
+  "document_id": "840aa34a-cab4-448f-aef1-2b7d34533595",
+  "filename": "arabic_climate_change_scanned.pdf",
+  "extracted_text": "يشير تغير المناخ إلى التحولات طويلة الأمد فى درجات الحرارة وأنماط الطقس. منذ القرن التاسع عشر كان النشاہ",
+  "raw_text_preview": "يشير تغير المناخ إلى التحولات طويلة الأمد فى درجات الحرارة وأنماط الطقس. منذ القرن التاسع عشر كان النشاہ",
+  "metadata": {
+    "document_name": "arabic_climate_change_scanned.pdf",
+    "file_type": "pdf",
+    "file_size_bytes": 27171,
+    "file_size_kb": 26.53,
+    "num_pages": 1,
+    "word_count": 18,
+    "char_count": 104,
+    "sentence_count": 2,
+    "language_code": "ar",
+    "language_name": "Arabic",
+    "language_confidence": 1.0,
+    "extraction_engine": "tesseract-ocr",
+    "is_scanned_document": true,
+    "ocr_confidence": 89.67,
+    "content_hash": "b3300dc9b8b951c8b86b8ed41e60ca2692ba3ff4b62e8e2f7fcf1f958b5af46b",
+    "file_hash": "93502673f86014314a37f3687f2f9d688fd9f7a7c453321b17c27d6c89816065",
+    "processed_at": "2026-07-30T05:58:27.167062+00:00",
+    "document_id": "840aa34a-cab4-448f-aef1-2b7d34533595"
+  },
+  "duplicate_check": {
+    "is_duplicate": true,
+    "duplicate_type": "exact_file",
+    "similarity_score": 1.0,
+    "matched_document_id": "840aa34a-cab4-448f-aef1-2b7d34533595",
+    "matched_document_name": "arabic_climate_change_scanned.pdf"
+  },
+  "chunks": {
+    "fixed_size": [
+      {
+        "chunk_id": "fixed-0",
+        "text": "يشير تغير المناخ إلى التحولات طويلة الأمد فى درجات الحرارة وأنماط الطقس. منذ القرن التاسع عشر كان النشاہ",
+        "method": "fixed_size",
+        "word_count": 18,
+        "char_count": 104,
+        "start_word": 0,
+        "end_word": 18,
+        "metadata": {
+          "overlap_words": 30,
+          "chunk_size_words": 200
+        }
+      }
+    ],
+    "recursive": [
+      {
+        "chunk_id": "recursive-0",
+        "text": "يشير تغير المناخ إلى التحولات طويلة الأمد فى درجات الحرارة وأنماط الطقس. منذ القرن التاسع عشر كان النشاہ",
+        "method": "recursive",
+        "word_count": 18,
+        "char_count": 104,
+        "start_word": 0,
+        "end_word": 18,
+        "metadata": {
+          "sentence_count": 2
+        }
+      }
+    ],
+    "semantic": [
+      {
+        "chunk_id": "semantic-0",
+        "text": "يشير تغير المناخ إلى التحولات طويلة الأمد فى درجات الحرارة وأنماط الطقس. منذ القرن التاسع عشر كان النشاہ",
+        "method": "semantic",
+        "word_count": 18,
+        "char_count": 104,
+        "start_word": 0,
+        "end_word": 18,
+        "metadata": {
+          "sentence_count": 2,
+          "boundary_threshold": 0.0
+        }
+      }
+    ]
+  },
+  "stored_path": null,
+  "timings_seconds": {
+    "extraction": 3.2998,
+    "cleaning": 0.0001,
+    "metadata": 0.0018,
+    "deduplication": 0.0012,
+    "chunking": {
+      "fixed_size": 0.0,
+      "recursive": 0.0001,
+      "semantic": 0.0024
+    },
+    "total": 3.3055
+  }
+}

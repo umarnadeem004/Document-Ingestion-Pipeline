@@ -1,0 +1,62 @@
+# Document Ingestion Pipeline - Project Context
+
+This file serves as a context summary for AI chat sessions. You can read this file to understand the architecture, purpose, and structure of this codebase.
+
+## 1. Project Overview
+This project is an advanced **Document Ingestion Pipeline** designed to process, extract, chunk, embed, and query documents (PDF, DOCX, HTML, Images with OCR). It includes a fully functional RAG (Retrieval-Augmented Generation) chat system and a robust Security/Guardrails testing suite.
+
+## 2. Tech Stack
+- **Frontend**: Vanilla HTML/JS/CSS (`/frontend/index.html`, `script.js`, `style.css`). Modern, dark-themed UI with glassmorphism.
+- **Backend**: Python (FastAPI). Runs via Uvicorn.
+- **AI/ML libraries**: PyTorch, HuggingFace `transformers`, `sentence-transformers`, `FlagEmbedding` (for reranking), OpenAI API.
+- **Storage/DB**: Local JSON-based registries (`/storage/db/`), FAISS (for vector storage), and disk-based file storage for uploaded and processed chunks (`/storage/uploads/`, `/storage/processed/`).
+
+## 3. Key Features & Capabilities
+1. **Document Upload & Ingestion**: Processes files, extracts text (Mammoth for DOCX, PyMuPDF for PDF, Tesseract for OCR), and cleans the text.
+2. **Duplicate Detection**: Uses a `registry.json` to prevent re-processing identical documents.
+3. **Chunking Strategies**: Supports Fixed-Size, Recursive, and Semantic chunking. Users can compare these strategies in a Benchmark UI.
+4. **Vector Database Benchmarks**: Tests embedding latency and accuracy (Recall/Precision) using FAISS, Chroma, Milvus and models like BGE-Large, E5-Large.
+5. **RAG Chat System**: An LLM-powered chat interface where users can talk to their documents. Supports hybrid search, reranking (BAAI/bge-reranker-v2-m3), and multi-query translation.
+6. **Security Guardrails (Shield)**: Input/Output safety filters protecting against Prompt Injection, Jailbreaks, PII leakage, Toxic content, and Data Exfiltration. Includes an automated "Security Benchmark" test suite to evaluate the guardrails.
+7. **Document History Sidebar**: Processed documents and chunks are saved persistently to disk and loaded dynamically into the frontend UI upon refresh.
+
+## 4. Directory Structure
+```text
+docpipeline/
+├── backend/
+│   ├── app.py                     # Main FastAPI server entry point
+│   ├── pipeline_service.py        # Core logic for orchestrating document uploads
+│   ├── populate_processed.py      # Utility to populate missing historical data
+│   ├── benchmark/                 # Results from chunking/security/embedding benchmarks
+│   ├── chunking/                  # Chunking strategy algorithms
+│   ├── dedup/                     # Duplicate detector logic (registry.json based)
+│   ├── embeddings/                # Local models (BGE, E5, Instructor)
+│   ├── extraction/                # PDF/DOCX/HTML text extraction + OCR
+│   ├── guardrails/                # Security module (detector.py, test_suite.py)
+│   ├── rag/                       # RAG chat logic, vector store, pipeline, reranker
+│   └── storage/                   # Auto-generated. Holds /db, /processed, /uploads, /vectors
+├── frontend/
+│   ├── index.html                 # Main UI layout (Upload, Benchmark, Chat, Security views)
+│   ├── script.js                  # Vanilla JS frontend logic
+│   └── style.css                  # CSS design tokens, custom styles
+├── run_windows.ps1                # PowerShell startup script (creates venv, pip install, runs app)
+├── run.sh                         # Linux/Mac startup script
+└── .env                           # API keys (OpenAI, etc.)
+```
+
+## 5. How to Run Locally (Windows)
+1. Open PowerShell in the root directory.
+2. Run `.\run_windows.ps1 -Port 8080`.
+3. This script automatically handles Python virtual environment creation, dependencies, and starts the FastAPI server with the `--reload` flag.
+4. The web UI is served at `http://localhost:8080`.
+
+## 6. Recent Work / State
+- The Security Guardrails tab was recently overhauled. `detector.py` was separated into `PROMPT_INJECTION_PATTERNS` and `JAILBREAK_PATTERNS` so they can be toggled independently via the frontend configuration.
+- The `test_suite.py` was updated so the automated security benchmark respects the user's live UI configuration instead of forcing all protections to ON.
+- A script (`populate_processed.py`) was used to backfill legacy uploads so they appear in the Document History sidebar.
+
+## Prompt Instructions for AI
+If you are reading this file as context for a new task:
+- Assume this is a working, local-first vanilla JS + FastAPI stack.
+- Avoid introducing heavy frontend frameworks (like React/Next) since the UI relies on native DOM manipulation in `script.js`.
+- Always respect the `storage/` directory structure for saving persistent data.

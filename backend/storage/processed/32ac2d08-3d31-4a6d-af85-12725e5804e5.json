@@ -1,0 +1,130 @@
+{
+  "document_id": "32ac2d08-3d31-4a6d-af85-12725e5804e5",
+  "filename": "principles_of_behavioral_economics.pdf",
+  "extracted_text": "Principles of Behavioral Economics\nBehavioral economics combines insights from psychology and economics to explain why people often\nmake decisions that deviate from the predictions of traditional rational choice theory.\nOne central concept is loss aversion, the tendency for people to feel the pain of a loss more intensely\nthan the pleasure of an equivalent gain, which influences decisions in investing, negotiation, and\neveryday choices.\nAnchoring bias describes how people rely too heavily on the first piece of information encountered\nwhen making decisions, even when that information is arbitrary or irrelevant to the decision at hand.\nNudge theory, popularized by researchers in this field, suggests that small changes in how choices are\npresented can significantly influence behavior without restricting options, such as automatically\nenrolling employees in retirement savings plans.\nThese insights have influenced public policy design around the world, with governments increasingly\nusing behavioral principles to encourage healthier, more financially responsible choices.\nResearchers and practitioners in this area continue to debate the best methods for principles of\nBehavioral Economics, with new studies regularly refining earlier assumptions and challenging\nconventional wisdom.\nFrom a historical perspective, our understanding of principles of Behavioral Economics has changed\nconsiderably over the past few decades as new tools and data sources became available.\nReal-world case studies illustrate both the opportunities and the limitations that come with applying\nthese ideas about principles of Behavioral Economics in practice, often revealing gaps between theory\nand implementation.\nEducation and public awareness play an important role in principles of Behavioral Economics, since\ninformed individuals and organizations are better equipped to make sound decisions in this area.\nLooking to the future, experts expect continued innovation in principles of Behavioral Economics, driven\nby advances in technology, shifting societal priorities, and lessons learned from past successes and\nfailures.",
+  "raw_text_preview": "Principles of Behavioral Economics\nBehavioral economics combines insights from psychology and economics to explain why people often\nmake decisions that deviate from the predictions of traditional rational choice theory.\nOne central concept is loss aversion, the tendency for people to feel the pain of a loss more intensely\nthan the pleasure of an equivalent gain, which influences decisions in investing, negotiation, and\neveryday choices.\nAnchoring bias describes how people rely too heavily on the",
+  "metadata": {
+    "document_name": "principles_of_behavioral_economics.pdf",
+    "file_type": "pdf",
+    "file_size_bytes": 3060,
+    "file_size_kb": 2.99,
+    "num_pages": 1,
+    "word_count": 293,
+    "char_count": 2115,
+    "sentence_count": 10,
+    "language_code": "en",
+    "language_name": "English",
+    "language_confidence": 1.0,
+    "extraction_engine": "pdfplumber",
+    "is_scanned_document": false,
+    "ocr_confidence": null,
+    "content_hash": "641d875878ea76767d27654358e5c5e47670bddbb56cff51b7e479d16383609c",
+    "file_hash": "828b23be288093277257f5db49f46b90da57cdc55c7f08863346f78bfab9711a",
+    "processed_at": "2026-07-30T05:58:39.770888+00:00",
+    "document_id": "32ac2d08-3d31-4a6d-af85-12725e5804e5"
+  },
+  "duplicate_check": {
+    "is_duplicate": true,
+    "duplicate_type": "exact_file",
+    "similarity_score": 1.0,
+    "matched_document_id": "32ac2d08-3d31-4a6d-af85-12725e5804e5",
+    "matched_document_name": "principles_of_behavioral_economics.pdf"
+  },
+  "chunks": {
+    "fixed_size": [
+      {
+        "chunk_id": "fixed-0",
+        "text": "Principles of Behavioral Economics Behavioral economics combines insights from psychology and economics to explain why people often make decisions that deviate from the predictions of traditional rational choice theory. One central concept is loss aversion, the tendency for people to feel the pain of a loss more intensely than the pleasure of an equivalent gain, which influences decisions in investing, negotiation, and everyday choices. Anchoring bias describes how people rely too heavily on the first piece of information encountered when making decisions, even when that information is arbitrary or irrelevant to the decision at hand. Nudge theory, popularized by researchers in this field, suggests that small changes in how choices are presented can significantly influence behavior without restricting options, such as automatically enrolling employees in retirement savings plans. These insights have influenced public policy design around the world, with governments increasingly using behavioral principles to encourage healthier, more financially responsible choices. Researchers and practitioners in this area continue to debate the best methods for principles of Behavioral Economics, with new studies regularly refining earlier assumptions and challenging conventional wisdom. From a historical perspective, our understanding of principles of Behavioral Economics has changed considerably over the past few decades as new",
+        "method": "fixed_size",
+        "word_count": 200,
+        "char_count": 1438,
+        "start_word": 0,
+        "end_word": 200,
+        "metadata": {
+          "overlap_words": 30,
+          "chunk_size_words": 200
+        }
+      },
+      {
+        "chunk_id": "fixed-1",
+        "text": "studies regularly refining earlier assumptions and challenging conventional wisdom. From a historical perspective, our understanding of principles of Behavioral Economics has changed considerably over the past few decades as new tools and data sources became available. Real-world case studies illustrate both the opportunities and the limitations that come with applying these ideas about principles of Behavioral Economics in practice, often revealing gaps between theory and implementation. Education and public awareness play an important role in principles of Behavioral Economics, since informed individuals and organizations are better equipped to make sound decisions in this area. Looking to the future, experts expect continued innovation in principles of Behavioral Economics, driven by advances in technology, shifting societal priorities, and lessons learned from past successes and failures.",
+        "method": "fixed_size",
+        "word_count": 123,
+        "char_count": 905,
+        "start_word": 170,
+        "end_word": 293,
+        "metadata": {
+          "overlap_words": 30,
+          "chunk_size_words": 200
+        }
+      }
+    ],
+    "recursive": [
+      {
+        "chunk_id": "recursive-0",
+        "text": "Principles of Behavioral Economics\nBehavioral economics combines insights from psychology and economics to explain why people often\nmake decisions that deviate from the predictions of traditional rational choice theory. One central concept is loss aversion, the tendency for people to feel the pain of a loss more intensely\nthan the pleasure of an equivalent gain, which influences decisions in investing, negotiation, and\neveryday choices. Anchoring bias describes how people rely too heavily on the first piece of information encountered\nwhen making decisions, even when that information is arbitrary or irrelevant to the decision at hand. Nudge theory, popularized by researchers in this field, suggests that small changes in how choices are\npresented can significantly influence behavior without restricting options, such as automatically\nenrolling employees in retirement savings plans. These insights have influenced public policy design around the world, with governments increasingly\nusing behavioral principles to encourage healthier, more financially responsible choices. Researchers and practitioners in this area continue to debate the best methods for principles of\nBehavioral Economics, with new studies regularly refining earlier assumptions and challenging\nconventional wisdom. From a historical perspective, our understanding of principles of Behavioral Economics has changed\nconsiderably over the past few decades as new tools and data sources became available.",
+        "method": "recursive",
+        "word_count": 206,
+        "char_count": 1479,
+        "start_word": 0,
+        "end_word": 206,
+        "metadata": {
+          "sentence_count": 7
+        }
+      },
+      {
+        "chunk_id": "recursive-1",
+        "text": "From a historical perspective, our understanding of principles of Behavioral Economics has changed\nconsiderably over the past few decades as new tools and data sources became available. Real-world case studies illustrate both the opportunities and the limitations that come with applying\nthese ideas about principles of Behavioral Economics in practice, often revealing gaps between theory\nand implementation. Education and public awareness play an important role in principles of Behavioral Economics, since\ninformed individuals and organizations are better equipped to make sound decisions in this area. Looking to the future, experts expect continued innovation in principles of Behavioral Economics, driven\nby advances in technology, shifting societal priorities, and lessons learned from past successes and\nfailures.",
+        "method": "recursive",
+        "word_count": 114,
+        "char_count": 821,
+        "start_word": 206,
+        "end_word": 320,
+        "metadata": {
+          "sentence_count": 4
+        }
+      }
+    ],
+    "semantic": [
+      {
+        "chunk_id": "semantic-0",
+        "text": "Principles of Behavioral Economics\nBehavioral economics combines insights from psychology and economics to explain why people often\nmake decisions that deviate from the predictions of traditional rational choice theory. One central concept is loss aversion, the tendency for people to feel the pain of a loss more intensely\nthan the pleasure of an equivalent gain, which influences decisions in investing, negotiation, and\neveryday choices. Anchoring bias describes how people rely too heavily on the first piece of information encountered\nwhen making decisions, even when that information is arbitrary or irrelevant to the decision at hand.",
+        "method": "semantic",
+        "word_count": 95,
+        "char_count": 641,
+        "start_word": 0,
+        "end_word": 95,
+        "metadata": {
+          "sentence_count": 3,
+          "boundary_threshold": 0.0398
+        }
+      },
+      {
+        "chunk_id": "semantic-1",
+        "text": "Nudge theory, popularized by researchers in this field, suggests that small changes in how choices are\npresented can significantly influence behavior without restricting options, such as automatically\nenrolling employees in retirement savings plans. These insights have influenced public policy design around the world, with governments increasingly\nusing behavioral principles to encourage healthier, more financially responsible choices. Researchers and practitioners in this area continue to debate the best methods for principles of\nBehavioral Economics, with new studies regularly refining earlier assumptions and challenging\nconventional wisdom. From a historical perspective, our understanding of principles of Behavioral Economics has changed\nconsiderably over the past few decades as new tools and data sources became available. Real-world case studies illustrate both the opportunities and the limitations that come with applying\nthese ideas about principles of Behavioral Economics in practice, often revealing gaps between theory\nand implementation. Education and public awareness play an important role in principles of Behavioral Economics, since\ninformed individuals and organizations are better equipped to make sound decisions in this area. Looking to the future, experts expect continued innovation in principles of Behavioral Economics, driven\nby advances in technology, shifting societal priorities, and lessons learned from past successes and\nfailures.",
+        "method": "semantic",
+        "word_count": 198,
+        "char_count": 1473,
+        "start_word": 95,
+        "end_word": 293,
+        "metadata": {
+          "sentence_count": 7,
+          "boundary_threshold": 0.0398
+        }
+      }
+    ]
+  },
+  "stored_path": null,
+  "timings_seconds": {
+    "extraction": 0.0704,
+    "cleaning": 0.0003,
+    "metadata": 0.0062,
+    "deduplication": 0.001,
+    "chunking": {
+      "fixed_size": 0.0001,
+      "recursive": 0.0006,
+      "semantic": 0.0269
+    },
+    "total": 0.1055
+  }
+}

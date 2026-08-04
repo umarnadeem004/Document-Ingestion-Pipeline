@@ -1,0 +1,148 @@
+{
+  "document_id": "b2e883a7-c50d-45f2-825c-2ce01c9bbc3b",
+  "filename": "the_economics_of_housing_markets.html",
+  "extracted_text": "## The Economics of Housing Markets\n\nHousing markets are shaped by the interaction of supply and demand, influenced by factors such as population growth, interest rates, construction costs, and local zoning regulations.\n\nWhen housing supply fails to keep pace with demand, particularly in growing urban areas, prices tend to rise, making affordability a persistent challenge for many prospective homebuyers and renters.\n\nInterest rates set by central banks significantly affect mortgage affordability; lower rates generally reduce monthly payments and can stimulate demand, while higher rates tend to cool the market.\n\nZoning laws and land use regulations can constrain the supply of new housing by limiting density or requiring lengthy approval processes, contributing to housing shortages in many cities.\n\nPolicymakers often debate a range of interventions, from expanding affordable housing programs to reforming zoning laws, in an effort to improve housing accessibility without destabilizing the broader market.\n\nResearchers and practitioners in this area continue to debate the best methods for the Economics of Housing Markets, with new studies regularly refining earlier assumptions and challenging conventional wisdom.\n\nFrom a historical perspective, our understanding of the Economics of Housing Markets has changed considerably over the past few decades as new tools and data sources became available.\n\nReal-world case studies illustrate both the opportunities and the limitations that come with applying these ideas about the Economics of Housing Markets in practice, often revealing gaps between theory and implementation.\n\nEducation and public awareness play an important role in the Economics of Housing Markets, since informed individuals and organizations are better equipped to make sound decisions in this area.\n\nLooking to the future, experts expect continued innovation in the Economics of Housing Markets, driven by advances in technology, shifting societal priorities, and lessons learned from past successes and failures.",
+  "raw_text_preview": "\n## The Economics of Housing Markets\n\n\nHousing markets are shaped by the interaction of supply and demand, influenced by factors such as population growth, interest rates, construction costs, and local zoning regulations.\n\nWhen housing supply fails to keep pace with demand, particularly in growing urban areas, prices tend to rise, making affordability a persistent challenge for many prospective homebuyers and renters.\n\nInterest rates set by central banks significantly affect mortgage affordabili",
+  "metadata": {
+    "document_name": "the_economics_of_housing_markets.html",
+    "file_type": "html",
+    "file_size_bytes": 2216,
+    "file_size_kb": 2.16,
+    "num_pages": null,
+    "word_count": 292,
+    "char_count": 2045,
+    "sentence_count": 10,
+    "language_code": "en",
+    "language_name": "English",
+    "language_confidence": 1.0,
+    "extraction_engine": "beautifulsoup",
+    "is_scanned_document": false,
+    "ocr_confidence": null,
+    "content_hash": "c416f07bef83e8d0216c59ae5b31d3bf4244b6b43b20a48516704b9bb6b8e434",
+    "file_hash": "9307d9ca91ab990001dc529412b179fa298b972b0aa4f99946905f3c5d0265f5",
+    "processed_at": "2026-07-30T05:59:04.310821+00:00",
+    "page_title": "The Economics of Housing Markets",
+    "headings": [
+      "The Economics of Housing Markets"
+    ],
+    "links_count": 0,
+    "document_id": "b2e883a7-c50d-45f2-825c-2ce01c9bbc3b"
+  },
+  "duplicate_check": {
+    "is_duplicate": true,
+    "duplicate_type": "exact_file",
+    "similarity_score": 1.0,
+    "matched_document_id": "b2e883a7-c50d-45f2-825c-2ce01c9bbc3b",
+    "matched_document_name": "the_economics_of_housing_markets.html"
+  },
+  "chunks": {
+    "fixed_size": [
+      {
+        "chunk_id": "fixed-0",
+        "text": "## The Economics of Housing Markets Housing markets are shaped by the interaction of supply and demand, influenced by factors such as population growth, interest rates, construction costs, and local zoning regulations. When housing supply fails to keep pace with demand, particularly in growing urban areas, prices tend to rise, making affordability a persistent challenge for many prospective homebuyers and renters. Interest rates set by central banks significantly affect mortgage affordability; lower rates generally reduce monthly payments and can stimulate demand, while higher rates tend to cool the market. Zoning laws and land use regulations can constrain the supply of new housing by limiting density or requiring lengthy approval processes, contributing to housing shortages in many cities. Policymakers often debate a range of interventions, from expanding affordable housing programs to reforming zoning laws, in an effort to improve housing accessibility without destabilizing the broader market. Researchers and practitioners in this area continue to debate the best methods for the Economics of Housing Markets, with new studies regularly refining earlier assumptions and challenging conventional wisdom. From a historical perspective, our understanding of the Economics of Housing Markets has changed considerably over the past few decades as new tools and data sources",
+        "method": "fixed_size",
+        "word_count": 200,
+        "char_count": 1387,
+        "start_word": 0,
+        "end_word": 200,
+        "metadata": {
+          "overlap_words": 30,
+          "chunk_size_words": 200
+        }
+      },
+      {
+        "chunk_id": "fixed-1",
+        "text": "and challenging conventional wisdom. From a historical perspective, our understanding of the Economics of Housing Markets has changed considerably over the past few decades as new tools and data sources became available. Real-world case studies illustrate both the opportunities and the limitations that come with applying these ideas about the Economics of Housing Markets in practice, often revealing gaps between theory and implementation. Education and public awareness play an important role in the Economics of Housing Markets, since informed individuals and organizations are better equipped to make sound decisions in this area. Looking to the future, experts expect continued innovation in the Economics of Housing Markets, driven by advances in technology, shifting societal priorities, and lessons learned from past successes and failures.",
+        "method": "fixed_size",
+        "word_count": 122,
+        "char_count": 850,
+        "start_word": 170,
+        "end_word": 292,
+        "metadata": {
+          "overlap_words": 30,
+          "chunk_size_words": 200
+        }
+      }
+    ],
+    "recursive": [
+      {
+        "chunk_id": "recursive-0",
+        "text": "## The Economics of Housing Markets Housing markets are shaped by the interaction of supply and demand, influenced by factors such as population growth, interest rates, construction costs, and local zoning regulations. When housing supply fails to keep pace with demand, particularly in growing urban areas, prices tend to rise, making affordability a persistent challenge for many prospective homebuyers and renters. Interest rates set by central banks significantly affect mortgage affordability; lower rates generally reduce monthly payments and can stimulate demand, while higher rates tend to cool the market. Zoning laws and land use regulations can constrain the supply of new housing by limiting density or requiring lengthy approval processes, contributing to housing shortages in many cities. Policymakers often debate a range of interventions, from expanding affordable housing programs to reforming zoning laws, in an effort to improve housing accessibility without destabilizing the broader market. Researchers and practitioners in this area continue to debate the best methods for the Economics of Housing Markets, with new studies regularly refining earlier assumptions and challenging conventional wisdom. From a historical perspective, our understanding of the Economics of Housing Markets has changed considerably over the past few decades as new tools and data sources became available.",
+        "method": "recursive",
+        "word_count": 202,
+        "char_count": 1405,
+        "start_word": 0,
+        "end_word": 202,
+        "metadata": {
+          "sentence_count": 8
+        }
+      },
+      {
+        "chunk_id": "recursive-1",
+        "text": "From a historical perspective, our understanding of the Economics of Housing Markets has changed considerably over the past few decades as new tools and data sources became available. Real-world case studies illustrate both the opportunities and the limitations that come with applying these ideas about the Economics of Housing Markets in practice, often revealing gaps between theory and implementation. Education and public awareness play an important role in the Economics of Housing Markets, since informed individuals and organizations are better equipped to make sound decisions in this area. Looking to the future, experts expect continued innovation in the Economics of Housing Markets, driven by advances in technology, shifting societal priorities, and lessons learned from past successes and failures.",
+        "method": "recursive",
+        "word_count": 118,
+        "char_count": 813,
+        "start_word": 202,
+        "end_word": 320,
+        "metadata": {
+          "sentence_count": 4
+        }
+      }
+    ],
+    "semantic": [
+      {
+        "chunk_id": "semantic-0",
+        "text": "## The Economics of Housing Markets Housing markets are shaped by the interaction of supply and demand, influenced by factors such as population growth, interest rates, construction costs, and local zoning regulations. When housing supply fails to keep pace with demand, particularly in growing urban areas, prices tend to rise, making affordability a persistent challenge for many prospective homebuyers and renters. Interest rates set by central banks significantly affect mortgage affordability; lower rates generally reduce monthly payments and can stimulate demand, while higher rates tend to cool the market.",
+        "method": "semantic",
+        "word_count": 89,
+        "char_count": 614,
+        "start_word": 0,
+        "end_word": 89,
+        "metadata": {
+          "sentence_count": 4,
+          "boundary_threshold": 0.0502
+        }
+      },
+      {
+        "chunk_id": "semantic-1",
+        "text": "Zoning laws and land use regulations can constrain the supply of new housing by limiting density or requiring lengthy approval processes, contributing to housing shortages in many cities. Policymakers often debate a range of interventions, from expanding affordable housing programs to reforming zoning laws, in an effort to improve housing accessibility without destabilizing the broader market. Researchers and practitioners in this area continue to debate the best methods for the Economics of Housing Markets, with new studies regularly refining earlier assumptions and challenging conventional wisdom. From a historical perspective, our understanding of the Economics of Housing Markets has changed considerably over the past few decades as new tools and data sources became available. Real-world case studies illustrate both the opportunities and the limitations that come with applying these ideas about the Economics of Housing Markets in practice, often revealing gaps between theory and implementation.",
+        "method": "semantic",
+        "word_count": 144,
+        "char_count": 1012,
+        "start_word": 89,
+        "end_word": 233,
+        "metadata": {
+          "sentence_count": 5,
+          "boundary_threshold": 0.0502
+        }
+      },
+      {
+        "chunk_id": "semantic-2",
+        "text": "Education and public awareness play an important role in the Economics of Housing Markets, since informed individuals and organizations are better equipped to make sound decisions in this area. Looking to the future, experts expect continued innovation in the Economics of Housing Markets, driven by advances in technology, shifting societal priorities, and lessons learned from past successes and failures.",
+        "method": "semantic",
+        "word_count": 59,
+        "char_count": 407,
+        "start_word": 233,
+        "end_word": 292,
+        "metadata": {
+          "sentence_count": 2,
+          "boundary_threshold": 0.0502
+        }
+      }
+    ]
+  },
+  "stored_path": null,
+  "timings_seconds": {
+    "extraction": 0.0047,
+    "cleaning": 0.0003,
+    "metadata": 0.0073,
+    "deduplication": 0.0008,
+    "chunking": {
+      "fixed_size": 0.0,
+      "recursive": 0.0002,
+      "semantic": 0.0083
+    },
+    "total": 0.0216
+  }
+}

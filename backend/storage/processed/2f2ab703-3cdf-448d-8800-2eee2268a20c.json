@@ -1,0 +1,143 @@
+{
+  "document_id": "2f2ab703-3cdf-448d-8800-2eee2268a20c",
+  "filename": "fundamentals_of_color_theory.pdf",
+  "extracted_text": "Fundamentals of Color Theory\nColor theory is the study of how colors interact, combine, and influence human perception, forming a\nfoundational framework used across art, design, and visual communication.\nThe color wheel organizes colors based on their relationships, distinguishing between primary colors,\nsecondary colors formed by mixing primaries, and complementary colors that sit opposite one another.\nWarm colors, such as red, orange, and yellow, tend to evoke energy and excitement, while cool colors,\nsuch as blue and green, are often associated with calmness and tranquility.\nContrast and harmony are key considerations in effective design; using complementary colors can\ncreate visual interest, while analogous colors positioned near each other on the wheel produce a more\ncohesive look.\nCultural context also shapes color perception, as the same color can carry different meanings and\nemotional associations across different societies and traditions.\nResearchers and practitioners in this area continue to debate the best methods for fundamentals of\nColor Theory, with new studies regularly refining earlier assumptions and challenging conventional\nwisdom.\nFrom a historical perspective, our understanding of fundamentals of Color Theory has changed\nconsiderably over the past few decades as new tools and data sources became available.\nReal-world case studies illustrate both the opportunities and the limitations that come with applying\nthese ideas about fundamentals of Color Theory in practice, often revealing gaps between theory and\nimplementation.\nEducation and public awareness play an important role in fundamentals of Color Theory, since\ninformed individuals and organizations are better equipped to make sound decisions in this area.\nLooking to the future, experts expect continued innovation in fundamentals of Color Theory, driven by\nadvances in technology, shifting societal priorities, and lessons learned from past successes and\nfailures.",
+  "raw_text_preview": "Fundamentals of Color Theory\nColor theory is the study of how colors interact, combine, and influence human perception, forming a\nfoundational framework used across art, design, and visual communication.\nThe color wheel organizes colors based on their relationships, distinguishing between primary colors,\nsecondary colors formed by mixing primaries, and complementary colors that sit opposite one another.\nWarm colors, such as red, orange, and yellow, tend to evoke energy and excitement, while cool",
+  "metadata": {
+    "document_name": "fundamentals_of_color_theory.pdf",
+    "file_type": "pdf",
+    "file_size_bytes": 2943,
+    "file_size_kb": 2.87,
+    "num_pages": 1,
+    "word_count": 280,
+    "char_count": 1965,
+    "sentence_count": 10,
+    "language_code": "en",
+    "language_name": "English",
+    "language_confidence": 1.0,
+    "extraction_engine": "pdfplumber",
+    "is_scanned_document": false,
+    "ocr_confidence": null,
+    "content_hash": "5dffe5330ff6e7bf83f9fe62ae369ff63e4a13c971f6d105e0999964dbbb5ce2",
+    "file_hash": "3a927f5c8eae57727bb126e9a15d4b716864f8085645f25d773c74890dac65f4",
+    "processed_at": "2026-07-30T05:58:27.301702+00:00",
+    "document_id": "2f2ab703-3cdf-448d-8800-2eee2268a20c"
+  },
+  "duplicate_check": {
+    "is_duplicate": true,
+    "duplicate_type": "exact_file",
+    "similarity_score": 1.0,
+    "matched_document_id": "2f2ab703-3cdf-448d-8800-2eee2268a20c",
+    "matched_document_name": "fundamentals_of_color_theory.pdf"
+  },
+  "chunks": {
+    "fixed_size": [
+      {
+        "chunk_id": "fixed-0",
+        "text": "Fundamentals of Color Theory Color theory is the study of how colors interact, combine, and influence human perception, forming a foundational framework used across art, design, and visual communication. The color wheel organizes colors based on their relationships, distinguishing between primary colors, secondary colors formed by mixing primaries, and complementary colors that sit opposite one another. Warm colors, such as red, orange, and yellow, tend to evoke energy and excitement, while cool colors, such as blue and green, are often associated with calmness and tranquility. Contrast and harmony are key considerations in effective design; using complementary colors can create visual interest, while analogous colors positioned near each other on the wheel produce a more cohesive look. Cultural context also shapes color perception, as the same color can carry different meanings and emotional associations across different societies and traditions. Researchers and practitioners in this area continue to debate the best methods for fundamentals of Color Theory, with new studies regularly refining earlier assumptions and challenging conventional wisdom. From a historical perspective, our understanding of fundamentals of Color Theory has changed considerably over the past few decades as new tools and data sources became available. Real-world case studies illustrate both the opportunities",
+        "method": "fixed_size",
+        "word_count": 200,
+        "char_count": 1405,
+        "start_word": 0,
+        "end_word": 200,
+        "metadata": {
+          "overlap_words": 30,
+          "chunk_size_words": 200
+        }
+      },
+      {
+        "chunk_id": "fixed-1",
+        "text": "our understanding of fundamentals of Color Theory has changed considerably over the past few decades as new tools and data sources became available. Real-world case studies illustrate both the opportunities and the limitations that come with applying these ideas about fundamentals of Color Theory in practice, often revealing gaps between theory and implementation. Education and public awareness play an important role in fundamentals of Color Theory, since informed individuals and organizations are better equipped to make sound decisions in this area. Looking to the future, experts expect continued innovation in fundamentals of Color Theory, driven by advances in technology, shifting societal priorities, and lessons learned from past successes and failures.",
+        "method": "fixed_size",
+        "word_count": 110,
+        "char_count": 766,
+        "start_word": 170,
+        "end_word": 280,
+        "metadata": {
+          "overlap_words": 30,
+          "chunk_size_words": 200
+        }
+      }
+    ],
+    "recursive": [
+      {
+        "chunk_id": "recursive-0",
+        "text": "Fundamentals of Color Theory\nColor theory is the study of how colors interact, combine, and influence human perception, forming a\nfoundational framework used across art, design, and visual communication. The color wheel organizes colors based on their relationships, distinguishing between primary colors,\nsecondary colors formed by mixing primaries, and complementary colors that sit opposite one another. Warm colors, such as red, orange, and yellow, tend to evoke energy and excitement, while cool colors,\nsuch as blue and green, are often associated with calmness and tranquility. Contrast and harmony are key considerations in effective design; using complementary colors can\ncreate visual interest, while analogous colors positioned near each other on the wheel produce a more\ncohesive look. Cultural context also shapes color perception, as the same color can carry different meanings and\nemotional associations across different societies and traditions. Researchers and practitioners in this area continue to debate the best methods for fundamentals of\nColor Theory, with new studies regularly refining earlier assumptions and challenging conventional\nwisdom. From a historical perspective, our understanding of fundamentals of Color Theory has changed\nconsiderably over the past few decades as new tools and data sources became available. Real-world case studies illustrate both the opportunities and the limitations that come with applying\nthese ideas about fundamentals of Color Theory in practice, often revealing gaps between theory and\nimplementation.",
+        "method": "recursive",
+        "word_count": 223,
+        "char_count": 1565,
+        "start_word": 0,
+        "end_word": 223,
+        "metadata": {
+          "sentence_count": 8
+        }
+      },
+      {
+        "chunk_id": "recursive-1",
+        "text": "Real-world case studies illustrate both the opportunities and the limitations that come with applying\nthese ideas about fundamentals of Color Theory in practice, often revealing gaps between theory and\nimplementation. Education and public awareness play an important role in fundamentals of Color Theory, since\ninformed individuals and organizations are better equipped to make sound decisions in this area. Looking to the future, experts expect continued innovation in fundamentals of Color Theory, driven by\nadvances in technology, shifting societal priorities, and lessons learned from past successes and\nfailures.",
+        "method": "recursive",
+        "word_count": 87,
+        "char_count": 617,
+        "start_word": 223,
+        "end_word": 310,
+        "metadata": {
+          "sentence_count": 3
+        }
+      }
+    ],
+    "semantic": [
+      {
+        "chunk_id": "semantic-0",
+        "text": "Fundamentals of Color Theory\nColor theory is the study of how colors interact, combine, and influence human perception, forming a\nfoundational framework used across art, design, and visual communication. The color wheel organizes colors based on their relationships, distinguishing between primary colors,\nsecondary colors formed by mixing primaries, and complementary colors that sit opposite one another. Warm colors, such as red, orange, and yellow, tend to evoke energy and excitement, while cool colors,\nsuch as blue and green, are often associated with calmness and tranquility. Contrast and harmony are key considerations in effective design; using complementary colors can\ncreate visual interest, while analogous colors positioned near each other on the wheel produce a more\ncohesive look.",
+        "method": "semantic",
+        "word_count": 116,
+        "char_count": 797,
+        "start_word": 0,
+        "end_word": 116,
+        "metadata": {
+          "sentence_count": 4,
+          "boundary_threshold": 0.0557
+        }
+      },
+      {
+        "chunk_id": "semantic-1",
+        "text": "Cultural context also shapes color perception, as the same color can carry different meanings and\nemotional associations across different societies and traditions. Researchers and practitioners in this area continue to debate the best methods for fundamentals of\nColor Theory, with new studies regularly refining earlier assumptions and challenging conventional\nwisdom. From a historical perspective, our understanding of fundamentals of Color Theory has changed\nconsiderably over the past few decades as new tools and data sources became available. Real-world case studies illustrate both the opportunities and the limitations that come with applying\nthese ideas about fundamentals of Color Theory in practice, often revealing gaps between theory and\nimplementation. Education and public awareness play an important role in fundamentals of Color Theory, since\ninformed individuals and organizations are better equipped to make sound decisions in this area.",
+        "method": "semantic",
+        "word_count": 135,
+        "char_count": 957,
+        "start_word": 116,
+        "end_word": 251,
+        "metadata": {
+          "sentence_count": 5,
+          "boundary_threshold": 0.0557
+        }
+      },
+      {
+        "chunk_id": "semantic-2",
+        "text": "Looking to the future, experts expect continued innovation in fundamentals of Color Theory, driven by\nadvances in technology, shifting societal priorities, and lessons learned from past successes and\nfailures.",
+        "method": "semantic",
+        "word_count": 29,
+        "char_count": 209,
+        "start_word": 251,
+        "end_word": 280,
+        "metadata": {
+          "sentence_count": 1,
+          "boundary_threshold": 0.0557
+        }
+      }
+    ]
+  },
+  "stored_path": null,
+  "timings_seconds": {
+    "extraction": 0.1059,
+    "cleaning": 0.0003,
+    "metadata": 0.0064,
+    "deduplication": 0.0008,
+    "chunking": {
+      "fixed_size": 0.0001,
+      "recursive": 0.0003,
+      "semantic": 0.0077
+    },
+    "total": 0.1215
+  }
+}

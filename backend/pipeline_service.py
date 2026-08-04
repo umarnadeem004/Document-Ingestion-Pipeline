@@ -25,6 +25,8 @@ SUPPORTED_EXTENSIONS = {".pdf", ".docx", ".html", ".htm", ".png", ".jpg", ".jpeg
 VALID_CHUNK_STRATEGIES = {"fixed_size", "recursive", "semantic"}
 MAX_FILE_SIZE_MB = 50
 UPLOADS_DIR = os.path.join(os.path.dirname(__file__), "storage", "uploads")
+PROCESSED_DIR = os.path.join(os.path.dirname(__file__), "storage", "processed")
+
 
 
 def save_upload(document_id: str, filename: str, file_bytes: bytes) -> str:
@@ -211,7 +213,7 @@ def process_document(
 
     total_time = time.perf_counter() - start_time
 
-    return {
+    res_dict = {
         "document_id": document_id,
         "filename": filename,
         "extracted_text": cleaned,
@@ -229,3 +231,12 @@ def process_document(
             "total": round(total_time, 4),
         },
     }
+
+    if save_file:
+        import json
+        os.makedirs(PROCESSED_DIR, exist_ok=True)
+        processed_path = os.path.join(PROCESSED_DIR, f"{document_id}.json")
+        with open(processed_path, "w", encoding="utf-8") as fp:
+            json.dump(res_dict, fp, indent=2, ensure_ascii=False)
+
+    return res_dict

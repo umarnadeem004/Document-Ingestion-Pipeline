@@ -25,40 +25,46 @@ def _get_embedder():
 def _generate_answer(
     query: str,
     contexts: List[RetrievedChunk],
-    citations,
+    citations: List[Citation],
     chat_history: Optional[List[Dict[str, str]]] = None,
-) -> Tuple[Optional[str], Optional[str]]:
+) -> Tuple[Optional[str], List[Citation], Optional[str]]:
     """
-    Returns (answer, answer_error).
+    Returns (answer, used_citations, answer_error).
     answer_error is set when synthesis was requested but LLM failed or key is missing.
     """
+    import re
     from .llm_client import get_llm_client
-
-    if not contexts:
-        return _fallback_answer(query, contexts, citations), None
 
     client, model, provider = get_llm_client()
     if client is None:
         return (
             _fallback_answer(query, contexts, citations),
+            citations,
             "No LLM API key set (GROQ_API_KEY / OPENAI_API_KEY / XAI_API_KEY) — showing retrieved excerpts instead.",
         )
 
-    try:
+    context_block = ""
+    if contexts:
         context_block = "\n\n".join(
             f"[{i}] ({c.chunk.document_name}) {c.chunk.text[:800]}"
             for i, c in enumerate(contexts, start=1)
         )
+
+    try:
+        system_content = (
+            "You are a strict, context-bound assistant in a multi-turn chat. "
+            "You must answer the user's questions ONLY using the document context provided below. "
+            "If the document context does not contain the answer, or if no context is provided, "
+            "you must ONLY reply exactly with: \"I don't have context of this if you would like to ask something else let me know.\" "
+            "Do not explain what the provided context was about, do not apologize, and do not use your general knowledge. "
+            "When you do answer using the context, cite sources using [1], [2], etc. "
+            "Remember what the user asked before and stay consistent. "
+            "Reply in the same language the user used when possible."
+        )
         messages: List[Dict[str, str]] = [
             {
                 "role": "system",
-                "content": (
-                    "You are a helpful document assistant in a multi-turn chat. "
-                    "Answer using the provided document context and earlier conversation. "
-                    "Remember what the user asked before and stay consistent. "
-                    "Cite sources using [1], [2], etc. If unsure, say you don't know. "
-                    "Reply in the same language the user used when possible."
-                ),
+                "content": system_content,
             }
         ]
         # Keep recent turns so follow-ups like "tell me more" make sense.
@@ -68,13 +74,14 @@ def _generate_answer(
             if role in ("user", "assistant") and content:
                 messages.append({"role": role, "content": content[:2000]})
 
+        user_content = f"Question: {query}\n\n"
+        if context_block:
+            user_content += f"Document context:\n{context_block}"
+
         messages.append(
             {
                 "role": "user",
-                "content": (
-                    f"Question: {query}\n\n"
-                    f"Document context:\n{context_block}"
-                ),
+                "content": user_content,
             }
         )
         response = client.chat.completions.create(
@@ -84,12 +91,22 @@ def _generate_answer(
             max_tokens=500,
         )
         answer = (response.choices[0].message.content or "").strip()
-        return format_answer_with_citations(answer, citations), None
+        
+        # Only keep citations explicitly cited in the text
+        used_citations = []
+        for c in citations:
+            if re.search(re.escape(c.citation_id), answer):
+                used_citations.append(c)
+
+        formatted = format_answer_with_citations(answer, used_citations)
+        return formatted, used_citations, None
     except Exception as exc:
         return (
             _fallback_answer(query, contexts, citations),
+            citations,
             f"LLM answer failed via {provider} ({type(exc).__name__}: {exc}). Showing retrieved excerpts instead.",
         )
+
 
 
 def _resolve_followup_query(
@@ -282,7 +299,7 @@ def run_rag_query(
     t0 = time.perf_counter()
     citations = generate_citations(rewritten, final_contexts)
     if generate_answer:
-        answer, answer_error = _generate_answer(
+        answer, citations, answer_error = _generate_answer(
             query,
             final_contexts,
             citations,

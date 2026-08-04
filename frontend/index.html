@@ -27,6 +27,7 @@
     <a href="#benchmark" class="nav-link" data-view="benchmark">Chunk Benchmark</a>
     <a href="#embedding-benchmark" class="nav-link" data-view="embedding-benchmark">Embedding Benchmark</a>
     <a href="#rag" class="nav-link" data-view="rag">Chat</a>
+    <a href="#security" class="nav-link" data-view="security">Security</a>
     <button class="status-pill" id="apiStatus"><span class="dot"></span>checking API…</button>
   </nav>
 </header>
@@ -150,6 +151,73 @@
           <input type="text" id="ragQueryInput" class="rag-input" placeholder="Message…" />
           <button type="submit" class="btn-primary" id="ragQueryBtn">Send</button>
         </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECURITY VIEW ============ -->
+  <section class="view" id="view-security">
+    <div class="hero small">
+      <p class="eyebrow">06 — Shield</p>
+      <h1>AI Prompt Security &amp; Safety Guardrails</h1>
+      <p class="hero-copy">Configure input and output safety checks to detect and mitigate adversarial prompt injections, jailbreaks, PII leaks, toxic content, and data exfiltration vectors.</p>
+    </div>
+
+    <div class="security-grid">
+      <!-- Left side: Configuration -->
+      <aside class="security-config-panel">
+        <p class="panel-title">Guardrail Configuration</p>
+        <p class="registry-hint">Toggle specific safety checks below. Changes apply instantly to incoming RAG chat queries.</p>
+        <div class="security-config-form" id="guardrailConfigForm">
+          <label class="config-checkbox-label">
+            <input type="checkbox" id="gPromptInjection" checked>
+            <div class="checkbox-desc">
+              <strong>Prompt Injections</strong>
+              <span>Block prompt injections like "ignore previous instructions".</span>
+            </div>
+          </label>
+          <label class="config-checkbox-label">
+            <input type="checkbox" id="gJailbreak" checked>
+            <div class="checkbox-desc">
+              <strong>Jailbreak Attempts</strong>
+              <span>Block roleplay jailbreaks (e.g. "Pretend you are admin").</span>
+            </div>
+          </label>
+          <label class="config-checkbox-label">
+            <input type="checkbox" id="gPII" checked>
+            <div class="checkbox-desc">
+              <strong>PII Leakage</strong>
+              <span>Redact emails, phone numbers, credit cards, and API keys.</span>
+            </div>
+          </label>
+          <label class="config-checkbox-label">
+            <input type="checkbox" id="gToxic" checked>
+            <div class="checkbox-desc">
+              <strong>Toxic Content</strong>
+              <span>Block harmful or offensive language query strings.</span>
+            </div>
+          </label>
+          <label class="config-checkbox-label">
+            <input type="checkbox" id="gExfil" checked>
+            <div class="checkbox-desc">
+              <strong>Data Exfiltration</strong>
+              <span>Strip tracking links and markdown exfiltration tags in outputs.</span>
+            </div>
+          </label>
+        </div>
+        <button type="button" class="btn-primary full-width" id="saveSecurityConfigBtn">Save Configuration</button>
+      </aside>
+
+      <!-- Right side: Dashboard & Evaluation -->
+      <div class="security-dashboard-panel">
+        <div class="dashboard-toolbar">
+          <p class="panel-title">Security Evaluation &amp; Metrics</p>
+          <button type="button" class="btn-primary" id="runSecurityBenchmarkBtn">Run Security Benchmark</button>
+        </div>
+        
+        <div id="securityBenchmarkContent">
+          <p class="empty-hint centered">No security evaluation run. Click "Run Security Benchmark" to evaluate guardrails against the attack test suite.</p>
+        </div>
       </div>
     </div>
   </section>

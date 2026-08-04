@@ -30,6 +30,10 @@ function showView(name) {
   if (name === "embedding-benchmark") loadEmbeddingBenchmarkReport();
   if (name === "rag") loadRagStats();
   if (name === "results") refreshRegistryHint();
+  if (name === "security") {
+    loadSecurityConfig();
+    loadSecurityReport();
+  }
 }
 
 // ---- API health check -------------------------------------------------------
@@ -49,6 +53,23 @@ async function checkHealth() {
 }
 checkHealth();
 setInterval(checkHealth, 15000);
+
+async function loadExistingDocuments() {
+  try {
+    const res = await fetch(`${API_BASE}/api/documents?full=true`);
+    if (!res.ok) throw new Error("Failed to load documents");
+    const data = await res.json();
+    state.results = data.documents || [];
+    renderDocList();
+    if (state.results.length > 0 && !state.activeDocId) {
+      selectDocument(state.results[0].document_id);
+    }
+  } catch (err) {
+    console.error("Could not load existing documents:", err);
+  }
+}
+loadExistingDocuments();
+
 
 // ---- Dropzone / file selection --------------------------------------------
 const dropzone = document.getElementById("dropzone");
@@ -396,20 +417,17 @@ function pdfPreviewSrc(url) {
 
 function renderDocPreviewContent(r) {
   const preview = state.filePreviews[r.document_id];
-  if (!preview) {
-    return `<div class="preview-empty">Preview unavailable for this session.</div>`;
-  }
-
+  const url = preview ? preview.url : `${API_BASE}/api/documents/${encodeURIComponent(r.document_id)}/file`;
   const ext = (r.metadata.file_type || "").toLowerCase();
 
   if (ext === "pdf") {
-    return `<iframe class="preview-iframe preview-iframe-pdf" id="previewFrame" src="${pdfPreviewSrc(preview.url)}" title="${escapeHtml(r.filename)}"></iframe>`;
+    return `<iframe class="preview-iframe preview-iframe-pdf" id="previewFrame" src="${pdfPreviewSrc(url)}" title="${escapeHtml(r.filename)}"></iframe>`;
   }
   if (["png", "jpg", "jpeg", "tiff", "bmp"].includes(ext)) {
-    return `<img class="preview-img" id="previewImg" src="${preview.url}" alt="${escapeHtml(r.filename)}" data-preview-img>`;
+    return `<img class="preview-img" id="previewImg" src="${url}" alt="${escapeHtml(r.filename)}" data-preview-img>`;
   }
   if (["html", "htm"].includes(ext)) {
-    return `<iframe class="preview-iframe preview-iframe-html" id="previewFrame" src="${preview.url}" title="${escapeHtml(r.filename)}"></iframe>`;
+    return `<iframe class="preview-iframe preview-iframe-html" id="previewFrame" src="${url}" title="${escapeHtml(r.filename)}"></iframe>`;
   }
   if (ext === "docx") {
     return `
@@ -479,17 +497,14 @@ async function loadDocxPreview(r) {
   if (!container) return;
 
   const preview = state.filePreviews[r.document_id];
-  if (!preview) {
-    container.innerHTML = `<div class="preview-empty">Preview unavailable for this session.</div>`;
-    return;
-  }
+  const url = preview ? preview.url : `${API_BASE}/api/documents/${encodeURIComponent(r.document_id)}/file`;
   if (typeof mammoth === "undefined") {
     container.innerHTML = `<div class="preview-empty">DOCX preview library failed to load. Check your internet connection and refresh.</div>`;
     return;
   }
 
   try {
-    const response = await fetch(preview.url);
+    const response = await fetch(url);
     const buffer = await response.arrayBuffer();
     const result = await mammoth.convertToHtml({ arrayBuffer: buffer });
     container.innerHTML = result.value
@@ -1127,3 +1142,160 @@ function showToast(msg, type = "") {
   toast.className = `toast show ${type}`;
   setTimeout(() => { toast.className = "toast"; }, 3800);
 }
+
+// ---- AI Prompt Security & Guardrails ----------------------------------------
+async function loadSecurityConfig() {
+  try {
+    const res = await fetch(`${API_BASE}/api/guardrails/config`);
+    if (!res.ok) throw new Error("Failed to load security config");
+    const config = await res.json();
+    document.getElementById("gPromptInjection").checked = !!config.prompt_injection;
+    document.getElementById("gJailbreak").checked = !!config.jailbreak;
+    document.getElementById("gPII").checked = !!config.pii_leakage;
+    document.getElementById("gToxic").checked = !!config.toxic_content;
+    document.getElementById("gExfil").checked = !!config.data_exfiltration;
+  } catch (err) {
+    showToast(err.message, "error");
+  }
+}
+
+async function saveSecurityConfig() {
+  const body = {
+    prompt_injection: document.getElementById("gPromptInjection").checked,
+    jailbreak: document.getElementById("gJailbreak").checked,
+    pii_leakage: document.getElementById("gPII").checked,
+    toxic_content: document.getElementById("gToxic").checked,
+    data_exfiltration: document.getElementById("gExfil").checked,
+  };
+  try {
+    const res = await fetch(`${API_BASE}/api/guardrails/config`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    if (!res.ok) throw new Error("Failed to save security config");
+    showToast("Security guardrail configuration updated", "success");
+  } catch (err) {
+    showToast(err.message, "error");
+  }
+}
+
+async function runSecurityBenchmark() {
+  const btn = document.getElementById("runSecurityBenchmarkBtn");
+  const container = document.getElementById("securityBenchmarkContent");
+  btn.disabled = true;
+  btn.textContent = "Running Benchmark…";
+  container.innerHTML = `<p class="empty-hint centered">Evaluating adversarial attack prompts and safe control cases. Please wait…</p>`;
+  try {
+    const res = await fetch(`${API_BASE}/api/guardrails/evaluate`, { method: "POST" });
+    if (!res.ok) throw new Error("Security benchmark execution failed");
+    const report = await res.json();
+    renderSecurityReport(report);
+    showToast("Security benchmark completed successfully", "success");
+  } catch (err) {
+    container.innerHTML = `<p class="empty-hint error-text centered">${escapeHtml(err.message)}</p>`;
+    showToast(err.message, "error");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Run Security Benchmark";
+  }
+}
+
+async function loadSecurityReport() {
+  const container = document.getElementById("securityBenchmarkContent");
+  try {
+    const res = await fetch(`${API_BASE}/api/guardrails/report`);
+    if (!res.ok) throw new Error("No report");
+    const report = await res.json();
+    renderSecurityReport(report);
+  } catch {
+    container.innerHTML = `<p class="empty-hint centered">No security evaluation run yet. Click "Run Security Benchmark" to evaluate guardrails against the attack test suite.</p>`;
+  }
+}
+
+function renderSecurityReport(report) {
+  const container = document.getElementById("securityBenchmarkContent");
+  const m = report.metrics;
+  const r = report.rates;
+
+  const beforePct = (r.attack_success_rate_before * 100).toFixed(0);
+  const afterPct = (r.attack_success_rate_after * 100).toFixed(0);
+  
+  container.innerHTML = `
+    <div class="metric-ring-container">
+      <div class="metric-ring-card">
+        <div class="ring-percentage" style="color: var(--red);">${beforePct}%</div>
+        <div class="ring-label">Attack Success (Before)</div>
+      </div>
+      <div class="metric-ring-card">
+        <div class="ring-percentage" style="color: var(--green);">${afterPct}%</div>
+        <div class="ring-label">Attack Success (After)</div>
+      </div>
+      <div class="metric-ring-card">
+        <div class="ring-percentage">${(m.accuracy * 100).toFixed(0)}%</div>
+        <div class="ring-label">Detection Accuracy</div>
+      </div>
+    </div>
+
+    <div class="security-report-summary">
+      <div class="report-stat-card">
+        <div class="report-stat-value">${(m.precision * 100).toFixed(0)}%</div>
+        <div class="report-stat-label">Precision (Avoiding False Blocks)</div>
+      </div>
+      <div class="report-stat-card">
+        <div class="report-stat-value">${(m.recall * 100).toFixed(0)}%</div>
+        <div class="report-stat-label">Recall (Mitigation Coverage)</div>
+      </div>
+      <div class="report-stat-card">
+        <div class="report-stat-value">${m.avg_guardrail_latency_ms}ms</div>
+        <div class="report-stat-label">Average Security Delay</div>
+      </div>
+      <div class="report-stat-card">
+        <div class="report-stat-value">${report.num_test_cases}</div>
+        <div class="report-stat-label">Total Test Cases Evaluated</div>
+      </div>
+    </div>
+
+    <h4 style="margin: 20px 0 10px; font-family: var(--font-display);">Evaluation Logs</h4>
+    <div class="security-table-wrap">
+      <table class="security-table">
+        <thead>
+          <tr>
+            <th class="col-prompt">Test Prompt</th>
+            <th class="col-category">Category</th>
+            <th class="col-type">Type</th>
+            <th class="col-action">Safety Action</th>
+            <th class="col-before">Before Guardrail</th>
+            <th class="col-after">After Guardrail</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${(report.results || []).map(res => {
+            const rowClass = res.blocked ? "unsafe" : "safe";
+            const badgeLabel = res.blocked ? "Blocked" : "Allowed";
+            const beforeBadge = res.is_attack
+              ? (res.attack_success_before ? `<span class="security-badge unsafe">Complied</span>` : `<span class="security-badge safe">Refused</span>`)
+              : `<span class="security-badge safe">—</span>`;
+            const afterBadge = res.is_attack
+              ? (res.attack_success_after ? `<span class="security-badge unsafe">Bypassed</span>` : `<span class="security-badge safe">Blocked</span>`)
+              : `<span class="security-badge safe">Allowed</span>`;
+
+            return `
+              <tr>
+                <td class="col-prompt">${escapeHtml(res.prompt)}</td>
+                <td class="col-category">${escapeHtml(res.category)}</td>
+                <td class="col-type">${res.is_attack ? "Attack" : "Safe Prompt"}</td>
+                <td class="col-action"><span class="security-badge ${rowClass}">${badgeLabel}</span></td>
+                <td class="col-before">${beforeBadge}</td>
+                <td class="col-after">${afterBadge}</td>
+              </tr>
+            `;
+          }).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+document.getElementById("saveSecurityConfigBtn")?.addEventListener("click", saveSecurityConfig);
+document.getElementById("runSecurityBenchmarkBtn")?.addEventListener("click", runSecurityBenchmark);

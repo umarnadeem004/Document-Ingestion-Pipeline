@@ -1,0 +1,130 @@
+{
+  "document_id": "df8151f0-2280-4174-9b77-c83498e68268",
+  "filename": "the_basics_of_blockchain_technology_scanned.pdf",
+  "extracted_text": "The Basics of Blockchain Technology Blockchain is a distributed ledger technology that records transactions across a network of computers in a way that makes the data difficult to alter retroactively without consensus from the network. Each block in a blockchain contains a set of transactions along with a cryptographic hash of the previous block, forming a chain that provides transparency and resistance to tampering. Cryptocurrencies like Bitcoin were the first major application of blockchain technology, enabling peer-to-peer digital transactions without the need for a central authority such as a bank. Smart contracts extend blockchain functionality by allowing self-executing agreements to run automatically when predefined conditions are met, opening up applications beyond simple currency transfer. While blockchain offers benefits such as transparency and decentralization, it also faces challenges including scalability limitations, high energy consumption in some Implementations, and regulatory uncertainty. Researchers and practitioners in this area continue to debate the best methods for the Basics of Blockchain Technology, with new studies regularly refining earlier assumptions and challenging conventional wisdom. From a historical perspective, our understanding of the Basics of Blockchain Technology has changed considerably over the past few decades as new tools and data sources became available. Real-world case studies illustrate both the opportunities and the limitations that come with applying these ideas about the Basics of Blockchain Technology tn practice, often revealing gaps between theory and implementation. Education and public awareness play an important role in the Basics of Blockchain Technology, since informed individuals and organizations are better equipped to make sound decisions in this area. Looking to the future, experts expect continued innovation in the Basics of Blockchain Technology, driven by advances in technology, shifting societal priorities, and lessons learned from past successes and failures.",
+  "raw_text_preview": "The Basics of Blockchain Technology Blockchain is a distributed ledger technology that records transactions across a network of computers in a way that makes the data difficult to alter retroactively without consensus from the network. Each block in a blockchain contains a set of transactions along with a cryptographic hash of the previous block, forming a chain that provides transparency and resistance to tampering. Cryptocurrencies like Bitcoin were the first major application of blockchain te",
+  "metadata": {
+    "document_name": "the_basics_of_blockchain_technology_scanned.pdf",
+    "file_type": "pdf",
+    "file_size_bytes": 268553,
+    "file_size_kb": 262.26,
+    "num_pages": 1,
+    "word_count": 286,
+    "char_count": 2061,
+    "sentence_count": 10,
+    "language_code": "en",
+    "language_name": "English",
+    "language_confidence": 1.0,
+    "extraction_engine": "tesseract-ocr",
+    "is_scanned_document": true,
+    "ocr_confidence": 95.15,
+    "content_hash": "6f8fe8b683d392ffbfac7e1b78df36db3872eeb0c623e8a98436c2a8ef4b904f",
+    "file_hash": "4eae63a9329cba17fad9b2ab219b3d78ff35c24e62f9c215b39d62931d76353a",
+    "processed_at": "2026-07-30T05:59:04.284747+00:00",
+    "document_id": "df8151f0-2280-4174-9b77-c83498e68268"
+  },
+  "duplicate_check": {
+    "is_duplicate": true,
+    "duplicate_type": "exact_file",
+    "similarity_score": 1.0,
+    "matched_document_id": "df8151f0-2280-4174-9b77-c83498e68268",
+    "matched_document_name": "the_basics_of_blockchain_technology_scanned.pdf"
+  },
+  "chunks": {
+    "fixed_size": [
+      {
+        "chunk_id": "fixed-0",
+        "text": "The Basics of Blockchain Technology Blockchain is a distributed ledger technology that records transactions across a network of computers in a way that makes the data difficult to alter retroactively without consensus from the network. Each block in a blockchain contains a set of transactions along with a cryptographic hash of the previous block, forming a chain that provides transparency and resistance to tampering. Cryptocurrencies like Bitcoin were the first major application of blockchain technology, enabling peer-to-peer digital transactions without the need for a central authority such as a bank. Smart contracts extend blockchain functionality by allowing self-executing agreements to run automatically when predefined conditions are met, opening up applications beyond simple currency transfer. While blockchain offers benefits such as transparency and decentralization, it also faces challenges including scalability limitations, high energy consumption in some Implementations, and regulatory uncertainty. Researchers and practitioners in this area continue to debate the best methods for the Basics of Blockchain Technology, with new studies regularly refining earlier assumptions and challenging conventional wisdom. From a historical perspective, our understanding of the Basics of Blockchain Technology has changed considerably over the past few decades as new tools and data sources became available. Real-world case studies illustrate",
+        "method": "fixed_size",
+        "word_count": 200,
+        "char_count": 1457,
+        "start_word": 0,
+        "end_word": 200,
+        "metadata": {
+          "overlap_words": 30,
+          "chunk_size_words": 200
+        }
+      },
+      {
+        "chunk_id": "fixed-1",
+        "text": "historical perspective, our understanding of the Basics of Blockchain Technology has changed considerably over the past few decades as new tools and data sources became available. Real-world case studies illustrate both the opportunities and the limitations that come with applying these ideas about the Basics of Blockchain Technology tn practice, often revealing gaps between theory and implementation. Education and public awareness play an important role in the Basics of Blockchain Technology, since informed individuals and organizations are better equipped to make sound decisions in this area. Looking to the future, experts expect continued innovation in the Basics of Blockchain Technology, driven by advances in technology, shifting societal priorities, and lessons learned from past successes and failures.",
+        "method": "fixed_size",
+        "word_count": 116,
+        "char_count": 818,
+        "start_word": 170,
+        "end_word": 286,
+        "metadata": {
+          "overlap_words": 30,
+          "chunk_size_words": 200
+        }
+      }
+    ],
+    "recursive": [
+      {
+        "chunk_id": "recursive-0",
+        "text": "The Basics of Blockchain Technology Blockchain is a distributed ledger technology that records transactions across a network of computers in a way that makes the data difficult to alter retroactively without consensus from the network. Each block in a blockchain contains a set of transactions along with a cryptographic hash of the previous block, forming a chain that provides transparency and resistance to tampering. Cryptocurrencies like Bitcoin were the first major application of blockchain technology, enabling peer-to-peer digital transactions without the need for a central authority such as a bank. Smart contracts extend blockchain functionality by allowing self-executing agreements to run automatically when predefined conditions are met, opening up applications beyond simple currency transfer. While blockchain offers benefits such as transparency and decentralization, it also faces challenges including scalability limitations, high energy consumption in some Implementations, and regulatory uncertainty. Researchers and practitioners in this area continue to debate the best methods for the Basics of Blockchain Technology, with new studies regularly refining earlier assumptions and challenging conventional wisdom. From a historical perspective, our understanding of the Basics of Blockchain Technology has changed considerably over the past few decades as new tools and data sources became available. Real-world case studies illustrate both the opportunities and the limitations that come with applying these ideas about the Basics of Blockchain Technology tn practice, often revealing gaps between theory and implementation.",
+        "method": "recursive",
+        "word_count": 227,
+        "char_count": 1647,
+        "start_word": 0,
+        "end_word": 227,
+        "metadata": {
+          "sentence_count": 8
+        }
+      },
+      {
+        "chunk_id": "recursive-1",
+        "text": "Real-world case studies illustrate both the opportunities and the limitations that come with applying these ideas about the Basics of Blockchain Technology tn practice, often revealing gaps between theory and implementation. Education and public awareness play an important role in the Basics of Blockchain Technology, since informed individuals and organizations are better equipped to make sound decisions in this area. Looking to the future, experts expect continued innovation in the Basics of Blockchain Technology, driven by advances in technology, shifting societal priorities, and lessons learned from past successes and failures.",
+        "method": "recursive",
+        "word_count": 90,
+        "char_count": 638,
+        "start_word": 227,
+        "end_word": 317,
+        "metadata": {
+          "sentence_count": 3
+        }
+      }
+    ],
+    "semantic": [
+      {
+        "chunk_id": "semantic-0",
+        "text": "The Basics of Blockchain Technology Blockchain is a distributed ledger technology that records transactions across a network of computers in a way that makes the data difficult to alter retroactively without consensus from the network. Each block in a blockchain contains a set of transactions along with a cryptographic hash of the previous block, forming a chain that provides transparency and resistance to tampering. Cryptocurrencies like Bitcoin were the first major application of blockchain technology, enabling peer-to-peer digital transactions without the need for a central authority such as a bank.",
+        "method": "semantic",
+        "word_count": 90,
+        "char_count": 609,
+        "start_word": 0,
+        "end_word": 90,
+        "metadata": {
+          "sentence_count": 3,
+          "boundary_threshold": 0.0222
+        }
+      },
+      {
+        "chunk_id": "semantic-1",
+        "text": "Smart contracts extend blockchain functionality by allowing self-executing agreements to run automatically when predefined conditions are met, opening up applications beyond simple currency transfer. While blockchain offers benefits such as transparency and decentralization, it also faces challenges including scalability limitations, high energy consumption in some Implementations, and regulatory uncertainty. Researchers and practitioners in this area continue to debate the best methods for the Basics of Blockchain Technology, with new studies regularly refining earlier assumptions and challenging conventional wisdom. From a historical perspective, our understanding of the Basics of Blockchain Technology has changed considerably over the past few decades as new tools and data sources became available. Real-world case studies illustrate both the opportunities and the limitations that come with applying these ideas about the Basics of Blockchain Technology tn practice, often revealing gaps between theory and implementation. Education and public awareness play an important role in the Basics of Blockchain Technology, since informed individuals and organizations are better equipped to make sound decisions in this area. Looking to the future, experts expect continued innovation in the Basics of Blockchain Technology, driven by advances in technology, shifting societal priorities, and lessons learned from past successes and failures.",
+        "method": "semantic",
+        "word_count": 196,
+        "char_count": 1451,
+        "start_word": 90,
+        "end_word": 286,
+        "metadata": {
+          "sentence_count": 7,
+          "boundary_threshold": 0.0222
+        }
+      }
+    ]
+  },
+  "stored_path": null,
+  "timings_seconds": {
+    "extraction": 12.1098,
+    "cleaning": 0.0007,
+    "metadata": 0.0194,
+    "deduplication": 0.0009,
+    "chunking": {
+      "fixed_size": 0.0001,
+      "recursive": 0.0003,
+      "semantic": 0.0087
+    },
+    "total": 12.14
+  }
+}

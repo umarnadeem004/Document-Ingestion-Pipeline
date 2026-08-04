@@ -57,6 +57,7 @@ from pydantic import BaseModel
 from dedup import delete_document, list_registered_documents, clear_registry
 from pipeline_service import (
     UPLOADS_DIR,
+    PROCESSED_DIR,
     process_document,
     validate_chunk_strategies,
 )
@@ -140,6 +141,14 @@ class RAGQueryRequest(BaseModel):
 class RAGEvalRequest(BaseModel):
     use_graph_rag: bool = False
     top_k: int = 5
+
+
+class GuardrailConfigUpdate(BaseModel):
+    prompt_injection: bool
+    jailbreak: bool
+    pii_leakage: bool
+    toxic_content: bool
+    data_exfiltration: bool
 
 
 # --------------------------------------------------------------------------
@@ -228,8 +237,20 @@ async def upload_documents(
 
 
 @app.get("/api/documents")
-def get_registered_documents():
+def get_registered_documents(full: bool = Query(default=False, description="Whether to return full processed document details")):
     """Returns all documents currently registered in the deduplication store."""
+    if full:
+        results = []
+        if os.path.isdir(PROCESSED_DIR):
+            for name in os.listdir(PROCESSED_DIR):
+                if name.endswith(".json"):
+                    path = os.path.join(PROCESSED_DIR, name)
+                    try:
+                        with open(path, "r", encoding="utf-8") as fp:
+                            results.append(json.load(fp))
+                    except Exception:
+                        pass
+        return {"documents": results}
     return {"documents": list_registered_documents()}
 
 
@@ -246,6 +267,14 @@ def clear_documents():
                 try:
                     os.remove(path)
                     removed_files += 1
+                except OSError:
+                    pass
+    if os.path.isdir(PROCESSED_DIR):
+        for name in os.listdir(PROCESSED_DIR):
+            path = os.path.join(PROCESSED_DIR, name)
+            if os.path.isfile(path):
+                try:
+                    os.remove(path)
                 except OSError:
                     pass
     get_rag_store().clear()
@@ -275,6 +304,13 @@ def remove_document(document_id: str):
                 detail=f"Removed from registry but failed to delete file: {e}",
             )
 
+    processed_path = os.path.join(PROCESSED_DIR, f"{document_id}.json")
+    if os.path.isfile(processed_path):
+        try:
+            os.remove(processed_path)
+        except OSError:
+            pass
+
     rag_removed = get_rag_store().remove_document(document_id)
 
     return {
@@ -283,6 +319,18 @@ def remove_document(document_id: str):
         "file_removed": file_removed,
         "rag_chunks_removed": rag_removed,
     }
+
+
+@app.get("/api/documents/{document_id}/file")
+def get_document_file(document_id: str):
+    """Retrieve the original uploaded file bytes for preview."""
+    if not os.path.isdir(UPLOADS_DIR):
+        raise HTTPException(status_code=404, detail="Uploads directory not found")
+    for name in os.listdir(UPLOADS_DIR):
+        if name.startswith(f"{document_id}_"):
+            path = os.path.join(UPLOADS_DIR, name)
+            return FileResponse(path)
+    raise HTTPException(status_code=404, detail=f"File for document {document_id} not found")
 
 
 @app.get("/api/benchmark/report")
@@ -422,9 +470,27 @@ def rag_query(body: RAGQueryRequest):
     """
     if not body.query.strip():
         raise HTTPException(status_code=400, detail="Query cannot be empty")
+    
+    # 1. Run Input Guardrail Check
+    from guardrails.detector import check_input_safety, check_output_safety
+    is_safe, blocked_reason, sanitized_query = check_input_safety(body.query)
+    if not is_safe:
+        return {
+            "query": body.query,
+            "rewritten_query": body.query,
+            "multi_queries": [body.query],
+            "contexts": [],
+            "citations": [],
+            "answer": f"Blocked by safety policy: {blocked_reason}",
+            "graph_expanded_chunks": [],
+            "timings_ms": {},
+            "config": {},
+            "answer_error": f"Security Block: {blocked_reason}"
+        }
+
     try:
         result = run_rag_query(
-            body.query,
+            sanitized_query,
             top_k=body.top_k,
             retrieve_k=body.retrieve_k,
             use_query_rewrite=body.use_query_rewrite,
@@ -436,7 +502,20 @@ def rag_query(body: RAGQueryRequest):
             use_llm=body.use_llm,
             chat_history=[m.model_dump() for m in body.chat_history],
         )
-        return result.to_dict()
+        res_dict = result.to_dict()
+
+        # 1b. Note if the input query itself was sanitized (PII redacted, not blocked)
+        if blocked_reason:
+            res_dict["input_guardrail_notice"] = blocked_reason
+
+        # 2. Run Output Guardrail Check on synthesized answer
+        if res_dict.get("answer"):
+            out_safe, out_reason, sanitized_answer = check_output_safety(res_dict["answer"])
+            if not out_safe:
+                res_dict["answer"] = sanitized_answer
+                res_dict["answer_error"] = f"Security Sanitization: {out_reason}"
+
+        return res_dict
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
@@ -470,6 +549,38 @@ def rag_evaluation_report():
 
 
 # --------------------------------------------------------------------------
+# AI Prompt Security & Guardrails API
+# --------------------------------------------------------------------------
+
+@app.get("/api/guardrails/config")
+def get_guardrail_config():
+    from guardrails.detector import load_config
+    return load_config()
+
+@app.post("/api/guardrails/config")
+def update_guardrail_config(body: GuardrailConfigUpdate):
+    from guardrails.detector import save_config
+    save_config(body.model_dump())
+    return {"status": "updated"}
+
+@app.post("/api/guardrails/evaluate")
+def run_guardrails_evaluation():
+    from guardrails.test_suite import run_evaluation
+    try:
+        return run_evaluation()
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.get("/api/guardrails/report")
+def get_guardrails_report():
+    report_path = os.path.join(os.path.dirname(__file__), "benchmark", "guardrail_results.json")
+    if not os.path.exists(report_path):
+        raise HTTPException(status_code=404, detail="No guardrails report found. POST /api/guardrails/evaluate first.")
+    with open(report_path, "r", encoding="utf-8") as fp:
+        return json.load(fp)
+
+
+# --------------------------------------------------------------------------
 # Serve the frontend (single-page app)
 # --------------------------------------------------------------------------
 
@@ -481,7 +592,10 @@ def serve_frontend():
     index_path = os.path.join(FRONTEND_DIR, "index.html")
     if not os.path.isfile(index_path):
         raise HTTPException(status_code=404, detail="Frontend not found")
-    return FileResponse(index_path, media_type="text/html")
+    return FileResponse(index_path, media_type="text/html", headers={
+        "Cache-Control": "no-cache, must-revalidate",
+        "Pragma": "no-cache",
+    })
 
 
 @app.get("/style.css")

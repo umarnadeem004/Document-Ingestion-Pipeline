@@ -1,0 +1,130 @@
+{
+  "document_id": "69fb4b44-e31d-4ac1-ac46-b147191ae086",
+  "filename": "how_vaccines_work_scanned.pdf",
+  "extracted_text": "How Vaccines Work Vaccines work by training the immune system to recognize and fight specific pathogens without causing the disease itself, typically by introducing a harmless component or weakened version of the pathogen. When the immune system encounters a vaccine, it produces antibodies and memory cells that remain in the body, allowing for a faster and more effective response if the person is later exposed to the actual pathogen. Herd immunity occurs when a sufficient proportion of a population becomes immune to a disease, either through vaccination or prior infection, reducing the overall spread and protecting those who cannot be vaccinated. Different types of vaccines exist, including Inactivated vaccines, live attenuated vaccines, and newer mRNA vaccines, each using a different mechanism to stimulate an immune response. Vaccination programs have been instrumental in controlling or eradicating diseases such as smallpox and significantly reducing the incidence of pollo, measles, and other infectious diseases worldwide. Researchers and practitioners in this area continue to debate the best methods for how Vaccines Work, with new studies regularly refining earlier assumptions and challenging conventional wisdom. From a historical perspective, our understanding of how Vaccines Work has changed considerably over the past few decades as new tools and data sources became available. Real-world case studies illustrate both the opportunities and the limitations that come with applying these ideas about how Vaccines Work in practice, often revealing gaps between theory and implementation. Education and public awareness play an important role in how Vaccines Work, since Informed individuals and organizations are better equipped to make sound decisions in this area. Looking to the future, experts expect continued innovation in how Vaccines Work, driven by advances in technology, shifting societal priorities, and lessons learned from past successes and failures.",
+  "raw_text_preview": "How Vaccines Work Vaccines work by training the immune system to recognize and fight specific pathogens without causing the disease itself, typically by introducing a harmless component or weakened version of the pathogen. When the immune system encounters a vaccine, it produces antibodies and memory cells that remain in the body, allowing for a faster and more effective response if the person is later exposed to the actual pathogen. Herd immunity occurs when a sufficient proportion of a populat",
+  "metadata": {
+    "document_name": "how_vaccines_work_scanned.pdf",
+    "file_type": "pdf",
+    "file_size_bytes": 262070,
+    "file_size_kb": 255.93,
+    "num_pages": 1,
+    "word_count": 289,
+    "char_count": 1988,
+    "sentence_count": 10,
+    "language_code": "en",
+    "language_name": "English",
+    "language_confidence": 1.0,
+    "extraction_engine": "tesseract-ocr",
+    "is_scanned_document": true,
+    "ocr_confidence": 95.23,
+    "content_hash": "72723c60ae66acc3f29ee765c86ae4469b224464c214789adb4bde88af353fa4",
+    "file_hash": "686a7964266c62eace200135499aed4f5f23f46f398d79ee1ee8109cad7b0e5a",
+    "processed_at": "2026-07-30T05:58:39.452292+00:00",
+    "document_id": "69fb4b44-e31d-4ac1-ac46-b147191ae086"
+  },
+  "duplicate_check": {
+    "is_duplicate": true,
+    "duplicate_type": "exact_file",
+    "similarity_score": 1.0,
+    "matched_document_id": "69fb4b44-e31d-4ac1-ac46-b147191ae086",
+    "matched_document_name": "how_vaccines_work_scanned.pdf"
+  },
+  "chunks": {
+    "fixed_size": [
+      {
+        "chunk_id": "fixed-0",
+        "text": "How Vaccines Work Vaccines work by training the immune system to recognize and fight specific pathogens without causing the disease itself, typically by introducing a harmless component or weakened version of the pathogen. When the immune system encounters a vaccine, it produces antibodies and memory cells that remain in the body, allowing for a faster and more effective response if the person is later exposed to the actual pathogen. Herd immunity occurs when a sufficient proportion of a population becomes immune to a disease, either through vaccination or prior infection, reducing the overall spread and protecting those who cannot be vaccinated. Different types of vaccines exist, including Inactivated vaccines, live attenuated vaccines, and newer mRNA vaccines, each using a different mechanism to stimulate an immune response. Vaccination programs have been instrumental in controlling or eradicating diseases such as smallpox and significantly reducing the incidence of pollo, measles, and other infectious diseases worldwide. Researchers and practitioners in this area continue to debate the best methods for how Vaccines Work, with new studies regularly refining earlier assumptions and challenging conventional wisdom. From a historical perspective, our understanding of how Vaccines Work has changed considerably over the past few decades as new tools",
+        "method": "fixed_size",
+        "word_count": 200,
+        "char_count": 1368,
+        "start_word": 0,
+        "end_word": 200,
+        "metadata": {
+          "overlap_words": 30,
+          "chunk_size_words": 200
+        }
+      },
+      {
+        "chunk_id": "fixed-1",
+        "text": "studies regularly refining earlier assumptions and challenging conventional wisdom. From a historical perspective, our understanding of how Vaccines Work has changed considerably over the past few decades as new tools and data sources became available. Real-world case studies illustrate both the opportunities and the limitations that come with applying these ideas about how Vaccines Work in practice, often revealing gaps between theory and implementation. Education and public awareness play an important role in how Vaccines Work, since Informed individuals and organizations are better equipped to make sound decisions in this area. Looking to the future, experts expect continued innovation in how Vaccines Work, driven by advances in technology, shifting societal priorities, and lessons learned from past successes and failures.",
+        "method": "fixed_size",
+        "word_count": 119,
+        "char_count": 837,
+        "start_word": 170,
+        "end_word": 289,
+        "metadata": {
+          "overlap_words": 30,
+          "chunk_size_words": 200
+        }
+      }
+    ],
+    "recursive": [
+      {
+        "chunk_id": "recursive-0",
+        "text": "How Vaccines Work Vaccines work by training the immune system to recognize and fight specific pathogens without causing the disease itself, typically by introducing a harmless component or weakened version of the pathogen. When the immune system encounters a vaccine, it produces antibodies and memory cells that remain in the body, allowing for a faster and more effective response if the person is later exposed to the actual pathogen. Herd immunity occurs when a sufficient proportion of a population becomes immune to a disease, either through vaccination or prior infection, reducing the overall spread and protecting those who cannot be vaccinated. Different types of vaccines exist, including Inactivated vaccines, live attenuated vaccines, and newer mRNA vaccines, each using a different mechanism to stimulate an immune response. Vaccination programs have been instrumental in controlling or eradicating diseases such as smallpox and significantly reducing the incidence of pollo, measles, and other infectious diseases worldwide. Researchers and practitioners in this area continue to debate the best methods for how Vaccines Work, with new studies regularly refining earlier assumptions and challenging conventional wisdom. From a historical perspective, our understanding of how Vaccines Work has changed considerably over the past few decades as new tools and data sources became available.",
+        "method": "recursive",
+        "word_count": 205,
+        "char_count": 1403,
+        "start_word": 0,
+        "end_word": 205,
+        "metadata": {
+          "sentence_count": 7
+        }
+      },
+      {
+        "chunk_id": "recursive-1",
+        "text": "From a historical perspective, our understanding of how Vaccines Work has changed considerably over the past few decades as new tools and data sources became available. Real-world case studies illustrate both the opportunities and the limitations that come with applying these ideas about how Vaccines Work in practice, often revealing gaps between theory and implementation. Education and public awareness play an important role in how Vaccines Work, since Informed individuals and organizations are better equipped to make sound decisions in this area. Looking to the future, experts expect continued innovation in how Vaccines Work, driven by advances in technology, shifting societal priorities, and lessons learned from past successes and failures.",
+        "method": "recursive",
+        "word_count": 110,
+        "char_count": 753,
+        "start_word": 205,
+        "end_word": 315,
+        "metadata": {
+          "sentence_count": 4
+        }
+      }
+    ],
+    "semantic": [
+      {
+        "chunk_id": "semantic-0",
+        "text": "How Vaccines Work Vaccines work by training the immune system to recognize and fight specific pathogens without causing the disease itself, typically by introducing a harmless component or weakened version of the pathogen. When the immune system encounters a vaccine, it produces antibodies and memory cells that remain in the body, allowing for a faster and more effective response if the person is later exposed to the actual pathogen. Herd immunity occurs when a sufficient proportion of a population becomes immune to a disease, either through vaccination or prior infection, reducing the overall spread and protecting those who cannot be vaccinated.",
+        "method": "semantic",
+        "word_count": 101,
+        "char_count": 654,
+        "start_word": 0,
+        "end_word": 101,
+        "metadata": {
+          "sentence_count": 3,
+          "boundary_threshold": 0.0265
+        }
+      },
+      {
+        "chunk_id": "semantic-1",
+        "text": "Different types of vaccines exist, including Inactivated vaccines, live attenuated vaccines, and newer mRNA vaccines, each using a different mechanism to stimulate an immune response. Vaccination programs have been instrumental in controlling or eradicating diseases such as smallpox and significantly reducing the incidence of pollo, measles, and other infectious diseases worldwide. Researchers and practitioners in this area continue to debate the best methods for how Vaccines Work, with new studies regularly refining earlier assumptions and challenging conventional wisdom. From a historical perspective, our understanding of how Vaccines Work has changed considerably over the past few decades as new tools and data sources became available. Real-world case studies illustrate both the opportunities and the limitations that come with applying these ideas about how Vaccines Work in practice, often revealing gaps between theory and implementation. Education and public awareness play an important role in how Vaccines Work, since Informed individuals and organizations are better equipped to make sound decisions in this area. Looking to the future, experts expect continued innovation in how Vaccines Work, driven by advances in technology, shifting societal priorities, and lessons learned from past successes and failures.",
+        "method": "semantic",
+        "word_count": 188,
+        "char_count": 1333,
+        "start_word": 101,
+        "end_word": 289,
+        "metadata": {
+          "sentence_count": 7,
+          "boundary_threshold": 0.0265
+        }
+      }
+    ]
+  },
+  "stored_path": null,
+  "timings_seconds": {
+    "extraction": 12.0975,
+    "cleaning": 0.0006,
+    "metadata": 0.028,
+    "deduplication": 0.0012,
+    "chunking": {
+      "fixed_size": 0.0001,
+      "recursive": 0.0004,
+      "semantic": 0.0092
+    },
+    "total": 12.137
+  }
+}
