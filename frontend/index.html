@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
 </head>
 <body>
 
@@ -28,6 +29,7 @@
     <a href="#embedding-benchmark" class="nav-link" data-view="embedding-benchmark">Embedding Benchmark</a>
     <a href="#rag" class="nav-link" data-view="rag">Chat</a>
     <a href="#security" class="nav-link" data-view="security">Security</a>
+    <a href="#agents" class="nav-link" data-view="agents">Agents</a>
     <button class="status-pill" id="apiStatus"><span class="dot"></span>checking API…</button>
   </nav>
 </header>
@@ -219,6 +221,64 @@
           <p class="empty-hint centered">No security evaluation run. Click "Run Security Benchmark" to evaluate guardrails against the attack test suite.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ MULTI-AGENT SYSTEM VIEW ============ -->
+  <section class="view" id="view-agents">
+    <div class="hero small">
+      <p class="eyebrow">07 — Orchestrate</p>
+      <h1>Multi-Agent System</h1>
+      <p class="hero-copy">Run a query through the 5-agent LangGraph pipeline (Research → Retrieval → Summarization → Validation → Security), inspect per-agent performance, view the workflow diagram, and try the CrewAI and AutoGen demos.</p>
+    </div>
+
+    <div class="rag-panel rag-chat-panel">
+      <div class="rag-chat-toolbar">
+        <p class="panel-title">Run Workflow</p>
+      </div>
+      <form class="rag-chat-composer" id="agentQueryForm" autocomplete="off">
+        <input type="text" id="agentQueryInput" class="rag-input" placeholder="Ask the multi-agent system…" />
+        <button type="submit" class="btn-primary" id="agentQueryBtn">Run Workflow</button>
+      </form>
+      <div class="agent-trace-timeline" id="agentTrace"></div>
+      <div class="rag-answer-body" id="agentAnswer"></div>
+    </div>
+
+    <div class="security-dashboard-panel">
+      <div class="dashboard-toolbar">
+        <p class="panel-title">Agent Performance Report</p>
+        <button type="button" class="btn-primary" id="runAgentBenchmarkBtn">Run Agent Benchmark</button>
+      </div>
+      <div id="agentBenchmarkContent">
+        <p class="empty-hint centered">No agent benchmark run yet. Click "Run Agent Benchmark" to evaluate the pipeline.</p>
+      </div>
+    </div>
+
+    <div class="security-dashboard-panel">
+      <div class="dashboard-toolbar">
+        <p class="panel-title">Workflow Diagram</p>
+        <div class="rag-actions">
+          <button type="button" class="btn-clear-registry" id="viewWorkflowDiagramBtn">View / Refresh Diagram</button>
+          <button type="button" class="btn-clear-registry" id="downloadDiagramBtn">Download .mmd</button>
+        </div>
+      </div>
+      <div id="agentDiagramWrap">
+        <p class="empty-hint centered" id="agentDiagramEmpty">Click "View / Refresh Diagram" to render the LangGraph workflow.</p>
+        <pre class="mermaid" id="agentDiagramMermaid"></pre>
+      </div>
+    </div>
+
+    <div class="security-dashboard-panel">
+      <div class="dashboard-toolbar">
+        <p class="panel-title">Framework Demos</p>
+      </div>
+      <p class="registry-hint">Standalone demos exercising the same underlying retrieval/validation/security logic through CrewAI (collaborative crew) and AutoGen (agent-to-agent conversation).</p>
+      <div class="rag-actions">
+        <button type="button" class="btn-clear-registry" id="runCrewaiDemoBtn">Run CrewAI Demo</button>
+        <button type="button" class="btn-clear-registry" id="runAutogenDemoBtn">Run AutoGen Demo</button>
+      </div>
+      <pre class="agent-output-pre" id="crewaiDemoOutput"></pre>
+      <pre class="agent-output-pre" id="autogenDemoOutput"></pre>
     </div>
   </section>
 

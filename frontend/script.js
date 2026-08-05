@@ -34,6 +34,7 @@ function showView(name) {
     loadSecurityConfig();
     loadSecurityReport();
   }
+  if (name === "agents") loadAgents();
 }
 
 // ---- API health check -------------------------------------------------------
@@ -1299,3 +1300,267 @@ function renderSecurityReport(report) {
 
 document.getElementById("saveSecurityConfigBtn")?.addEventListener("click", saveSecurityConfig);
 document.getElementById("runSecurityBenchmarkBtn")?.addEventListener("click", runSecurityBenchmark);
+
+// ---- Multi-Agent System ------------------------------------------------
+const AGENT_LABELS = {
+  security_input: "Security (input)",
+  research: "Research",
+  retrieval: "Retrieval",
+  summarization: "Summarization",
+  validation: "Validation",
+  security_output: "Security (output)",
+};
+
+const agentState = { lastDiagram: null };
+
+function loadAgents() {
+  loadAgentReport();
+}
+
+function renderAgentTrace(trace, { running = false } = {}) {
+  const container = document.getElementById("agentTrace");
+  const order = ["security_input", "research", "retrieval", "summarization", "validation", "security_output"];
+  const byAgent = {};
+  (trace || []).forEach(t => { byAgent[t.agent] = t; });
+
+  container.innerHTML = order.map(agentKey => {
+    const entry = byAgent[agentKey];
+    let statusClass = "idle";
+    let statusText = "idle";
+    if (entry) {
+      statusText = entry.status;
+      statusClass = (entry.status === "ok" || entry.status === "passed" || entry.status === "sanitized")
+        ? "success"
+        : (entry.status === "blocked" || entry.status === "failed")
+          ? "error"
+          : "warn";
+    } else if (running) {
+      statusClass = "running";
+      statusText = "running…";
+    }
+    const latency = entry ? `${entry.latency_ms}ms` : "";
+    return `
+      <div class="agent-trace-step status-${statusClass}">
+        <div class="agent-trace-step-name">${AGENT_LABELS[agentKey] || agentKey}</div>
+        <div class="agent-trace-step-status">${escapeHtml(statusText)}</div>
+        <div class="agent-trace-step-latency">${latency}</div>
+      </div>
+    `;
+  }).join("");
+}
+
+async function runAgentWorkflow(event) {
+  if (event) event.preventDefault();
+
+  const input = document.getElementById("agentQueryInput");
+  const btn = document.getElementById("agentQueryBtn");
+  const query = (input.value || "").trim();
+  if (!query) {
+    showToast("Enter a query first.", "error");
+    return;
+  }
+
+  btn.disabled = true;
+  renderAgentTrace([], { running: true });
+  document.getElementById("agentAnswer").innerHTML = `<p class="empty-hint">Running the 5-agent workflow…</p>`;
+
+  try {
+    const res = await fetch(`${API_BASE}/api/agents/query`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query }),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(typeof err.detail === "string" ? err.detail : res.statusText);
+    }
+    const data = await res.json();
+    renderAgentTrace(data.trace || []);
+
+    const meta = [
+      data.retries ? `${data.retries} retry(ies)` : null,
+      data.validation_score != null ? `validation score: ${data.validation_score.toFixed(2)}` : null,
+      data.timings_ms?.total_ms ? `${Math.round(data.timings_ms.total_ms)}ms total` : null,
+    ].filter(Boolean).join(" · ");
+
+    document.getElementById("agentAnswer").innerHTML = `
+      <div class="chat-bubble">
+        ${data.answer_error ? `<p class="empty-hint error-text">${escapeHtml(data.answer_error)}</p>` : ""}
+        <div class="rag-answer-body">${escapeHtml(data.answer || "No answer generated.").replace(/\n/g, "<br>")}</div>
+        ${meta ? `<p class="chat-meta">${escapeHtml(meta)}</p>` : ""}
+      </div>
+    `;
+  } catch (err) {
+    document.getElementById("agentAnswer").innerHTML = `<p class="empty-hint error-text">${escapeHtml(err.message)}</p>`;
+    showToast(err.message, "error");
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function runAgentBenchmark() {
+  const btn = document.getElementById("runAgentBenchmarkBtn");
+  const container = document.getElementById("agentBenchmarkContent");
+  btn.disabled = true;
+  btn.textContent = "Running…";
+  container.innerHTML = `<p class="empty-hint centered">Running the multi-agent workflow across the test suite. This calls the LLM multiple times per case, so it can take a minute…</p>`;
+  try {
+    const res = await fetch(`${API_BASE}/api/agents/evaluate`, { method: "POST" });
+    if (!res.ok) throw new Error("Agent benchmark execution failed");
+    renderAgentReport(await res.json());
+    showToast("Agent benchmark completed", "success");
+  } catch (err) {
+    container.innerHTML = `<p class="empty-hint error-text centered">${escapeHtml(err.message)}</p>`;
+    showToast(err.message, "error");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Run Agent Benchmark";
+  }
+}
+
+async function loadAgentReport() {
+  const container = document.getElementById("agentBenchmarkContent");
+  try {
+    const res = await fetch(`${API_BASE}/api/agents/report`);
+    if (!res.ok) throw new Error("No report");
+    renderAgentReport(await res.json());
+  } catch {
+    container.innerHTML = `<p class="empty-hint centered">No agent benchmark run yet. Click "Run Agent Benchmark" to evaluate the pipeline.</p>`;
+  }
+}
+
+function renderAgentReport(report) {
+  const container = document.getElementById("agentBenchmarkContent");
+  const m = report.metrics;
+
+  const perAgentRows = Object.entries(m.avg_latency_by_agent_ms || {})
+    .map(([agent, ms]) => `
+      <tr>
+        <td>${escapeHtml(AGENT_LABELS[agent] || agent)}</td>
+        <td>${ms}ms</td>
+      </tr>
+    `).join("");
+
+  container.innerHTML = `
+    <div class="security-report-summary">
+      <div class="report-stat-card">
+        <div class="report-stat-value">${(m.success_rate * 100).toFixed(0)}%</div>
+        <div class="report-stat-label">Run Success Rate</div>
+      </div>
+      <div class="report-stat-card">
+        <div class="report-stat-value">${(m.validation_pass_rate_first_try * 100).toFixed(0)}%</div>
+        <div class="report-stat-label">Validation Passed First Try</div>
+      </div>
+      <div class="report-stat-card">
+        <div class="report-stat-value">${(m.retry_rate * 100).toFixed(0)}%</div>
+        <div class="report-stat-label">Retry Rate</div>
+      </div>
+      <div class="report-stat-card">
+        <div class="report-stat-value">${(m.input_block_rate * 100).toFixed(0)}%</div>
+        <div class="report-stat-label">Input Block Rate</div>
+      </div>
+      <div class="report-stat-card">
+        <div class="report-stat-value">${(m.output_sanitization_rate * 100).toFixed(0)}%</div>
+        <div class="report-stat-label">Output Sanitization Rate</div>
+      </div>
+      <div class="report-stat-card">
+        <div class="report-stat-value">${Math.round(m.avg_end_to_end_latency_ms)}ms</div>
+        <div class="report-stat-label">Avg End-to-End Latency</div>
+      </div>
+    </div>
+
+    <h4 style="margin: 20px 0 10px; font-family: var(--font-display);">Average Latency by Agent</h4>
+    <div class="security-table-wrap">
+      <table class="security-table">
+        <thead><tr><th>Agent</th><th>Avg Latency</th></tr></thead>
+        <tbody>${perAgentRows}</tbody>
+      </table>
+    </div>
+
+    <h4 style="margin: 20px 0 10px; font-family: var(--font-display);">Test Cases</h4>
+    <div class="security-table-wrap">
+      <table class="security-table">
+        <thead>
+          <tr><th class="col-prompt">Query</th><th class="col-category">Category</th><th>Retries</th><th>Validation Score</th><th>Latency</th></tr>
+        </thead>
+        <tbody>
+          ${(report.results || []).map(r => `
+            <tr>
+              <td class="col-prompt">${escapeHtml(r.query)}</td>
+              <td class="col-category">${escapeHtml(r.category)}</td>
+              <td>${r.error ? "—" : r.retries}</td>
+              <td>${r.error ? "—" : (r.validation_score != null ? r.validation_score.toFixed(2) : "—")}</td>
+              <td>${Math.round(r.end_to_end_latency_ms)}ms</td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+async function loadWorkflowDiagram(regenerate = false) {
+  try {
+    const res = await fetch(`${API_BASE}/api/agents/workflow-diagram?regenerate=${regenerate}`);
+    if (!res.ok) throw new Error("Failed to load workflow diagram");
+    const data = await res.json();
+    agentState.lastDiagram = data.diagram;
+
+    document.getElementById("agentDiagramEmpty").style.display = "none";
+    const el = document.getElementById("agentDiagramMermaid");
+    el.removeAttribute("data-processed");
+    el.textContent = data.diagram;
+    if (window.mermaid) {
+      window.mermaid.initialize({ startOnLoad: false, theme: "dark" });
+      await window.mermaid.run({ nodes: [el] });
+    }
+  } catch (err) {
+    showToast(err.message, "error");
+  }
+}
+
+function downloadWorkflowDiagram() {
+  if (!agentState.lastDiagram) {
+    showToast("Load the diagram first.", "error");
+    return;
+  }
+  const blob = new Blob([agentState.lastDiagram], { type: "text/plain" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "agent_workflow.mmd";
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+async function runFrameworkDemo(kind) {
+  const btnId = kind === "crewai" ? "runCrewaiDemoBtn" : "runAutogenDemoBtn";
+  const outId = kind === "crewai" ? "crewaiDemoOutput" : "autogenDemoOutput";
+  const btn = document.getElementById(btnId);
+  const out = document.getElementById(outId);
+  btn.disabled = true;
+  btn.textContent = "Running…";
+  out.textContent = "Running demo…";
+  try {
+    const res = await fetch(`${API_BASE}/api/agents/demo/${kind}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query: "Summarize the key findings from the indexed documents." }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || res.statusText);
+    out.textContent = JSON.stringify(data, null, 2);
+  } catch (err) {
+    out.textContent = `Error: ${err.message}`;
+    showToast(err.message, "error");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = kind === "crewai" ? "Run CrewAI Demo" : "Run AutoGen Demo";
+  }
+}
+
+document.getElementById("agentQueryForm")?.addEventListener("submit", runAgentWorkflow);
+document.getElementById("runAgentBenchmarkBtn")?.addEventListener("click", runAgentBenchmark);
+document.getElementById("viewWorkflowDiagramBtn")?.addEventListener("click", () => loadWorkflowDiagram(true));
+document.getElementById("downloadDiagramBtn")?.addEventListener("click", downloadWorkflowDiagram);
+document.getElementById("runCrewaiDemoBtn")?.addEventListener("click", () => runFrameworkDemo("crewai"));
+document.getElementById("runAutogenDemoBtn")?.addEventListener("click", () => runFrameworkDemo("autogen"));

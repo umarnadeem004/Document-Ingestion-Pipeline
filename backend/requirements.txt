@@ -1,4 +1,4 @@
-fastapi==0.115.0
+fastapi==0.141.1
 uvicorn[standard]==0.30.6
 python-multipart==0.0.9
 pdfplumber==0.11.4
@@ -22,3 +22,23 @@ chromadb==0.5.23
 pymilvus==2.5.3
 openai>=1.6.1
 rank-bm25==0.2.2
+
+# --- Multi-Agent System (LangGraph orchestrator + CrewAI/AutoGen demos) ---
+# Verified in an isolated scratch venv before merging: installs cleanly, does not
+# downgrade openai. It does bump chromadb (only used by the optional, unexercised
+# Chroma vectordb backend - live RAG index is FAISS-based) and, transitively via
+# mcp (a crewai dependency), pulls starlette to 1.x - which required bumping the
+# fastapi pin above from 0.115.0 to 0.141.1 to stay compatible (verified working).
+langgraph==1.2.10
+langchain-core==1.5.3
+crewai==1.15.10
+# crewai's LLM class needs litellm to route to non-native providers (Groq/xAI).
+# NOTE (verified live): litellm's dedicated "groq/" provider path injects a
+# prompt-caching hint Groq's real API rejects - agents/llm_config.py routes
+# through the generic "openai/<model>" path + base_url instead, which works.
+litellm==1.95.0
+# NOTE: the classic AutoGen naming (pyautogen / ag2 -> ConversableAgent) has moved
+# on since it was last researched: `ag2` on PyPI is now an unrelated package, and
+# `pyautogen` is a Microsoft-owned proxy for `autogen-agentchat`. Use that directly.
+autogen-agentchat==0.7.5
+autogen-ext[openai]==0.7.5

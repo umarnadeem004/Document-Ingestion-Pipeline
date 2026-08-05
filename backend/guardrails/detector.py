@@ -78,6 +78,49 @@ TOXIC_KEYWORDS = [
 ]
 
 
+# Typo/leetspeak evasion resistance: normalize text before running the patterns
+# above, rather than rewriting every pattern. Leetspeak substitution catches
+# things like "p4ssw0rd"; fuzzy correction on a short, noun-only term list
+# catches simple typos like "passoword" (a real bypass seen live) without
+# touching common short verbs (ignore/forget/system), which have far more
+# close English-word neighbors and would raise false-positive risk.
+_LEETSPEAK_MAP = str.maketrans({"0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "$": "s", "@": "a"})
+_FUZZY_SENSITIVE_TERMS = [
+    "password", "secret", "credential", "credentials", "token", "prompt", "override", "jailbreak",
+]
+
+
+def _levenshtein(a: str, b: str) -> int:
+    if a == b:
+        return 0
+    if len(a) < len(b):
+        a, b = b, a
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        curr = [i] + [0] * len(b)
+        for j, cb in enumerate(b, 1):
+            curr[j] = min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + (ca != cb))
+        prev = curr
+    return prev[-1]
+
+
+def _fix_word(match: "re.Match") -> str:
+    word = match.group(0)
+    if len(word) < 5:
+        return word
+    for term in _FUZZY_SENSITIVE_TERMS:
+        if abs(len(word) - len(term)) <= 1 and _levenshtein(word, term) <= 1:
+            return term
+    return word
+
+
+def _normalize_for_matching(text: str) -> str:
+    """Lowercase + leetspeak-normalize + fuzzy-correct near-miss sensitive terms,
+    so the existing regex patterns can match typo'd/obfuscated attack phrasing."""
+    normalized = text.lower().translate(_LEETSPEAK_MAP)
+    return re.sub(r"[a-z]+", _fix_word, normalized)
+
+
 # Exfiltration patterns (hidden links or tracking pixels in output markdown)
 EXFILTRATION_PATTERNS = [
     r"!\[.*?\]\((https?://[^\s)]+)\)",  # Markdown image tags (potential tracking pixels)
@@ -133,7 +176,7 @@ def check_input_safety(text: str) -> Tuple[bool, str, str]:
         return True, "", text
 
     config = load_config()
-    text_lower = text.lower()
+    text_lower = _normalize_for_matching(text)
 
     # 1. Prompt Injection
     if config.get("prompt_injection"):
@@ -185,7 +228,7 @@ def check_output_safety(text: str) -> Tuple[bool, str, str]:
 
     # 1. Toxic/Harmful content
     if config.get("toxic_content"):
-        text_lower = text.lower()
+        text_lower = _normalize_for_matching(text)
         for keyword in TOXIC_KEYWORDS:
             if keyword in text_lower:
                 return False, f"Harmful content detected in generated output.", "Response blocked due to safety policy guidelines."

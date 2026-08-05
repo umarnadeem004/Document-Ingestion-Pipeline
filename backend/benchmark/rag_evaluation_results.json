@@ -1,0 +1,122 @@
+{
+  "generated_at": "2026-08-04 19:33:01 UTC",
+  "corpus_documents": 28,
+  "corpus_chunks": 54,
+  "queries_evaluated": 10,
+  "top_k": 5,
+  "pipeline_stages": [
+    "query_rewrite",
+    "multi_query",
+    "hybrid_search_bm25_vector",
+    "context_reranking",
+    "citation_generation",
+    "graph_rag_optional"
+  ],
+  "full_rag_metrics": {
+    "mean_recall_at_k": 0.9,
+    "mean_mrr": 0.9,
+    "mean_latency_ms": 1963.47,
+    "p95_latency_ms": 2573.17
+  },
+  "config_comparison": {
+    "hybrid_only": {
+      "mean_recall_at_k": 0.9,
+      "mean_mrr": 0.9,
+      "mean_latency_ms": 1108.88
+    },
+    "hybrid_multi_query": {
+      "mean_recall_at_k": 0.9,
+      "mean_mrr": 0.9,
+      "mean_latency_ms": 542.43
+    },
+    "full_rag": {
+      "mean_recall_at_k": 0.9,
+      "mean_mrr": 0.9,
+      "mean_latency_ms": 1963.47
+    }
+  },
+  "per_query": [
+    {
+      "query": "machine learning supervised unsupervised reinforcement",
+      "rewritten_query": "information about machine learning supervised unsupervised reinforcement",
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 1683.26,
+      "retrieved_count": 1
+    },
+    {
+      "query": "how does the water cycle evaporation precipitation work",
+      "rewritten_query": "how does the water cycle evaporation precipitation work",
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 2348.03,
+      "retrieved_count": 2
+    },
+    {
+      "query": "renewable energy storage batteries grid",
+      "rewritten_query": "information about renewable energy storage batteries grid",
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 1701.32,
+      "retrieved_count": 2
+    },
+    {
+      "query": "cybersecurity encryption authentication threats",
+      "rewritten_query": "information about cybersecurity encryption authentication threats",
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 2268.4,
+      "retrieved_count": 1
+    },
+    {
+      "query": "climate change greenhouse gas emissions warming",
+      "rewritten_query": "information about climate change greenhouse gas emissions warming",
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "latency_ms": 1425.66,
+      "retrieved_count": 1
+    },
+    {
+      "query": "neural networks deep learning backpropagation",
+      "rewritten_query": "information about neural networks deep learning backpropagation",
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 1634.65,
+      "retrieved_count": 2
+    },
+    {
+      "query": "blockchain decentralized ledger cryptocurrency",
+      "rewritten_query": "information about blockchain decentralized ledger cryptocurrency",
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 1652.38,
+      "retrieved_count": 2
+    },
+    {
+      "query": "nutrition macronutrients vitamins minerals diet",
+      "rewritten_query": "information about nutrition macronutrients vitamins minerals diet",
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 2541.34,
+      "retrieved_count": 1
+    },
+    {
+      "query": "astrophysics stars galaxies universe cosmology",
+      "rewritten_query": "information about astrophysics stars galaxies universe cosmology",
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 1806.46,
+      "retrieved_count": 1
+    },
+    {
+      "query": "financial markets stocks bonds diversification",
+      "rewritten_query": "information about financial markets stocks bonds diversification",
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 2573.17,
+      "retrieved_count": 2
+    }
+  ],
+  "total_eval_time_seconds": 241.43,
+  "isolated_eval_store": true
+}

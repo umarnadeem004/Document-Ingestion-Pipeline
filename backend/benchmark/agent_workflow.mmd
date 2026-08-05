@@ -1,0 +1,26 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	security_input(security_input)
+	research(research)
+	retrieve(retrieve)
+	summarize(summarize)
+	validate(validate)
+	security_output(security_output)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> security_input;
+	research --> retrieve;
+	retrieve --> summarize;
+	security_input -. &nbsp;blocked&nbsp; .-> __end__;
+	security_input -. &nbsp;proceed&nbsp; .-> research;
+	summarize --> validate;
+	validate -. &nbsp;retry&nbsp; .-> retrieve;
+	validate -. &nbsp;proceed&nbsp; .-> security_output;
+	security_output --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

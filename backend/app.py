@@ -151,6 +151,17 @@ class GuardrailConfigUpdate(BaseModel):
     data_exfiltration: bool
 
 
+class AgentQueryRequest(BaseModel):
+    query: str
+    top_k: int = 5
+    use_llm: bool = True
+    chat_history: List[ChatMessage] = []
+
+
+class AgentDemoRequest(BaseModel):
+    query: str = "Summarize the key findings from the indexed documents."
+
+
 # --------------------------------------------------------------------------
 # API Endpoints
 # --------------------------------------------------------------------------
@@ -578,6 +589,89 @@ def get_guardrails_report():
         raise HTTPException(status_code=404, detail="No guardrails report found. POST /api/guardrails/evaluate first.")
     with open(report_path, "r", encoding="utf-8") as fp:
         return json.load(fp)
+
+
+# --------------------------------------------------------------------------
+# Multi-Agent System API
+# --------------------------------------------------------------------------
+# All `agents.*` imports below are lazy (inside each handler), matching the
+# guardrails endpoints above — a missing/broken optional dependency
+# (langgraph/crewai/ag2) only fails that one call, never app startup.
+
+@app.post("/api/agents/query")
+def agents_query(body: AgentQueryRequest):
+    """Run the 5-agent LangGraph workflow: Research -> Retrieval -> Summarization -> Validation -> Security."""
+    if not body.query.strip():
+        raise HTTPException(status_code=400, detail="Query cannot be empty")
+    try:
+        from agents import run_agent_workflow
+        result = run_agent_workflow(
+            body.query,
+            top_k=body.top_k,
+            use_llm=body.use_llm,
+            chat_history=[m.model_dump() for m in body.chat_history],
+        )
+        return result.to_dict()
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/api/agents/evaluate")
+def agents_run_evaluation():
+    """Run the agent performance benchmark suite; writes and returns the JSON report."""
+    try:
+        from agents.evaluation import run_evaluation as run_agent_evaluation
+        return run_agent_evaluation()
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.get("/api/agents/report")
+def agents_get_report():
+    report_path = os.path.join(os.path.dirname(__file__), "benchmark", "agent_performance_results.json")
+    if not os.path.exists(report_path):
+        raise HTTPException(status_code=404, detail="No agent performance report found. POST /api/agents/evaluate first.")
+    with open(report_path, "r", encoding="utf-8") as fp:
+        return json.load(fp)
+
+
+@app.get("/api/agents/workflow-diagram")
+def agents_workflow_diagram(regenerate: bool = Query(default=False)):
+    """Return the LangGraph workflow as Mermaid source; cached to disk, regenerable on demand."""
+    diagram_path = os.path.join(os.path.dirname(__file__), "benchmark", "agent_workflow.mmd")
+    try:
+        if regenerate or not os.path.exists(diagram_path):
+            from agents import export_workflow_diagram
+            mermaid_src = export_workflow_diagram()
+            os.makedirs(os.path.dirname(diagram_path), exist_ok=True)
+            with open(diagram_path, "w", encoding="utf-8") as fp:
+                fp.write(mermaid_src)
+        else:
+            with open(diagram_path, "r", encoding="utf-8") as fp:
+                mermaid_src = fp.read()
+        return {"format": "mermaid", "diagram": mermaid_src}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/api/agents/demo/crewai")
+def agents_demo_crewai(body: AgentDemoRequest):
+    """Standalone CrewAI demo: the same 5 roles collaborating as a Crew."""
+    try:
+        from agents.crewai_demo import run_crewai_demo
+        return run_crewai_demo(body.query)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/api/agents/demo/autogen")
+def agents_demo_autogen(body: AgentDemoRequest):
+    """Standalone AutoGen (AG2) demo: two agents conversing to double-check a borderline answer."""
+    try:
+        from agents.autogen_demo import run_autogen_demo
+        return run_autogen_demo(body.query)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
 
 
 # --------------------------------------------------------------------------
