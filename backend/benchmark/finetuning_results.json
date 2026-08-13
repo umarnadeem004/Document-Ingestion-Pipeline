@@ -1,0 +1,66 @@
+{
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "method": "LoRA (QLoRA 4-bit NF4 base)",
+  "platform": "Google Colab (T4)",
+  "lora_config": {
+    "peft_type": "LORA",
+    "auto_mapping": null,
+    "base_model_name_or_path": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": null,
+    "task_type": "CAUSAL_LM",
+    "inference_mode": false,
+    "r": 16,
+    "target_modules": [
+      "gate_proj",
+      "o_proj",
+      "k_proj",
+      "v_proj",
+      "q_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "fan_in_fan_out": false,
+    "bias": "none",
+    "use_rslora": false,
+    "modules_to_save": null,
+    "init_lora_weights": true,
+    "layers_to_transform": null,
+    "layers_pattern": null,
+    "rank_pattern": {},
+    "alpha_pattern": {},
+    "megatron_config": null,
+    "megatron_core": "megatron.core",
+    "loftq_config": {},
+    "use_dora": false,
+    "layer_replication": null
+  },
+  "base_model": {
+    "n_answerable": 15,
+    "n_unanswerable": 5,
+    "accuracy_token_f1_mean": 0.6363334698056166,
+    "accuracy_at_f1_ge_0.5": 0.6666666666666666,
+    "semantic_cosine_mean": 0.7638593152165413,
+    "hallucination_rate": 0.0,
+    "wellformedness_rate": 0.95
+  },
+  "fine_tuned_model": {
+    "n_answerable": 15,
+    "n_unanswerable": 5,
+    "accuracy_token_f1_mean": 0.8960784832451499,
+    "accuracy_at_f1_ge_0.5": 0.8666666666666667,
+    "semantic_cosine_mean": 0.9389071722825368,
+    "hallucination_rate": 0.0,
+    "wellformedness_rate": 0.85
+  },
+  "deltas": {
+    "n_answerable": 0,
+    "n_unanswerable": 0,
+    "accuracy_token_f1_mean": 0.2597450134395334,
+    "accuracy_at_f1_ge_0.5": 0.20000000000000007,
+    "semantic_cosine_mean": 0.17504785706599557,
+    "hallucination_rate": 0.0,
+    "wellformedness_rate": -0.09999999999999998
+  }
+}
